@@ -18,9 +18,8 @@ parâmetros de preset).
 ## Status
 
 - [x] Fase 1 (quase completa): blocos AMP, CAB, MOD, DLY, REV, GATE, WAH,
-      FX e DS mapeados e validados por hexdiff + comparação com o app
-      oficial. Falta só FX Level e confirmar DS Bass com um teste mais
-      preciso (ver [`docs/offsets.md`](docs/offsets.md)).
+      FX e DS totalmente mapeados e validados por hexdiff + comparação com
+      o app oficial. Só falta o bloco EQ (ver [`docs/offsets.md`](docs/offsets.md)).
 - [ ] Confirmar offsets 20–23 e 59 (candidatos a ID/checksum).
 - [ ] Descobrir onde ficam os *modelos* selecionados de cada bloco de efeito
       (hoje só temos os parâmetros, não o tipo escolhido — exceto AMP).

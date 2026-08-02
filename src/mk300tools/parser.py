@@ -26,7 +26,7 @@ WAH_PARAM_FIELDS = ("value", "gain", "level")
 WAH_PARAMS_STRUCT = f"<{len(WAH_PARAM_FIELDS)}H"
 
 FX_OFFSET = 90
-FX_PARAM_FIELDS = ("speed_raw", "q", "mix", "width")
+FX_PARAM_FIELDS = ("speed_raw", "q", "mix", "width", "level")
 FX_PARAMS_STRUCT = f"<{len(FX_PARAM_FIELDS)}H"
 
 GATE_OFFSET = 114
@@ -71,6 +71,7 @@ class FxBlock:
     q: int
     mix: int
     width: int
+    level: int
 
     @property
     def speed_hz(self) -> float:

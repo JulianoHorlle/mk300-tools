@@ -121,7 +121,7 @@ Tela do app (`samples/screenshots/Screenshot_20260802_133653.jpg`, tipo
 
 Modelo do WAH (ex. "X-Wah") ainda não localizado.
 
-## Bloco FX (offset 90–97)
+## Bloco FX (offset 90–99)
 
 Tela do app (`samples/screenshots/Screenshot_20260802_134031.jpg`, tipo
 "Wah-Wah"): parâmetros **Speed, Q, Mix, Width, Level** (+ botão Sync).
@@ -132,8 +132,9 @@ Tela do app (`samples/screenshots/Screenshot_20260802_134031.jpg`, tipo
 | 92–93 | Q     | ✅ | uint16 LE. `samples/dzh/MK300_WTWTA FX Q 67.dzh`: único byte novo, 50→67. |
 | 94–95 | Mix   | ✅ | uint16 LE. `samples/dzh/MK300_WTWTA FX Mix 100.dzh`: único byte novo, 80→100. |
 | 96–97 | Width | ✅ | uint16 LE. Já era candidato (25→42 num teste antigo não isolado); agora confirmado por teste limpo: `samples/dzh/MK300_WTWTA FX width 60.dzh` difere de `MK300_WTWTA FX Mix 100.dzh` por exatamente esse byte, 42→60. |
+| 98–99 | Level | ✅ | uint16 LE. `samples/dzh/MK300_WTWTA FX level 63.dzh`: único byte novo em relação à cadeia anterior, 50→63. |
 
-Level do FX e modelo selecionado (ex. "Wah-Wah") ainda não localizados.
+Modelo selecionado (ex. "Wah-Wah") ainda não localizado.
 
 ## Bloco GATE (offset 114–117)
 
@@ -155,22 +156,24 @@ e ordem do bloco AMP**, só que 24 bytes antes (`162 - 24 = 138`).
 |-------------:|----------|:---------:|-------|
 | 138–139 | Gain     | ✅ | `samples/dzh/MK300_WTWTA DS gain 62.dzh`: 50→62, bate com o nome do arquivo. |
 | 140–141 | Level    | ✅ | `samples/dzh/MK300_WTWTA DS Level 65.dzh`: 50→65, bate. |
-| 142–143 | Bass     | ⚠️ | Offset confirmado pela posição estrutural (idêntica ao AMP), mas `samples/dzh/MK300_WTWTA DS Bass 66.dzh` gravou o valor **76**, não 66 como o nome do arquivo sugere — provável imprecisão do slider ao arrastar (mesmo tipo de problema já visto no Middle do AMP, offset 168), não erro de offset. |
+| 142–143 | Bass     | ✅ | `samples/dzh/MK300_WTWTA DS Bass 66.dzh` gravou o valor 76 (o nome do arquivo ficou desatualizado, mas o valor 76 foi confirmado como correto pelo usuário — não foi deslize de toque). |
 | 144–145 | Middle   | ✅ | `samples/dzh/MK300_WTWTA DS Middle 40.dzh`: 50→40, bate. |
 | 146–147 | Treble   | ✅ | `samples/dzh/MK300_WTWTA DS treble 59.dzh`: 50→59, bate. |
 | 148–149 | Reso     | ✅ | `samples/dzh/MK300_WTWTA DS reso 10.dzh`: 0→10, bate. |
 | 150–151 | Presence | ✅ | `samples/dzh/MK300_WTWTA DS pres 74.dzh`: 50→74, bate. |
 | 152–153 | Bright   | ✅ | `samples/dzh/MK300_WTWTA DS bright 77.dzh`: 100→77, bate. |
 
-Modelo selecionado do DS (ex. "1BLUES_OD") ainda não localizado.
+Modelo selecionado confirmado como **"1BLUES_OD"** (item #1 da lista DS do
+manual, `docs/MK300_Preset_EN.pdf`) em todas as amostras `MK300_WTWTA DS
+*.dzh` — mas o offset onde esse índice fica gravado no arquivo ainda não foi
+localizado.
 
 ## Ainda não mapeado
 
-- FX Level (Speed, Q, Mix, Width já confirmados, ver acima).
-- DS Bass: confirmar com um teste isolado que capture o valor exato (o teste
-  atual gravou 76 em vez do 66 pretendido, ver nota acima).
-- Modelos selecionados de CAB/MOD/DLY/REV/FX/DS/WAH (índice do tipo, ex.
-  "1BLUES_OD" ou "X-Wah" — só o do AMP foi confirmado, offset 58).
+- Bloco EQ (ainda nem vimos a tela dele no app).
+- Modelos selecionados de CAB/MOD/DLY/REV/FX/DS/WAH (índice do tipo — só o
+  do AMP foi confirmado, offset 58; sabemos que o DS é "1BLUES_OD" e o FX é
+  "Wah-Wah" e o WAH é "X-Wah", mas não onde esses índices ficam gravados).
 - Byte 20–23 e 59 (candidatos a checksum/ID/categoria).
 - Byte 266/242/104 = sempre `0x6f` (111) nas amostras vistas — função desconhecida.
 - Restante do arquivo fora das faixas já mapeadas.

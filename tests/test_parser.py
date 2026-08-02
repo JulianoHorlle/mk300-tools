@@ -57,16 +57,14 @@ class TestParser(unittest.TestCase):
         self.assertEqual(preset.wah.level, 70)
 
     def test_fx_block_cumulative_chain(self):
-        preset = load(SAMPLES / "MK300_WTWTA FX width 60.dzh")
+        preset = load(SAMPLES / "MK300_WTWTA FX level 63.dzh")
         self.assertEqual(preset.fx.speed_hz, 4.4)
         self.assertEqual(preset.fx.q, 67)
         self.assertEqual(preset.fx.mix, 100)
         self.assertEqual(preset.fx.width, 60)
+        self.assertEqual(preset.fx.level, 63)
 
     def test_ds_block_cumulative_chain(self):
-        # Bass ends up at 76 rather than the 66 named in the filename —
-        # likely touchscreen slider imprecision (see docs/offsets.md), not
-        # an offset error: every other field matches its filename exactly.
         preset = load(SAMPLES / "MK300_WTWTA DS bright 77.dzh")
         self.assertEqual(preset.ds.gain, 62)
         self.assertEqual(preset.ds.level, 65)
