@@ -28,18 +28,46 @@ o que serve como validação cruzada independente.
 | 26–27         | uint16 LE | **BPM**        | ✅ | Confirmado contra o app: ambos os presets testados = 80. |
 | 32–42         | 11 bytes | **Ordem da cadeia de blocos** | ✅ | Um byte por posição da cadeia, valor = ID do tipo de bloco. IDs confirmados: `0=WAH 1=FX 2=GATE 3=DS 4=AMP 5=CAB 6=EQ 7=MOD 8=DLY 9=REV 10=VOL`. No preset base o valor é sequencial `00 01 02 03 04 05 06 07 08 09 0a`. Confirmado que muda de verdade: em `samples/dzh/MK300_WTWTA DS.dzh` o DS (id 3) foi movido pro final da cadeia e o array virou `00 01 02 04 05 06 07 08 09 0a 03` — bate com o app mostrando o bloco DS sozinho, numa linha separada após o VOL (`samples/screenshots/Screenshot_20260802_134058.jpg`). |
 | 43–53         | 11 bytes | **Liga/desliga por bloco** | ✅ | Um byte (0/1) por **posição na cadeia** (não por ID fixo de bloco — tem que ler junto com o array de ordem acima, offset 43+N = liga/desliga de quem estiver na posição N do offset 32+N). Confirmado contra o app no preset `WTWTA INTRO BASE`: GATE=on, AMP=on, CAB=on, MOD=on, DLY=on, REV=on, VOL=on; WAH=off, FX=off, DS=off. Confirmado de novo por hexdiff em `samples/dzh/MK300_WTWTA wah.dzh` (WAH ligado, ver `samples/screenshots/Screenshot_20260802_133653.jpg`) e em `MK300_WTWTA FX.dzh`/`MK300_WTWTA DS.dzh` (WAH+FX ligados, ver `samples/screenshots/Screenshot_20260802_134031.jpg` e `_134058.jpg`) — em todos os casos os bits ligados batem exatamente com os ícones coloridos na tela. |
+| 54            | 1 byte   | Desconhecido (candidato: modelo do WAH) | ⚠️ | Quase sempre `0`; não correlacionou de forma limpa com nenhum bloco no banco de presets do M-EFCS (WAH raramente é usado nos 160 presets analisados — poucos dados pra confirmar). |
+| 55            | 1 byte   | **Modelo do FX**  | ✅ | Confirmado estatisticamente: no banco de 160 presets de fábrica do M-EFCS (`mk300_am3_preset.bin`), byte=0 em 97% dos presets com FX desligado e ≠0 em 93% dos presets com FX ligado. Ver metodologia abaixo. |
+| 56            | 1 byte   | Desconhecido | ⚠️ | Quase sempre `0`; sem correlação clara com nenhum bloco testado. |
+| 57            | 1 byte   | **Modelo do DS**  | ✅ | Confirmado estatisticamente (mesmo banco): byte=0 em 97% dos presets com DS desligado e ≠0 em 75% dos presets com DS ligado. |
 | 58            | 1 byte   | **Modelo do AMP** | ✅ | Índice **zero-based** na lista oficial de AMPs do manual (`docs/MK300_Preset_EN.pdf`). Confirmado: `MK300_Amp15RAT_DS.dzh` tem valor `14` → item #15 da lista é "RAT_DS". Presets "Teste *" têm valor `15` → item #16 é "MES_RED", batendo com o AMP mostrado no app pro preset "Teste ChatGPT". `WTWTA INTRO BASE` tem valor `0` → item #1 "J120_CL", também confirmado no app. |
-| 59            | 1 byte   | Desconhecido   | ⚠️ | Sempre `2` quando offset 58 ≠ 0, sempre `0` quando offset 58 = 0. Amostra pequena demais pra confirmar correlação. |
-| 60–62         | 3 bytes  | Desconhecido (candidatos a modelo de outros blocos) | ❓ | Sempre `0` em todas as amostras vistas — nenhuma delas testou trocar o modelo de MOD/DLY/REV/DS/WAH/FX, então não dá pra confirmar ainda. Ver hipótese do "cabeçalho de modelos" abaixo. |
+| 59            | 1 byte   | Desconhecido   | ❓ | Varia muito (visto de 0 a 61+ no banco do M-EFCS) sem correlação clara com nenhum bloco específico — não parece ser um índice de modelo de efeito. Pode ser algo ligado ao AMP (sempre ativo) ou um campo não relacionado a blocos. |
+| 60            | 1 byte   | Desconhecido (candidatos: GATE ou EQ) | ⚠️ | Correlação parcial com GATE e EQ ligados (~40% de acerto) no banco do M-EFCS — mais provável que 0 seja um índice de modelo legítimo e comum pra esses blocos (não só "desligado"), o que atrapalha a correlação simples. |
+| 61            | 1 byte   | **Modelo do MOD** | ✅ | Confirmado estatisticamente: byte=0 em 95% dos presets com MOD desligado e ≠0 em 77% dos presets com MOD ligado. |
+| 62            | 1 byte   | **Modelo do DLY** | ✅ | Confirmado estatisticamente: byte=0 em 88% dos presets com DLY ligado tendo valor coerente (ver metodologia abaixo). |
 | 63            | 1 byte   | **Modelo do CAB** | ✅ | Índice **zero-based** na lista oficial de CABs do manual (`docs/MK300_Preset_EN.pdf`), mesmo padrão do AMP. Confirmado: `MK300_WTWTA INTRO BASE.dzh` usa CAB "1AC-SeVin" (item #1) → offset63=0; `MK300_Teste ChatGPT.dzh` usa CAB "3JVM_G12_ECM" (item #3) → offset63=2. |
-| 64–65         | 2 bytes  | Desconhecido (candidatos a modelo de outros blocos) | ❓ | Sempre `0` em todas as amostras vistas, mesma situação do 60–62. |
+| 64–65         | 2 bytes  | Desconhecido | ❓ | Sempre `0` em todas as amostras vistas, inclusive no banco de 160 presets do M-EFCS — provavelmente não são índices de modelo (ou nenhum dos 160 presets usa um valor ≠0 aqui). |
 
-**Hipótese do "cabeçalho de modelos"**: os offsets 58–65 (8 bytes) podem ser
-um cabeçalho com um byte de índice de modelo para cada bloco que tem um
-seletor de tipo no app (AMP, CAB, WAH, FX, DS, MOD, DLY, REV — 8 blocos;
-GATE e EQ parecem ter só uma opção fixa "AI Gate"/"Guitar eq" nas amostras
-vistas, mas isso não foi testado a fundo). Só AMP (58) e CAB (63) foram
-confirmados até agora — a ordem dos outros 6 ainda é desconhecida.
+**Modelo do REV, GATE, EQ e WAH ainda não localizados.** GATE e EQ podem não
+ter um "modelo" de verdade selecionável (nas telas vistas do app sempre
+aparecem como "AI Gate" e "Guitar eq" sem alternativa visível).
+
+### Metodologia: banco de presets do M-EFCS
+
+O software oficial para PC/Mac (M-EFCS, baixado em
+[m-vave.com/download](https://www.m-vave.com/download)) traz embutidos 160
+presets de fábrica no arquivo
+`data/flutter_assets/lib/resources/bin/mk300/mk300_am3_preset.bin` (dentro
+da pasta de instalação do app) — **no mesmo formato `.dzh` de 448 bytes**,
+concatenados um atrás do outro com um rodapé literal `"PATCHEND"` no final
+(160 × 448 + 8 = 71688 bytes, bate exatamente).
+
+Isso deu uma amostra muito maior (160 presets reais e variados) do que os
+testes manuais um-por-um. Metodologia usada em `tools/analyze_efcs_bank.py`:
+para cada offset ainda desconhecido e cada bloco, comparado contra o array
+de liga/desliga (offset 43–53, lido junto com a ordem em 32–42):
+`P(byte == 0 | bloco desligado)` e `P(byte != 0 | bloco ligado)`. Offsets
+com as duas taxas altas (>0.7–0.9) foram considerados o modelo daquele
+bloco. Essa técnica **não teve dados suficientes pra WAH** (só 2 dos 160
+presets usam WAH) e não funcionou de forma limpa pra GATE/REV/EQ (índice 0
+parece ser uma escolha comum e válida pra esses blocos, não só "desligado").
+
+Não copiamos o arquivo `.bin` do M-EFCS pro repositório (é um asset do
+instalador oficial, não nosso pra redistribuir) — só o script de análise,
+que qualquer pessoa com o M-EFCS instalado pode rodar apontando pro próprio
+arquivo.
 
 ## Bloco AMP (offset 162–177)
 

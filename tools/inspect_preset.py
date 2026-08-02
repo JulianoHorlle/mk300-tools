@@ -24,8 +24,10 @@ def main() -> None:
         print(f"  preset vol: {preset.preset_vol}")
         print(f"  bpm: {preset.bpm}")
         print(f"  wah: value={preset.wah.value} gain={preset.wah.gain} level={preset.wah.level}")
-        print(f"  fx: speed={preset.fx.speed_hz}Hz q={preset.fx.q} mix={preset.fx.mix} width={preset.fx.width}")
+        print(f"  fx: model={preset.fx.model} speed={preset.fx.speed_hz}Hz q={preset.fx.q} "
+              f"mix={preset.fx.mix} width={preset.fx.width}")
         print(f"  gate: gate={preset.gate.gate} bias={preset.gate.bias}")
+        print(f"  ds model: {preset.ds.model}")
         for field in ("gain", "level", "bass", "middle", "treble", "reso", "presence", "bright"):
             print(f"    ds.{field:9s}: {getattr(preset.ds, field)}")
         print(f"  amp model: {preset.amp.model}")
@@ -36,6 +38,8 @@ def main() -> None:
             print(f"    {field:9s}: {getattr(preset.amp, field)}")
         print(f"  cab: model={preset.cab.model} level={preset.cab.level} low_cut={preset.cab.low_cut} "
               f"high_cut={preset.cab.high_cut_hz}Hz")
+        print(f"  mod model: {preset.mod.model}")
+        print(f"  dly model: {preset.dly.model}")
         print(f"  mod: speed={preset.mod.speed_hz}Hz depth={preset.mod.depth} mix={preset.mod.mix}")
         print(f"  dly: time={preset.dly.time_ms}ms feedback={preset.dly.feedback} mix={preset.dly.mix}")
         print(f"  rev: decay={preset.rev.decay} mix={preset.rev.mix} "

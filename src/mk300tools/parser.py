@@ -20,7 +20,11 @@ PRESET_VOL_OFFSET = 24
 BPM_OFFSET = 26
 
 AMP_MODEL_OFFSET = 58
+FX_MODEL_OFFSET = 55
+DS_MODEL_OFFSET = 57
 CAB_MODEL_OFFSET = 63
+MOD_MODEL_OFFSET = 61
+DLY_MODEL_OFFSET = 62
 
 WAH_OFFSET = 66
 WAH_PARAM_FIELDS = ("value", "gain", "level")
@@ -72,6 +76,7 @@ class WahBlock:
 
 @dataclass
 class FxBlock:
+    model: int
     speed_raw: int  # raw value; actual speed in Hz = speed_raw / 10
     q: int
     mix: int
@@ -91,6 +96,7 @@ class GateBlock:
 
 @dataclass
 class DsBlock:
+    model: int
     gain: int
     level: int
     bass: int
@@ -164,6 +170,7 @@ class CabBlock:
 
 @dataclass
 class ModBlock:
+    model: int
     speed_raw: int  # raw value; actual speed in Hz = speed_raw / 10
     depth: int
     mix: int
@@ -175,6 +182,7 @@ class ModBlock:
 
 @dataclass
 class DlyBlock:
+    model: int
     time_ms: int
     feedback: int
     mix: int
@@ -219,9 +227,9 @@ def load(path: str | Path) -> Preset:
     bpm = struct.unpack_from("<H", data, BPM_OFFSET)[0]
 
     wah = WahBlock(*struct.unpack_from(WAH_PARAMS_STRUCT, data, WAH_OFFSET))
-    fx = FxBlock(*struct.unpack_from(FX_PARAMS_STRUCT, data, FX_OFFSET))
+    fx = FxBlock(data[FX_MODEL_OFFSET], *struct.unpack_from(FX_PARAMS_STRUCT, data, FX_OFFSET))
     gate = GateBlock(*struct.unpack_from(GATE_PARAMS_STRUCT, data, GATE_OFFSET))
-    ds = DsBlock(*struct.unpack_from(DS_PARAMS_STRUCT, data, DS_OFFSET))
+    ds = DsBlock(data[DS_MODEL_OFFSET], *struct.unpack_from(DS_PARAMS_STRUCT, data, DS_OFFSET))
 
     amp_model = data[AMP_MODEL_OFFSET]
     amp_values = struct.unpack_from(AMP_PARAMS_STRUCT, data, AMP_PARAMS_OFFSET)
@@ -232,8 +240,8 @@ def load(path: str | Path) -> Preset:
     cab_model = data[CAB_MODEL_OFFSET]
     cab_values = struct.unpack_from(CAB_PARAMS_STRUCT, data, CAB_OFFSET)
     cab = CabBlock(cab_model, *cab_values)
-    mod = ModBlock(*struct.unpack_from(MOD_PARAMS_STRUCT, data, MOD_OFFSET))
-    dly = DlyBlock(*struct.unpack_from(DLY_PARAMS_STRUCT, data, DLY_OFFSET))
+    mod = ModBlock(data[MOD_MODEL_OFFSET], *struct.unpack_from(MOD_PARAMS_STRUCT, data, MOD_OFFSET))
+    dly = DlyBlock(data[DLY_MODEL_OFFSET], *struct.unpack_from(DLY_PARAMS_STRUCT, data, DLY_OFFSET))
     rev = RevBlock(*struct.unpack_from(REV_PARAMS_STRUCT, data, REV_OFFSET))
 
     return Preset(
@@ -273,12 +281,14 @@ def save(path: str | Path, preset: Preset) -> None:
     wah_values = tuple(getattr(preset.wah, field) for field in WAH_PARAM_FIELDS)
     struct.pack_into(WAH_PARAMS_STRUCT, data, WAH_OFFSET, *wah_values)
 
+    data[FX_MODEL_OFFSET] = preset.fx.model
     fx_values = tuple(getattr(preset.fx, field) for field in FX_PARAM_FIELDS)
     struct.pack_into(FX_PARAMS_STRUCT, data, FX_OFFSET, *fx_values)
 
     gate_values = tuple(getattr(preset.gate, field) for field in GATE_PARAM_FIELDS)
     struct.pack_into(GATE_PARAMS_STRUCT, data, GATE_OFFSET, *gate_values)
 
+    data[DS_MODEL_OFFSET] = preset.ds.model
     ds_values = tuple(getattr(preset.ds, field) for field in DS_PARAM_FIELDS)
     struct.pack_into(DS_PARAMS_STRUCT, data, DS_OFFSET, *ds_values)
 
@@ -293,9 +303,11 @@ def save(path: str | Path, preset: Preset) -> None:
     cab_values = tuple(getattr(preset.cab, field) for field in CAB_PARAM_FIELDS)
     struct.pack_into(CAB_PARAMS_STRUCT, data, CAB_OFFSET, *cab_values)
 
+    data[MOD_MODEL_OFFSET] = preset.mod.model
     mod_values = tuple(getattr(preset.mod, field) for field in MOD_PARAM_FIELDS)
     struct.pack_into(MOD_PARAMS_STRUCT, data, MOD_OFFSET, *mod_values)
 
+    data[DLY_MODEL_OFFSET] = preset.dly.model
     dly_values = tuple(getattr(preset.dly, field) for field in DLY_PARAM_FIELDS)
     struct.pack_into(DLY_PARAMS_STRUCT, data, DLY_OFFSET, *dly_values)
 

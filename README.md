@@ -20,11 +20,13 @@ parâmetros de preset).
 - [x] Fase 1: **todos os 10 blocos de parâmetros mapeados** (AMP, CAB, MOD,
       DLY, REV, GATE, WAH, FX, DS, EQ) e validados por hexdiff + comparação
       com o app oficial (ver [`docs/offsets.md`](docs/offsets.md)).
+- [x] Modelos de AMP, CAB, FX, DS, MOD e DLY mapeados (offsets 58, 63, 55,
+      57, 61, 62) — os 4 últimos descobertos estatisticamente a partir do
+      banco de 160 presets de fábrica embutido no software oficial M-EFCS
+      (ver "Metodologia: banco de presets do M-EFCS" em
+      [`docs/offsets.md`](docs/offsets.md)).
+- [ ] Modelo de GATE, REV, EQ e WAH ainda não localizado.
 - [ ] Confirmar offsets 20–23 e 59 (candidatos a ID/checksum).
-- [ ] Descobrir onde ficam os *modelos* selecionados de cada bloco de efeito
-      (hoje só temos os parâmetros, não o tipo escolhido — exceto AMP).
-- [ ] Parser/writer cobrindo o preset inteiro (nome, header, todos os
-      blocos de efeito).
 - [ ] Editor gráfico.
 
 ## Estrutura do repositório
@@ -69,6 +71,15 @@ ignorando as faixas já mapeadas (útil pra testes cumulativos):
 
 ```bash
 python tools/find_new_offsets.py "samples/dzh/MK300_WTWTA INTRO BASE.dzh" "samples/dzh/MK300_WTWTA wah value 66.dzh"
+```
+
+Analisar o banco de 160 presets de fábrica embutido no M-EFCS (se instalado
+localmente) pra descobrir novos offsets por correlação estatística — veja
+"Metodologia: banco de presets do M-EFCS" em
+[`docs/offsets.md`](docs/offsets.md):
+
+```bash
+python tools/analyze_efcs_bank.py "C:/M-EFCS/data/flutter_assets/lib/resources/bin/mk300/mk300_am3_preset.bin"
 ```
 
 Usar o parser em código:
