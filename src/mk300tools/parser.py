@@ -20,6 +20,7 @@ PRESET_VOL_OFFSET = 24
 BPM_OFFSET = 26
 
 AMP_MODEL_OFFSET = 58
+CAB_MODEL_OFFSET = 63
 
 WAH_OFFSET = 66
 WAH_PARAM_FIELDS = ("value", "gain", "level")
@@ -151,6 +152,7 @@ class AmpBlock:
 
 @dataclass
 class CabBlock:
+    model: int
     level: int
     low_cut: int
     high_cut_raw: int  # raw value; actual cutoff in Hz = high_cut_raw * 100
@@ -227,7 +229,9 @@ def load(path: str | Path) -> Preset:
 
     eq = EqBlock(*struct.unpack_from(EQ_PARAMS_STRUCT, data, EQ_OFFSET))
 
-    cab = CabBlock(*struct.unpack_from(CAB_PARAMS_STRUCT, data, CAB_OFFSET))
+    cab_model = data[CAB_MODEL_OFFSET]
+    cab_values = struct.unpack_from(CAB_PARAMS_STRUCT, data, CAB_OFFSET)
+    cab = CabBlock(cab_model, *cab_values)
     mod = ModBlock(*struct.unpack_from(MOD_PARAMS_STRUCT, data, MOD_OFFSET))
     dly = DlyBlock(*struct.unpack_from(DLY_PARAMS_STRUCT, data, DLY_OFFSET))
     rev = RevBlock(*struct.unpack_from(REV_PARAMS_STRUCT, data, REV_OFFSET))
@@ -285,6 +289,7 @@ def save(path: str | Path, preset: Preset) -> None:
     eq_values = tuple(getattr(preset.eq, field) for field in EQ_PARAM_FIELDS)
     struct.pack_into(EQ_PARAMS_STRUCT, data, EQ_OFFSET, *eq_values)
 
+    data[CAB_MODEL_OFFSET] = preset.cab.model
     cab_values = tuple(getattr(preset.cab, field) for field in CAB_PARAM_FIELDS)
     struct.pack_into(CAB_PARAMS_STRUCT, data, CAB_OFFSET, *cab_values)
 

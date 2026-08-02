@@ -30,6 +30,16 @@ o que serve como validação cruzada independente.
 | 43–53         | 11 bytes | **Liga/desliga por bloco** | ✅ | Um byte (0/1) por **posição na cadeia** (não por ID fixo de bloco — tem que ler junto com o array de ordem acima, offset 43+N = liga/desliga de quem estiver na posição N do offset 32+N). Confirmado contra o app no preset `WTWTA INTRO BASE`: GATE=on, AMP=on, CAB=on, MOD=on, DLY=on, REV=on, VOL=on; WAH=off, FX=off, DS=off. Confirmado de novo por hexdiff em `samples/dzh/MK300_WTWTA wah.dzh` (WAH ligado, ver `samples/screenshots/Screenshot_20260802_133653.jpg`) e em `MK300_WTWTA FX.dzh`/`MK300_WTWTA DS.dzh` (WAH+FX ligados, ver `samples/screenshots/Screenshot_20260802_134031.jpg` e `_134058.jpg`) — em todos os casos os bits ligados batem exatamente com os ícones coloridos na tela. |
 | 58            | 1 byte   | **Modelo do AMP** | ✅ | Índice **zero-based** na lista oficial de AMPs do manual (`docs/MK300_Preset_EN.pdf`). Confirmado: `MK300_Amp15RAT_DS.dzh` tem valor `14` → item #15 da lista é "RAT_DS". Presets "Teste *" têm valor `15` → item #16 é "MES_RED", batendo com o AMP mostrado no app pro preset "Teste ChatGPT". `WTWTA INTRO BASE` tem valor `0` → item #1 "J120_CL", também confirmado no app. |
 | 59            | 1 byte   | Desconhecido   | ⚠️ | Sempre `2` quando offset 58 ≠ 0, sempre `0` quando offset 58 = 0. Amostra pequena demais pra confirmar correlação. |
+| 60–62         | 3 bytes  | Desconhecido (candidatos a modelo de outros blocos) | ❓ | Sempre `0` em todas as amostras vistas — nenhuma delas testou trocar o modelo de MOD/DLY/REV/DS/WAH/FX, então não dá pra confirmar ainda. Ver hipótese do "cabeçalho de modelos" abaixo. |
+| 63            | 1 byte   | **Modelo do CAB** | ✅ | Índice **zero-based** na lista oficial de CABs do manual (`docs/MK300_Preset_EN.pdf`), mesmo padrão do AMP. Confirmado: `MK300_WTWTA INTRO BASE.dzh` usa CAB "1AC-SeVin" (item #1) → offset63=0; `MK300_Teste ChatGPT.dzh` usa CAB "3JVM_G12_ECM" (item #3) → offset63=2. |
+| 64–65         | 2 bytes  | Desconhecido (candidatos a modelo de outros blocos) | ❓ | Sempre `0` em todas as amostras vistas, mesma situação do 60–62. |
+
+**Hipótese do "cabeçalho de modelos"**: os offsets 58–65 (8 bytes) podem ser
+um cabeçalho com um byte de índice de modelo para cada bloco que tem um
+seletor de tipo no app (AMP, CAB, WAH, FX, DS, MOD, DLY, REV — 8 blocos;
+GATE e EQ parecem ter só uma opção fixa "AI Gate"/"Guitar eq" nas amostras
+vistas, mas isso não foi testado a fundo). Só AMP (58) e CAB (63) foram
+confirmados até agora — a ordem dos outros 6 ainda é desconhecida.
 
 ## Bloco AMP (offset 162–177)
 

@@ -15,6 +15,7 @@ KNOWN_RANGES = [
     (24, 28),    # preset vol, bpm
     (32, 54),    # block order + enabled arrays
     (58, 60),    # amp model + unknown byte 59
+    (63, 64),    # cab model
     (96, 98),    # FX Width (tentative)
     (114, 118),  # GATE: gate, bias
     (162, 178),  # AMP block

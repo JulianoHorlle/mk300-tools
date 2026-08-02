@@ -93,6 +93,7 @@ class TestParser(unittest.TestCase):
         # samples/screenshots/Screenshot_20260802_112634.jpg shows this exact
         # preset's CAB panel: Level=50, Low Cut=20, High Cut=16.6K
         preset = load(SAMPLES / "MK300_Teste ChatGPT.dzh")
+        self.assertEqual(preset.cab.model, 2)  # zero-based: item #3 "3JVM_G12_ECM"
         self.assertEqual(preset.cab.level, 50)
         self.assertEqual(preset.cab.low_cut, 20)
         self.assertEqual(preset.cab.high_cut_hz, 16600)
@@ -101,6 +102,7 @@ class TestParser(unittest.TestCase):
         # samples/screenshots/Screenshot_20260802_115{154,200,229,235}.jpg
         # show this exact preset's CAB/REV/DLY/MOD panels.
         preset = load(SAMPLES / "MK300_WTWTA INTRO BASE.dzh")
+        self.assertEqual(preset.cab.model, 0)  # zero-based: item #1 "1AC-SeVin"
         self.assertEqual(preset.cab.level, 80)
         self.assertEqual(preset.cab.low_cut, 20)
         self.assertEqual(preset.cab.high_cut_hz, 18000)
