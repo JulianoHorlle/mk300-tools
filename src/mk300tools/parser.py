@@ -49,7 +49,7 @@ REV_PARAMS_STRUCT = f"<{len(REV_PARAM_FIELDS)}H"
 @dataclass
 class GateBlock:
     gate: int
-    bias: int  # offset candidate, not yet confirmed by an isolated test — see docs/offsets.md
+    bias: int
 
 
 @dataclass

@@ -41,6 +41,12 @@ class TestParser(unittest.TestCase):
         self.assertEqual(preset.gate.gate, 77)
         self.assertEqual(preset.gate.bias, 50)
 
+    def test_gate_bias_isolated(self):
+        # differs from MK300_WTWTA gate77.dzh by exactly one byte (offset 116)
+        preset = load(SAMPLES / "MK300_WTWTA gate bias63.dzh")
+        self.assertEqual(preset.gate.gate, 77)
+        self.assertEqual(preset.gate.bias, 63)
+
     def test_cab_block_matches_app_screenshot(self):
         # samples/screenshots/Screenshot_20260802_112634.jpg shows this exact
         # preset's CAB panel: Level=50, Low Cut=20, High Cut=16.6K
