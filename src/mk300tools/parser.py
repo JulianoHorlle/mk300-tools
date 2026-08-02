@@ -21,9 +21,21 @@ BPM_OFFSET = 26
 
 AMP_MODEL_OFFSET = 58
 
+WAH_OFFSET = 66
+WAH_PARAM_FIELDS = ("value", "gain", "level")
+WAH_PARAMS_STRUCT = f"<{len(WAH_PARAM_FIELDS)}H"
+
+FX_OFFSET = 90
+FX_PARAM_FIELDS = ("speed_raw", "q", "mix", "width")
+FX_PARAMS_STRUCT = f"<{len(FX_PARAM_FIELDS)}H"
+
 GATE_OFFSET = 114
 GATE_PARAM_FIELDS = ("gate", "bias")
 GATE_PARAMS_STRUCT = f"<{len(GATE_PARAM_FIELDS)}H"
+
+DS_OFFSET = 138
+DS_PARAM_FIELDS = ("gain", "level", "bass", "middle", "treble", "reso", "presence", "bright")
+DS_PARAMS_STRUCT = f"<{len(DS_PARAM_FIELDS)}H"
 
 AMP_PARAMS_OFFSET = 162
 AMP_PARAM_FIELDS = ("gain", "level", "bass", "middle", "treble", "reso", "presence", "bright")
@@ -47,9 +59,40 @@ REV_PARAMS_STRUCT = f"<{len(REV_PARAM_FIELDS)}H"
 
 
 @dataclass
+class WahBlock:
+    value: int
+    gain: int
+    level: int
+
+
+@dataclass
+class FxBlock:
+    speed_raw: int  # raw value; actual speed in Hz = speed_raw / 10
+    q: int
+    mix: int
+    width: int
+
+    @property
+    def speed_hz(self) -> float:
+        return self.speed_raw / 10
+
+
+@dataclass
 class GateBlock:
     gate: int
     bias: int
+
+
+@dataclass
+class DsBlock:
+    gain: int
+    level: int
+    bass: int
+    middle: int
+    treble: int
+    reso: int
+    presence: int
+    bright: int
 
 
 @dataclass
@@ -108,7 +151,10 @@ class Preset:
     name: str
     preset_vol: int
     bpm: int
+    wah: WahBlock
+    fx: FxBlock
     gate: GateBlock
+    ds: DsBlock
     amp: AmpBlock
     cab: CabBlock
     mod: ModBlock
@@ -128,7 +174,10 @@ def load(path: str | Path) -> Preset:
     preset_vol = struct.unpack_from("<H", data, PRESET_VOL_OFFSET)[0]
     bpm = struct.unpack_from("<H", data, BPM_OFFSET)[0]
 
+    wah = WahBlock(*struct.unpack_from(WAH_PARAMS_STRUCT, data, WAH_OFFSET))
+    fx = FxBlock(*struct.unpack_from(FX_PARAMS_STRUCT, data, FX_OFFSET))
     gate = GateBlock(*struct.unpack_from(GATE_PARAMS_STRUCT, data, GATE_OFFSET))
+    ds = DsBlock(*struct.unpack_from(DS_PARAMS_STRUCT, data, DS_OFFSET))
 
     amp_model = data[AMP_MODEL_OFFSET]
     amp_values = struct.unpack_from(AMP_PARAMS_STRUCT, data, AMP_PARAMS_OFFSET)
@@ -143,7 +192,10 @@ def load(path: str | Path) -> Preset:
         name=name,
         preset_vol=preset_vol,
         bpm=bpm,
+        wah=wah,
+        fx=fx,
         gate=gate,
+        ds=ds,
         amp=amp,
         cab=cab,
         mod=mod,
@@ -169,8 +221,17 @@ def save(path: str | Path, preset: Preset) -> None:
     struct.pack_into("<H", data, PRESET_VOL_OFFSET, preset.preset_vol)
     struct.pack_into("<H", data, BPM_OFFSET, preset.bpm)
 
+    wah_values = tuple(getattr(preset.wah, field) for field in WAH_PARAM_FIELDS)
+    struct.pack_into(WAH_PARAMS_STRUCT, data, WAH_OFFSET, *wah_values)
+
+    fx_values = tuple(getattr(preset.fx, field) for field in FX_PARAM_FIELDS)
+    struct.pack_into(FX_PARAMS_STRUCT, data, FX_OFFSET, *fx_values)
+
     gate_values = tuple(getattr(preset.gate, field) for field in GATE_PARAM_FIELDS)
     struct.pack_into(GATE_PARAMS_STRUCT, data, GATE_OFFSET, *gate_values)
+
+    ds_values = tuple(getattr(preset.ds, field) for field in DS_PARAM_FIELDS)
+    struct.pack_into(DS_PARAMS_STRUCT, data, DS_OFFSET, *ds_values)
 
     data[AMP_MODEL_OFFSET] = preset.amp.model
     amp_values = tuple(getattr(preset.amp, field) for field in AMP_PARAM_FIELDS)

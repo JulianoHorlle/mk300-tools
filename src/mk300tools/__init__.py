@@ -1,4 +1,17 @@
-from .parser import AmpBlock, CabBlock, DlyBlock, GateBlock, ModBlock, Preset, RevBlock, load, save
+from .parser import (
+    AmpBlock,
+    CabBlock,
+    DlyBlock,
+    DsBlock,
+    FxBlock,
+    GateBlock,
+    ModBlock,
+    Preset,
+    RevBlock,
+    WahBlock,
+    load,
+    save,
+)
 
 __all__ = [
     "AmpBlock",
@@ -7,6 +20,9 @@ __all__ = [
     "DlyBlock",
     "RevBlock",
     "GateBlock",
+    "WahBlock",
+    "FxBlock",
+    "DsBlock",
     "Preset",
     "load",
     "save",

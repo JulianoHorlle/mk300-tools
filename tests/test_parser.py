@@ -47,6 +47,36 @@ class TestParser(unittest.TestCase):
         self.assertEqual(preset.gate.gate, 77)
         self.assertEqual(preset.gate.bias, 63)
 
+    def test_wah_block_cumulative_chain(self):
+        # samples/dzh/MK300_WTWTA wah *.dzh form a cumulative chain (each
+        # file adds one more changed parameter on top of the previous one),
+        # built from WTWTA INTRO BASE. Filenames name the intended value.
+        preset = load(SAMPLES / "MK300_WTWTA wah level 70.dzh")
+        self.assertEqual(preset.wah.value, 66)
+        self.assertEqual(preset.wah.gain, 58)
+        self.assertEqual(preset.wah.level, 70)
+
+    def test_fx_block_cumulative_chain(self):
+        preset = load(SAMPLES / "MK300_WTWTA FX width 60.dzh")
+        self.assertEqual(preset.fx.speed_hz, 4.4)
+        self.assertEqual(preset.fx.q, 67)
+        self.assertEqual(preset.fx.mix, 100)
+        self.assertEqual(preset.fx.width, 60)
+
+    def test_ds_block_cumulative_chain(self):
+        # Bass ends up at 76 rather than the 66 named in the filename —
+        # likely touchscreen slider imprecision (see docs/offsets.md), not
+        # an offset error: every other field matches its filename exactly.
+        preset = load(SAMPLES / "MK300_WTWTA DS bright 77.dzh")
+        self.assertEqual(preset.ds.gain, 62)
+        self.assertEqual(preset.ds.level, 65)
+        self.assertEqual(preset.ds.bass, 76)
+        self.assertEqual(preset.ds.middle, 40)
+        self.assertEqual(preset.ds.treble, 59)
+        self.assertEqual(preset.ds.reso, 10)
+        self.assertEqual(preset.ds.presence, 74)
+        self.assertEqual(preset.ds.bright, 77)
+
     def test_cab_block_matches_app_screenshot(self):
         # samples/screenshots/Screenshot_20260802_112634.jpg shows this exact
         # preset's CAB panel: Level=50, Low Cut=20, High Cut=16.6K

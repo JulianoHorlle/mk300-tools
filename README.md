@@ -17,13 +17,15 @@ parâmetros de preset).
 
 ## Status
 
-- [x] Fase 1 (parcial): blocos AMP, CAB, MOD, DLY e REV mapeados e validados
-      por hexdiff + comparação com o app oficial.
-- [ ] Mapear GATE, WAH, FX, DS (localização aproximada já conhecida — falta
-      isolar os offsets exatos, ver [`docs/offsets.md`](docs/offsets.md)).
+- [x] Fase 1 (quase completa): blocos AMP, CAB, MOD, DLY, REV, GATE, WAH,
+      FX e DS mapeados e validados por hexdiff + comparação com o app
+      oficial. Falta só FX Level e confirmar DS Bass com um teste mais
+      preciso (ver [`docs/offsets.md`](docs/offsets.md)).
 - [ ] Confirmar offsets 20–23 e 59 (candidatos a ID/checksum).
-- [ ] Descobrir onde ficam os *modelos* selecionados de CAB/MOD/DLY/REV
-      (hoje só temos os parâmetros de cada um, não o tipo escolhido).
+- [ ] Descobrir onde ficam os *modelos* selecionados de cada bloco de efeito
+      (hoje só temos os parâmetros, não o tipo escolhido — exceto AMP).
+- [ ] Parser/writer cobrindo o preset inteiro (nome, header, todos os
+      blocos de efeito).
 - [ ] Editor gráfico.
 
 ## Estrutura do repositório
@@ -61,6 +63,13 @@ Tabular o bloco AMP de todas as amostras lado a lado:
 
 ```bash
 python tools/dump_amp_block.py
+```
+
+Isolar o(s) offset(s) novo(s) de um preset editado incrementalmente,
+ignorando as faixas já mapeadas (útil pra testes cumulativos):
+
+```bash
+python tools/find_new_offsets.py "samples/dzh/MK300_WTWTA INTRO BASE.dzh" "samples/dzh/MK300_WTWTA wah value 66.dzh"
 ```
 
 Usar o parser em código:

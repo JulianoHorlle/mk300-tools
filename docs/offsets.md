@@ -95,6 +95,46 @@ um campo compartilhado entre blocos (ex. divisão de sync padrão) ou coincidên
 
 Tipo do REV (Room/Plate/etc.) ainda não localizado.
 
+## Metodologia usada para WAH/FX/GATE/DS (cadeia cumulativa)
+
+Uma leva de amostras foi gerada de forma **cumulativa**: partindo do
+`WTWTA INTRO BASE`, cada arquivo soma mais um parâmetro alterado em cima do
+anterior (ex.: `wah value 66` → `wah gain 58` → `wah level 70` → `FX speed
+4.4` → ...). Em vez de precisar da ordem exata de salvamento, bastou
+comparar cada arquivo contra o preset base e **filtrar as faixas já
+conhecidas** (arrays de ordem/liga-desliga, GATE, AMP, CAB, MOD, DLY, REV) —
+o que sobra é o(s) parâmetro(s) novo(s) daquele arquivo. Script usado:
+`tools/find_new_offsets.py`. Depois, o número de bytes "sobrando" em cada
+arquivo forma uma cadeia de tamanho crescente (1, 2, 3, ... parâmetros a
+mais) que permite reconstruir a ordem e isolar cada campo.
+
+## Bloco WAH (offset 66–71)
+
+Tela do app (`samples/screenshots/Screenshot_20260802_133653.jpg`, tipo
+"X-Wah"): parâmetros **Value, Gain, Level**.
+
+| Offset (dec) | Campo | Confiança | Notas |
+|-------------:|-------|:---------:|-------|
+| 66–67 | Value | ✅ | uint16 LE. `samples/dzh/MK300_WTWTA wah value 66.dzh`: único byte alterado em relação ao base, 50→66. |
+| 68–69 | Gain  | ✅ | uint16 LE. `samples/dzh/MK300_WTWTA wah gain 58.dzh`: único byte novo, 50→58. |
+| 70–71 | Level | ✅ | uint16 LE. `samples/dzh/MK300_WTWTA wah level 70.dzh`: único byte novo, 50→70. |
+
+Modelo do WAH (ex. "X-Wah") ainda não localizado.
+
+## Bloco FX (offset 90–97)
+
+Tela do app (`samples/screenshots/Screenshot_20260802_134031.jpg`, tipo
+"Wah-Wah"): parâmetros **Speed, Q, Mix, Width, Level** (+ botão Sync).
+
+| Offset (dec) | Campo | Confiança | Notas |
+|-------------:|-------|:---------:|-------|
+| 90–91 | Speed | ✅ | uint16 LE, valor bruto ÷ 10 = Hz (mesma escala do MOD). `samples/dzh/MK300_WTWTA FX speed 4.4.dzh`: único byte novo, 25→44 (=4.4Hz). |
+| 92–93 | Q     | ✅ | uint16 LE. `samples/dzh/MK300_WTWTA FX Q 67.dzh`: único byte novo, 50→67. |
+| 94–95 | Mix   | ✅ | uint16 LE. `samples/dzh/MK300_WTWTA FX Mix 100.dzh`: único byte novo, 80→100. |
+| 96–97 | Width | ✅ | uint16 LE. Já era candidato (25→42 num teste antigo não isolado); agora confirmado por teste limpo: `samples/dzh/MK300_WTWTA FX width 60.dzh` difere de `MK300_WTWTA FX Mix 100.dzh` por exatamente esse byte, 42→60. |
+
+Level do FX e modelo selecionado (ex. "Wah-Wah") ainda não localizados.
+
 ## Bloco GATE (offset 114–117)
 
 Tela do app (tipo "AI Gate"): parâmetros **Gate, Bias**.
@@ -104,58 +144,56 @@ Tela do app (tipo "AI Gate"): parâmetros **Gate, Bias**.
 | 114–115 | Gate | ✅ | uint16 LE. Teste isolado: partindo do `WTWTA INTRO BASE` (Gate=50 default), só o Gate foi mudado pra 77 e salvo como `samples/dzh/MK300_WTWTA gate77.dzh` (`samples/screenshots/Screenshot_20260802_135230.jpg`). Único byte de parâmetro que mudou (fora do array de ordem/liga-desliga e do FX Width já conhecido) foi o offset 114: 50→77. |
 | 116–117 | Bias | ✅ | uint16 LE. Teste isolado: `samples/dzh/MK300_WTWTA gate bias63.dzh` (Bias=63, Gate continua 77) difere de `MK300_WTWTA gate77.dzh` em **um único byte**: offset 116, 50→63. |
 
-## Bloco FX (offset 96, parcial)
-
-Tela do app (`samples/screenshots/Screenshot_20260802_134031.jpg`, tipo
-"Wah-Wah"): parâmetros **Speed, Q, Mix, Width, Level** (+ botão Sync).
-
-| Offset (dec) | Campo | Confiança | Notas |
-|-------------:|-------|:---------:|-------|
-| 96–97 | Width (provável) | ⚠️ | uint16 LE. Único byte que mudou (25→42) entre `samples/dzh/MK300_WTWTA FX.dzh`/`MK300_WTWTA DS.dzh` e o preset base, e 42 é exatamente o valor de Width na tela. Não é um teste 100% isolado (o preset foi construído incrementalmente, então não dá pra descartar coincidência) — tratar como forte candidato, não confirmado. |
-
-Speed=2.5, Q=50, Mix=80 e Level=50 não mudaram em relação ao preset base, ou
-seja, provavelmente já eram os valores padrão nessa amostra — os offsets
-deles continuam desconhecidos.
-
-## Bloco DS (offset desconhecido)
+## Bloco DS (offset 138–153)
 
 Tela do app (`samples/screenshots/Screenshot_20260802_134058.jpg`, tipo
 "1BLUES_OD"): usa os **mesmos 8 parâmetros do AMP** (Gain, Level, Bass,
-Middle, Treble, Reso, Pres, Bright), todos em `50/50/50/50/50/0/50/100`
-(idênticos ao default do AMP). Como nenhum valor fugiu do padrão, o hexdiff
-não revelou os offsets — precisa de um teste com pelo menos um parâmetro do
-DS diferente de 50 (ex. Gain=77) pra isolar.
+Middle, Treble, Reso, Pres, Bright) — e, confirmado agora, no **mesmo layout
+e ordem do bloco AMP**, só que 24 bytes antes (`162 - 24 = 138`).
+
+| Offset (dec) | Campo    | Confiança | Notas |
+|-------------:|----------|:---------:|-------|
+| 138–139 | Gain     | ✅ | `samples/dzh/MK300_WTWTA DS gain 62.dzh`: 50→62, bate com o nome do arquivo. |
+| 140–141 | Level    | ✅ | `samples/dzh/MK300_WTWTA DS Level 65.dzh`: 50→65, bate. |
+| 142–143 | Bass     | ⚠️ | Offset confirmado pela posição estrutural (idêntica ao AMP), mas `samples/dzh/MK300_WTWTA DS Bass 66.dzh` gravou o valor **76**, não 66 como o nome do arquivo sugere — provável imprecisão do slider ao arrastar (mesmo tipo de problema já visto no Middle do AMP, offset 168), não erro de offset. |
+| 144–145 | Middle   | ✅ | `samples/dzh/MK300_WTWTA DS Middle 40.dzh`: 50→40, bate. |
+| 146–147 | Treble   | ✅ | `samples/dzh/MK300_WTWTA DS treble 59.dzh`: 50→59, bate. |
+| 148–149 | Reso     | ✅ | `samples/dzh/MK300_WTWTA DS reso 10.dzh`: 0→10, bate. |
+| 150–151 | Presence | ✅ | `samples/dzh/MK300_WTWTA DS pres 74.dzh`: 50→74, bate. |
+| 152–153 | Bright   | ✅ | `samples/dzh/MK300_WTWTA DS bright 77.dzh`: 100→77, bate. |
+
+Modelo selecionado do DS (ex. "1BLUES_OD") ainda não localizado.
 
 ## Ainda não mapeado
 
-- Bloco WAH: parâmetros já vistos no app (`samples/screenshots/Screenshot_20260802_133653.jpg`,
-  tipo "X-Wah") são **Value, Gain, Level** — mas nas amostras vistas até agora
-  esses três sempre estavam em 50/50/50 (default), então ainda não dá pra
-  isolar os offsets deles. Falta uma amostra com Value/Gain/Level ≠ 50.
-- Bloco FX: Speed, Q, Mix, Level (só Width tem candidato, ver acima).
-- Bloco DS: todos os 8 parâmetros (ver acima).
+- FX Level (Speed, Q, Mix, Width já confirmados, ver acima).
+- DS Bass: confirmar com um teste isolado que capture o valor exato (o teste
+  atual gravou 76 em vez do 66 pretendido, ver nota acima).
 - Modelos selecionados de CAB/MOD/DLY/REV/FX/DS/WAH (índice do tipo, ex.
   "1BLUES_OD" ou "X-Wah" — só o do AMP foi confirmado, offset 58).
 - Byte 20–23 e 59 (candidatos a checksum/ID/categoria).
 - Byte 266/242/104 = sempre `0x6f` (111) nas amostras vistas — função desconhecida.
 - Restante do arquivo fora das faixas já mapeadas.
 
-## Como confirmar os blocos que faltam (GATE, WAH, FX, DS)
+## Como confirmar o que ainda falta (FX Level, DS Bass, modelos)
 
-A mesma técnica de "mudar um parâmetro por vez, a partir do mesmo preset
-base" usada pro AMP funciona aqui — o importante é sempre comparar contra o
-`WTWTA INTRO BASE.dzh` original (não contra a última amostra salva), senão
-mudanças anteriores acumuladas poluem o diff:
+A técnica de "mudar um parâmetro por vez, a partir do mesmo preset base"
+funciona bem mesmo com edições cumulativas — não precisa resetar pro
+`WTWTA INTRO BASE` a cada teste:
 
-1. Carregue `WTWTA INTRO BASE` no app, ligue **só** o bloco desejado (GATE,
-   WAH, FX ou DS), mude **um único** parâmetro pra um valor bem diferente de
-   50 (ex. 77), salve como preset novo com um nome descritivo (ex.
-   `WTWTA gate77`).
-2. Rode `python tools/hexdiff.py "samples/dzh/MK300_WTWTA INTRO BASE.dzh" "samples/dzh/MK300_WTWTA gate77.dzh"`.
-3. Ignorando os offsets já conhecidos do array de ordem/liga-desliga
-   (32–53), o offset que sobrar na faixa 62–161 é o parâmetro testado.
-4. Repita pra cada parâmetro que falta: GATE (Gate, Bias), WAH (Value, Gain,
-   Level), FX (Speed, Q, Mix, Level), DS (os 8 parâmetros tipo-AMP).
+1. Carregue o último preset salvo no app, mude **um único** parâmetro novo
+   pra um valor bem diferente de 50, salve com um nome descritivo incluindo
+   o valor (ex. `WTWTA FX level 30`).
+2. Rode `python tools/find_new_offsets.py "samples/dzh/MK300_WTWTA INTRO BASE.dzh" "samples/dzh/MK300_WTWTA FX level 30.dzh"`
+   — o script já filtra as faixas conhecidas (`KNOWN_RANGES` em
+   `tools/find_new_offsets.py`), então só sobra o offset novo.
+3. Se o valor gravado não bater com o nome do arquivo (como aconteceu com o
+   DS Bass), repita o teste usando um valor bem no meio de um clique/degrau
+   do slider, ou confirme visualmente antes de salvar.
+4. Pra achar os modelos selecionados (CAB/MOD/DLY/REV/FX/DS/WAH), troque só
+   o modelo (mantendo os parâmetros) e compare — provavelmente um único byte
+   perto do offset 58 (por analogia com o modelo do AMP) ou logo antes de
+   cada bloco de parâmetros.
 
 ## Como validar/expandir este mapa
 

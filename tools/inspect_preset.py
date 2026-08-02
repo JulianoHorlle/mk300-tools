@@ -23,7 +23,11 @@ def main() -> None:
         print(f"  nome: {preset.name!r}")
         print(f"  preset vol: {preset.preset_vol}")
         print(f"  bpm: {preset.bpm}")
+        print(f"  wah: value={preset.wah.value} gain={preset.wah.gain} level={preset.wah.level}")
+        print(f"  fx: speed={preset.fx.speed_hz}Hz q={preset.fx.q} mix={preset.fx.mix} width={preset.fx.width}")
         print(f"  gate: gate={preset.gate.gate} bias={preset.gate.bias}")
+        for field in ("gain", "level", "bass", "middle", "treble", "reso", "presence", "bright"):
+            print(f"    ds.{field:9s}: {getattr(preset.ds, field)}")
         print(f"  amp model: {preset.amp.model}")
         for field in ("gain", "level", "bass", "middle", "treble", "reso", "presence", "bright"):
             print(f"    {field:9s}: {getattr(preset.amp, field)}")
