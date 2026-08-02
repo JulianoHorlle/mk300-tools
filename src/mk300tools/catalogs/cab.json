@@ -1,0 +1,702 @@
+[
+  {
+    "index": 0,
+    "manual_number": 1,
+    "name": "AC-SeVin",
+    "type": "1x12",
+    "description": "Sampling AC SEVIN-Celestion Vintage 30 with MD421"
+  },
+  {
+    "index": 1,
+    "manual_number": 2,
+    "name": "JVM_1960_57",
+    "type": "4x12",
+    "description": "Sampling Marshall 1960A-JVM410 with SM57"
+  },
+  {
+    "index": 2,
+    "manual_number": 3,
+    "name": "JVM_G12_ECM",
+    "type": "4x12",
+    "description": "Sampling Marshall 1960A-Celestion G12 Vintage 30 with MD421"
+  },
+  {
+    "index": 3,
+    "manual_number": 4,
+    "name": "DELUXE REV",
+    "type": "1x12",
+    "description": "Sampling Fender Deluxe Twin Reverb with U87"
+  },
+  {
+    "index": 4,
+    "manual_number": 5,
+    "name": "BOG_57",
+    "type": "4x12",
+    "description": "Sampling Bogner Straight-Celestion Vintage 30 with SM57"
+  },
+  {
+    "index": 5,
+    "manual_number": 6,
+    "name": "FD120_7B",
+    "type": "4x12",
+    "description": "Sampling Fender 120W Straight with MD421"
+  },
+  {
+    "index": 6,
+    "manual_number": 7,
+    "name": "HESS_212DM",
+    "type": "2x12",
+    "description": "Sampling HESS Dual Vintage with MD421"
+  },
+  {
+    "index": 7,
+    "manual_number": 8,
+    "name": "HESS_212VTY",
+    "type": "2x12",
+    "description": "Sampling HESS Vintage with MD421"
+  },
+  {
+    "index": 8,
+    "manual_number": 9,
+    "name": "HIW412SWF",
+    "type": "4x12",
+    "description": "Sampling Hiwatt 412SWF Straight with SM57"
+  },
+  {
+    "index": 9,
+    "manual_number": 10,
+    "name": "MAR1960_412",
+    "type": "4x12",
+    "description": "Sampling Marshall 1960A Angled with M160"
+  },
+  {
+    "index": 10,
+    "manual_number": 11,
+    "name": "MESA_412_57",
+    "type": "4x12",
+    "description": "Sampling Mesa Boogie Recto Standard OS Straight with SM57"
+  },
+  {
+    "index": 11,
+    "manual_number": 12,
+    "name": "MESA_412_ECM",
+    "type": "4x12",
+    "description": "Sampling Mesa Boogie Recto Standard OS Straight with MD421"
+  },
+  {
+    "index": 12,
+    "manual_number": 13,
+    "name": "WANGS112_ECM",
+    "type": "1x12",
+    "description": "Sampling WANGS GS112-Celestion Vintage 30 with MD421"
+  },
+  {
+    "index": 13,
+    "manual_number": 14,
+    "name": "WANGS212_ECM",
+    "type": "2x12",
+    "description": "Sampling WANGS GS212-Celestion Vintage 30 with MD421"
+  },
+  {
+    "index": 14,
+    "manual_number": 15,
+    "name": "V30_MC834",
+    "type": "1x12",
+    "description": "Sampling Celestion Vintage 30 with MC834"
+  },
+  {
+    "index": 15,
+    "manual_number": 16,
+    "name": "V30_MD421",
+    "type": "1x12",
+    "description": "Sampling Celestion Vintage 30 with MD421"
+  },
+  {
+    "index": 16,
+    "manual_number": 17,
+    "name": "VOX_AC30",
+    "type": "2x12",
+    "description": "Sampling VOX AC30 -Celestion Blue with U87"
+  },
+  {
+    "index": 17,
+    "manual_number": 18,
+    "name": "FD_TW1971",
+    "type": "2x12",
+    "description": "Sampling Fender Twin Reverb 1971 with U87"
+  },
+  {
+    "index": 18,
+    "manual_number": 19,
+    "name": "FD_TW1980",
+    "type": "2x12",
+    "description": "Sampling Fender Twin Reverb 1980 with U87"
+  },
+  {
+    "index": 19,
+    "manual_number": 20,
+    "name": "FD_TW1988",
+    "type": "2x12",
+    "description": "Sampling Fender Twin Reverb 1988 with U87"
+  },
+  {
+    "index": 20,
+    "manual_number": 21,
+    "name": "FD_TW2000",
+    "type": "2x12",
+    "description": "Sampling Fender Twin Reverb 2000 with U87"
+  },
+  {
+    "index": 21,
+    "manual_number": 22,
+    "name": "M160_Center",
+    "type": "1x12",
+    "description": "Sampling Center Standard-Celestion Vintage 30 with M160"
+  },
+  {
+    "index": 22,
+    "manual_number": 23,
+    "name": "MD421_Center",
+    "type": "1x12",
+    "description": "Sampling Center Standard-Celestion Vintage 30 with MD421"
+  },
+  {
+    "index": 23,
+    "manual_number": 24,
+    "name": "Chug_L",
+    "type": "4x12",
+    "description": "Sampling Marshall 1960A + Mesa Boogie Recto with M160"
+  },
+  {
+    "index": 24,
+    "manual_number": 25,
+    "name": "Chug_R",
+    "type": "4x12",
+    "description": "Sampling Marshall 1960A + Mesa Boogie Recto with M160"
+  },
+  {
+    "index": 25,
+    "manual_number": 26,
+    "name": "EV_MIX_B",
+    "type": "4x12",
+    "description": "Sampling Electro-Voice with MD421"
+  },
+  {
+    "index": 26,
+    "manual_number": 27,
+    "name": "G12-EVH",
+    "type": "1x12",
+    "description": "Sampling EVH-Celestion G12 with SM57"
+  },
+  {
+    "index": 27,
+    "manual_number": 28,
+    "name": "G12-EVH_CT",
+    "type": "1x12",
+    "description": "Sampling EVH-Celestion G12 with U87"
+  },
+  {
+    "index": 28,
+    "manual_number": 29,
+    "name": "G12-EVH_i5",
+    "type": "1x12",
+    "description": "Sampling EVH-Celestion G12 with MC834"
+  },
+  {
+    "index": 29,
+    "manual_number": 30,
+    "name": "G12-EVH_m160",
+    "type": "1x12",
+    "description": "Sampling EVH-Celestion G12 with M160"
+  },
+  {
+    "index": 30,
+    "manual_number": 31,
+    "name": "Marshall_Box",
+    "type": "4x12",
+    "description": "Sampling Marshall Standard with SM57"
+  },
+  {
+    "index": 31,
+    "manual_number": 32,
+    "name": "BGN412V30",
+    "type": "4x12",
+    "description": "Sampling Bogner Straight-Celestion Vintage 30 with SM57"
+  },
+  {
+    "index": 32,
+    "manual_number": 33,
+    "name": "MESA_LS",
+    "type": "4x12",
+    "description": "Sampling Mesa Boogie Low Gain with SM57"
+  },
+  {
+    "index": 33,
+    "manual_number": 34,
+    "name": "MESA_CS",
+    "type": "4x12",
+    "description": "Sampling Mesa Boogie Clean with SM57"
+  },
+  {
+    "index": 34,
+    "manual_number": 35,
+    "name": "MESA_HS",
+    "type": "4x12",
+    "description": "Sampling Mesa Boogie High Gain with SM57"
+  },
+  {
+    "index": 35,
+    "manual_number": 36,
+    "name": "Recto_112",
+    "type": "1x12",
+    "description": "Sampling Mesa Boogie Recto with SM57"
+  },
+  {
+    "index": 36,
+    "manual_number": 37,
+    "name": "FRMAN112",
+    "type": "1x12",
+    "description": "Sampling Friedman-Celestion Vintage 30 with SM57"
+  },
+  {
+    "index": 37,
+    "manual_number": 38,
+    "name": "OR_112",
+    "type": "1x12",
+    "description": "Sampling Orange with SM57"
+  },
+  {
+    "index": 38,
+    "manual_number": 39,
+    "name": "HIFI_OK",
+    "type": "1x12",
+    "description": "Sampling HIFI Full Frequency with M160"
+  },
+  {
+    "index": 39,
+    "manual_number": 40,
+    "name": "Ranll_412",
+    "type": "4x12",
+    "description": "Sampling Randall Straight with SM57"
+  },
+  {
+    "index": 40,
+    "manual_number": 41,
+    "name": "OR_V30_212",
+    "type": "2x12",
+    "description": "Sampling Orange-Celestion Vintage 30 with SM57"
+  },
+  {
+    "index": 41,
+    "manual_number": 42,
+    "name": "OR_G75_212",
+    "type": "2x12",
+    "description": "Sampling Orange Guitar-Celestion G75 with MD421"
+  },
+  {
+    "index": 42,
+    "manual_number": 43,
+    "name": "RE_SUPER_412",
+    "type": "4x12",
+    "description": "Sampling RE Super with SM57"
+  },
+  {
+    "index": 43,
+    "manual_number": 44,
+    "name": "EGNL01_412",
+    "type": "4x12",
+    "description": "Sampling Engel with SM57"
+  },
+  {
+    "index": 44,
+    "manual_number": 45,
+    "name": "EGNL02_412",
+    "type": "4x12",
+    "description": "Sampling Engel with SM57"
+  },
+  {
+    "index": 45,
+    "manual_number": 46,
+    "name": "EGNL03_412",
+    "type": "4x12",
+    "description": "Sampling Engel with MD421"
+  },
+  {
+    "index": 46,
+    "manual_number": 47,
+    "name": "MeOSick-II",
+    "type": "4x12",
+    "description": "Sampling Mesa Boogie OSick-II with SM57"
+  },
+  {
+    "index": 47,
+    "manual_number": 48,
+    "name": "MeOSick-III",
+    "type": "4x12",
+    "description": "Sampling Mesa Boogie OSick-III with SM57"
+  },
+  {
+    "index": 48,
+    "manual_number": 49,
+    "name": "MesaOSick-I",
+    "type": "4x12",
+    "description": "Sampling Mesa Boogie OSick-I with SM57"
+  },
+  {
+    "index": 49,
+    "manual_number": 50,
+    "name": "SoldHor",
+    "type": "4x12",
+    "description": "Sampling Soldano Hot Rod with SM57"
+  },
+  {
+    "index": 50,
+    "manual_number": 51,
+    "name": "SoldSC412",
+    "type": "4x12",
+    "description": "Sampling Soldano SC412 with SM57"
+  },
+  {
+    "index": 51,
+    "manual_number": 52,
+    "name": "AC-SeTV20",
+    "type": "1x12",
+    "description": "Sampling AC-SEVIN TV20 with MD421"
+  },
+  {
+    "index": 52,
+    "manual_number": 53,
+    "name": "Pey5150",
+    "type": "4x12",
+    "description": "Sampling Peavey 5150 with SM57"
+  },
+  {
+    "index": 53,
+    "manual_number": 54,
+    "name": "MRSH03",
+    "type": "4x12",
+    "description": "Sampling Marshall classic with SM57"
+  },
+  {
+    "index": 54,
+    "manual_number": 55,
+    "name": "VA5153",
+    "type": "4x12",
+    "description": "Sampling EVH 5153 with SM57"
+  },
+  {
+    "index": 55,
+    "manual_number": 56,
+    "name": "AC-EmG212",
+    "type": "2x12",
+    "description": "Sampling AC-EmG with MD421"
+  },
+  {
+    "index": 56,
+    "manual_number": 57,
+    "name": "AC-Se210",
+    "type": "2x10",
+    "description": "Sampling AC-SEVIN with MD421"
+  },
+  {
+    "index": 57,
+    "manual_number": 58,
+    "name": "CeleAt",
+    "type": "1x12",
+    "description": "Sampling Celestion Vintage 30 Artist with SM57"
+  },
+  {
+    "index": 58,
+    "manual_number": 59,
+    "name": "AC-SeGol",
+    "type": "1x12",
+    "description": "Sampling AC-SEVIN Gold-Celestion Gold with U87"
+  },
+  {
+    "index": 59,
+    "manual_number": 60,
+    "name": "AC-CateEx",
+    "type": "1x12",
+    "description": "Sampling AC-Cateline Extreme with MD421"
+  },
+  {
+    "index": 60,
+    "manual_number": 61,
+    "name": "AC-CateFw",
+    "type": "1x12",
+    "description": "Sampling AC-Cateline Fw with MD421"
+  },
+  {
+    "index": 61,
+    "manual_number": 62,
+    "name": "DieV30",
+    "type": "4x12",
+    "description": "Sampling Diezel 4x12-Celestion Vintage 30 with SM57"
+  },
+  {
+    "index": 62,
+    "manual_number": 63,
+    "name": "EAGLProV30s",
+    "type": "4x12",
+    "description": "Sampling Eagle Pro V30s-Celestion Vintage 30 with SM57"
+  },
+  {
+    "index": 63,
+    "manual_number": 64,
+    "name": "Sperimental",
+    "type": "1x12",
+    "description": "Sampling Experimental with MD421 Effect Name Type Effect Description"
+  },
+  {
+    "index": 64,
+    "manual_number": 65,
+    "name": "Peavey115",
+    "type": "1x15",
+    "description": "Sampling Peavey with SM57"
+  },
+  {
+    "index": 65,
+    "manual_number": 66,
+    "name": "Peavey112",
+    "type": "1x12",
+    "description": "Sampling Peavey with SM57"
+  },
+  {
+    "index": 66,
+    "manual_number": 67,
+    "name": "VxAc15",
+    "type": "1x12",
+    "description": "Sampling VOX AC15 with U87"
+  },
+  {
+    "index": 67,
+    "manual_number": 68,
+    "name": "FimanVt",
+    "type": "2x12",
+    "description": "Sampling Friedman Vintage with M160"
+  },
+  {
+    "index": 68,
+    "manual_number": 69,
+    "name": "FenDeluX",
+    "type": "1x12",
+    "description": "Sampling Celestion Vintage 30 with MD421"
+  },
+  {
+    "index": 69,
+    "manual_number": 70,
+    "name": "FenProJ",
+    "type": "1x10",
+    "description": "Sampling Fender Pro Junior with MD421"
+  },
+  {
+    "index": 70,
+    "manual_number": 71,
+    "name": "Alton212",
+    "type": "2x12",
+    "description": "Sampling Alton with SM57"
+  },
+  {
+    "index": 71,
+    "manual_number": 72,
+    "name": "OgP412",
+    "type": "4x12",
+    "description": "Sampling Orange PPC with SM57"
+  },
+  {
+    "index": 72,
+    "manual_number": 73,
+    "name": "OgV30",
+    "type": "4x12",
+    "description": "Sampling Orange-Celestion Vintage 30 with SM57"
+  },
+  {
+    "index": 73,
+    "manual_number": 74,
+    "name": "HaBtonV",
+    "type": "1x12",
+    "description": "Sampling HABTONVwith M160"
+  },
+  {
+    "index": 74,
+    "manual_number": 75,
+    "name": "MarMfour",
+    "type": "4x12",
+    "description": "Sampling Marshall MF4 with SM57"
+  },
+  {
+    "index": 75,
+    "manual_number": 76,
+    "name": "Elctrovoice",
+    "type": "1x12",
+    "description": "Sampling Electro-Voice with SM57"
+  },
+  {
+    "index": 76,
+    "manual_number": 77,
+    "name": "J120Rolnd",
+    "type": "2x12",
+    "description": "Sampling Roland JC-120 Jazz Chorus with SM57"
+  },
+  {
+    "index": 77,
+    "manual_number": 78,
+    "name": "MessOS",
+    "type": "4x12",
+    "description": "Sampling Mesa Boogie OS with SM57"
+  },
+  {
+    "index": 78,
+    "manual_number": 79,
+    "name": "Mar60AV",
+    "type": "4x12",
+    "description": "Sampling Marshall 60th Anniversary with SM57"
+  },
+  {
+    "index": 79,
+    "manual_number": 80,
+    "name": "WS212_57",
+    "type": "2x12",
+    "description": "Sampling WANGS with SM57"
+  },
+  {
+    "index": 80,
+    "manual_number": 81,
+    "name": "Agula410",
+    "type": "4x10",
+    "description": "Sampling Aguilar DB 410 with MD421"
+  },
+  {
+    "index": 81,
+    "manual_number": 82,
+    "name": "AmpgSVT410",
+    "type": "4x10",
+    "description": "Sampling Ampeg Heritage SVT-410HLF with SM57"
+  },
+  {
+    "index": 82,
+    "manual_number": 83,
+    "name": "AmpgSVT810",
+    "type": "8x10",
+    "description": "Sampling Ampeg Heritage SVT-810HLF with MD421"
+  },
+  {
+    "index": 83,
+    "manual_number": 84,
+    "name": "AshB115",
+    "type": "1x15",
+    "description": "Sampling Ashdown ABM 115H with MD421"
+  },
+  {
+    "index": 84,
+    "manual_number": 85,
+    "name": "Bareface110",
+    "type": "1x10",
+    "description": "Sampling Barefaced Bass 110 with MD421"
+  },
+  {
+    "index": 85,
+    "manual_number": 86,
+    "name": "Bstert 115",
+    "type": "1x15",
+    "description": "Sampling Blackstar Unity Elite 115 with MD421"
+  },
+  {
+    "index": 86,
+    "manual_number": 87,
+    "name": "DavEendD410",
+    "type": "4x10",
+    "description": "Sampling Eden Electronics David Series 410 with MD421"
+  },
+  {
+    "index": 87,
+    "manual_number": 88,
+    "name": "DgD210C",
+    "type": "2x10",
+    "description": "Sampling Darkglass DG-210C with MD421"
+  },
+  {
+    "index": 88,
+    "manual_number": 89,
+    "name": "DgDG212N",
+    "type": "2x12",
+    "description": "Sampling Darkglass DG212N with MD421"
+  },
+  {
+    "index": 89,
+    "manual_number": 90,
+    "name": "FdBman410",
+    "type": "4x10",
+    "description": "Sampling Fender Bassman 410 with SM57"
+  },
+  {
+    "index": 90,
+    "manual_number": 91,
+    "name": "FdBmanSf210",
+    "type": "2x10",
+    "description": "Sampling Fender Bassman Silverface 210 with SM57"
+  },
+  {
+    "index": 91,
+    "manual_number": 92,
+    "name": "GKRB410A",
+    "type": "4x10",
+    "description": "Sampling GK 410RBH 410 with MD421"
+  },
+  {
+    "index": 92,
+    "manual_number": 93,
+    "name": "GKRB410B",
+    "type": "4x10",
+    "description": "Sampling GK 410RBH 410 with MD421"
+  },
+  {
+    "index": 93,
+    "manual_number": 94,
+    "name": "Hark410",
+    "type": "4x10",
+    "description": "Sampling Hartke 410XL with MD421"
+  },
+  {
+    "index": 94,
+    "manual_number": 95,
+    "name": "MbSubway210",
+    "type": "2x10",
+    "description": "Sampling MesaBoogie Subway 210 with MD421"
+  },
+  {
+    "index": 95,
+    "manual_number": 96,
+    "name": "OgOBC212",
+    "type": "2x12",
+    "description": "Sampling Orange OBC212 with M160"
+  },
+  {
+    "index": 96,
+    "manual_number": 97,
+    "name": "Pey115",
+    "type": "1x15",
+    "description": "Sampling Peavey MAX 115 with SM57"
+  },
+  {
+    "index": 97,
+    "manual_number": 98,
+    "name": "RanRB100",
+    "type": "4x10",
+    "description": "Sampling Randall RB100 with SM57"
+  },
+  {
+    "index": 98,
+    "manual_number": 99,
+    "name": "SR115",
+    "type": "1x15",
+    "description": "Sampling SWR WorkingPro 115 with MD421"
+  },
+  {
+    "index": 99,
+    "manual_number": 100,
+    "name": "Tace412",
+    "type": "4x12",
+    "description": "Sampling Trace Elliot with SM57"
+  }
+]

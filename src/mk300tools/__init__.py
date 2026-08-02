@@ -1,4 +1,6 @@
+from . import catalogs
 from .parser import (
+    BLOCK_NAMES,
     AmpBlock,
     CabBlock,
     DlyBlock,
@@ -10,8 +12,11 @@ from .parser import (
     Preset,
     RevBlock,
     WahBlock,
+    block_enabled_map,
+    block_order,
     load,
     save,
+    set_block_enabled,
 )
 
 __all__ = [
@@ -26,6 +31,11 @@ __all__ = [
     "DsBlock",
     "EqBlock",
     "Preset",
+    "BLOCK_NAMES",
+    "block_order",
+    "block_enabled_map",
+    "set_block_enabled",
     "load",
     "save",
+    "catalogs",
 ]

@@ -1,0 +1,842 @@
+[
+  {
+    "index": 0,
+    "manual_number": 1,
+    "name": "J120_CL",
+    "type": "Clean",
+    "description": "Based on Roland JC-120 Jazz Chorus. Classic jazz clean tone, open and transparent soundstage, excellent stereo texture, and delicate dynamics."
+  },
+  {
+    "index": 1,
+    "manual_number": 2,
+    "name": "J900_OD",
+    "type": "Overdrive",
+    "description": "Based on Marshall JCM 900. Classic British overdrive, clear grit, solid midrange, and natural, non-shrill distortion."
+  },
+  {
+    "index": 2,
+    "manual_number": 3,
+    "name": "J900_DS",
+    "type": "Distortion",
+    "description": "Based on Marshall JCM 900. Classic British distortion, moderate gain, tight timbre, and balanced sustain performance."
+  },
+  {
+    "index": 3,
+    "manual_number": 4,
+    "name": "J900_HV",
+    "type": "Distortion",
+    "description": "Based on Marshall JCM 900. High-gain British distortion, thick low frequency, strong impact, suitable for hard rock style."
+  },
+  {
+    "index": 4,
+    "manual_number": 5,
+    "name": "M_BLUES",
+    "type": "Overdrive",
+    "description": "Based on BOSS BD-2 Blues Driver. Classic blues overdrive, warm and mellow, rich blues flavor, and sensitive dynamic response."
+  },
+  {
+    "index": 5,
+    "manual_number": 6,
+    "name": "HORIZON",
+    "type": "Overdrive",
+    "description": "Based on Horizon Devices. Modern high-pass overdrive, clean timbre, wide adjustable gain range, suitable for single notes/chords."
+  },
+  {
+    "index": 6,
+    "manual_number": 7,
+    "name": "M-VAVE_DS",
+    "type": "Distortion",
+    "description": "Based on M-VAVE DS. Compact classic distortion, prominent midrange, strong grit, suitable for rhythm guitar playing."
+  },
+  {
+    "index": 7,
+    "manual_number": 8,
+    "name": "ROOM40",
+    "type": "Distortion",
+    "description": "Based on MPF Sounds Room. Ambient distortion, soft and non-abrasive timbre with a slight sense of space, ideal for melodic playing."
+  },
+  {
+    "index": 8,
+    "manual_number": 9,
+    "name": "FD1_BR",
+    "type": "Clean",
+    "description": "Based on Fender 65 Twin Reverb. Classic American clean tone, bright and transparent, smooth high frequency, and excellent dynamic performance."
+  },
+  {
+    "index": 9,
+    "manual_number": 10,
+    "name": "JOY_OD",
+    "type": "Overdrive",
+    "description": "Based on JOYO JF-01 Vintage Overdrive. Retro American overdrive, warm and mellow, simulating the overdrive texture of classic tube amps."
+  },
+  {
+    "index": 10,
+    "manual_number": 11,
+    "name": "M-VAVE_TS3",
+    "type": "Overdrive",
+    "description": "Based on M-VAVE TS. Classic TS-style booster overdrive, enhanced midrange, full timbre, suitable for both amp boosting and standalone use."
+  },
+  {
+    "index": 11,
+    "manual_number": 12,
+    "name": "MT100 LEAD",
+    "type": "Distortion",
+    "description": "Based on PRS Mark Tremonti MT100. Modern high-gain lead distortion, long sustain, smooth high frequency, perfect for solos."
+  },
+  {
+    "index": 12,
+    "manual_number": 13,
+    "name": "RAT_CL",
+    "type": "Clean",
+    "description": "Based on Pro Co RAT. Tube-like clean tone, solid timbre, stable low frequency, no redundant harshness, suitable for rock rhythm."
+  },
+  {
+    "index": 13,
+    "manual_number": 14,
+    "name": "RAT_CR",
+    "type": "Overdrive",
+    "description": "Based on Pro Co RAT. Classic fuzz overdrive. rough timbre, strong grit with a slight fuzz texture, rich rock flavor."
+  },
+  {
+    "index": 14,
+    "manual_number": 15,
+    "name": "RAT_DS",
+    "type": "Distortion",
+    "description": "Based on Pro Co RAT. Classic distortion, tough timbre, sensitive dynamics, high compatibility with both high and low gain settings, versatile for various styles."
+  },
+  {
+    "index": 15,
+    "manual_number": 16,
+    "name": "MES_RED",
+    "type": "Distortion",
+    "description": "Based on Mesa Boogie Rectifier. Classic rectifier distortion, tight high gain, thick low frequency, prominent midrange, suitable for metal style."
+  },
+  {
+    "index": 16,
+    "manual_number": 17,
+    "name": "FD_CH1",
+    "type": "Clean",
+    "description": "Based on Fender 65 Twin Reverb. Standard American clean tone, mild timbre, natural dynamics, suitable for a variety of playing styles."
+  },
+  {
+    "index": 17,
+    "manual_number": 18,
+    "name": "FD_CH1_HOT",
+    "type": "Clean",
+    "description": "Based on Fender 65 Twin Reverb. Hot clean texture, fuller than standard clean tone with a slight edge of break-up, excellent dynamics."
+  },
+  {
+    "index": 18,
+    "manual_number": 19,
+    "name": "MT80 CL",
+    "type": "Clean",
+    "description": "Based on PRS MT80 Clean. Modern American clean tone, transparent, soft high frequency, moderate midrange, suitable for pop/rock."
+  },
+  {
+    "index": 19,
+    "manual_number": 20,
+    "name": "M_SUPER OD",
+    "type": "Overdrive",
+    "description": "Based on BOSS SD-1 Super OverDrive. Classic Japanese-style overdrive, bright timbre, moderate gain, excellent for amp boosting."
+  },
+  {
+    "index": 20,
+    "manual_number": 21,
+    "name": "J800_CL_1960",
+    "type": "Clean",
+    "description": "Based on Marshall JCM 800 (paired with 1960 cabinet). British clean tone, solid timbre, full midrange, tight soundstage."
+  },
+  {
+    "index": 21,
+    "manual_number": 22,
+    "name": "J800_CL_AMP",
+    "type": "Clean",
+    "description": "Based on Marshall JCM 800 (amp head direct output). Pure British clean tone, sensitive dynamics, restoring the original character of tube amps."
+  },
+  {
+    "index": 22,
+    "manual_number": 23,
+    "name": "J800_OD",
+    "type": "Overdrive",
+    "description": "Based on Marshall JCM 800. Classic British hard overdrive, relatively high gain, tough timbre, suitable for classic rock."
+  },
+  {
+    "index": 23,
+    "manual_number": 24,
+    "name": "J800_DS",
+    "type": "Distortion",
+    "description": "Based on Marshall JCM 800. Classic British distortion, rough timbre, strong impact, an iconic tone of 1980s rock."
+  },
+  {
+    "index": 24,
+    "manual_number": 25,
+    "name": "JOHNS_CH1",
+    "type": "Clean",
+    "description": "Based on Mesa Boogie JP-2C John Petrucci. Signature clean tone, transparent and wide, excellent dynamics, smooth high frequency."
+  },
+  {
+    "index": 25,
+    "manual_number": 26,
+    "name": "DARK_OD",
+    "type": "Overdrive",
+    "description": "Based on TC Electronic Dark Matter. Dark-toned overdrive, thick midrange, stable low frequency, suitable for heavy metal rhythm guitar."
+  },
+  {
+    "index": 26,
+    "manual_number": 27,
+    "name": "DARK_OD2",
+    "type": "Overdrive",
+    "description": "Based on TC Electronic Dark Matter. High-gain dark-toned overdrive, thicker than the basic version with fuller distortion."
+  },
+  {
+    "index": 27,
+    "manual_number": 28,
+    "name": "DARK_DS",
+    "type": "Distortion",
+    "description": "Based on TC Electronic Dark Matter. Dark-toned distortion, tight timbre, solid low frequency, suitable for metal rhythm guitar."
+  },
+  {
+    "index": 28,
+    "manual_number": 29,
+    "name": "VXO_CL",
+    "type": "Clean",
+    "description": "Based on VOX AC30. Classic British clean tone, sweet and mellow, prominent midrange, strong woody texture. Effect Name Type Effect Description"
+  },
+  {
+    "index": 29,
+    "manual_number": 30,
+    "name": "VXO_OD",
+    "type": "Overdrive",
+    "description": "Based on VOX AC30. Classic British sweet overdrive, full midrange, warm timbre, suitable for British rock/folk rock."
+  },
+  {
+    "index": 30,
+    "manual_number": 31,
+    "name": "VXO_OD2",
+    "type": "Overdrive",
+    "description": "Based on VOX AC30. High-gain British overdrive, richer than the basic version, more distinct edge of break-up, and strong grit."
+  },
+  {
+    "index": 31,
+    "manual_number": 32,
+    "name": "VXO_OD3",
+    "type": "Overdrive",
+    "description": "Based on VOX AC30. Ultimate British overdrive, close to light distortion, thick timbre, suitable for high-dynamic playing."
+  },
+  {
+    "index": 32,
+    "manual_number": 33,
+    "name": "OR_CL",
+    "type": "Clean",
+    "description": "Based on Rockerverb 100 MKIII. Modern British clean tone, transparent and wide, sensitive dynamics, balanced high and low frequencies."
+  },
+  {
+    "index": 33,
+    "manual_number": 34,
+    "name": "OR_CRUNCH",
+    "type": "Overdrive",
+    "description": "Based on Rockerverb 100 MKIII. British crunch overdrive, rough timbre, clear grit, rich rock flavor."
+  },
+  {
+    "index": 34,
+    "manual_number": 35,
+    "name": "HIGIAN",
+    "type": "Distortion",
+    "description": "Based on Mesa Boogie JP-2C John Petrucci. Signature distortion, smooth high gain, long sustain, perfect for solos."
+  },
+  {
+    "index": 35,
+    "manual_number": 36,
+    "name": "HIGIAN_RED",
+    "type": "Distortion",
+    "description": "Based on Mesa Boogie Rectifier. Rectifier-style distortion, prominent midrange, tight timbre, suitable for metalcore/hard rock."
+  },
+  {
+    "index": 36,
+    "manual_number": 37,
+    "name": "COOL_CL",
+    "type": "Clean",
+    "description": "Based on COOLMUSIC Unique-25R. Portable clean tone, crisp timbre, natural dynamics, suitable for practice/small-scale gigs."
+  },
+  {
+    "index": 37,
+    "manual_number": 38,
+    "name": "JVMcrunch",
+    "type": "Overdrive",
+    "description": "Based on Marshall JVM410H. Modern British crunch overdrive, rich tonal layers, adjustable gain, suitable for various styles."
+  },
+  {
+    "index": 38,
+    "manual_number": 39,
+    "name": "JV410_BOOST",
+    "type": "Distortion",
+    "description": "Based on Marshall JVM410H. Distortion with boost, full timbre, strong impact, excellent performance in high-gain scenarios."
+  },
+  {
+    "index": 39,
+    "manual_number": 40,
+    "name": "AXE",
+    "type": "Distortion",
+    "description": "Based on Danelectro Wasabi AX-1. Fun Japanese-style distortion, bright timbre, unique grit."
+  },
+  {
+    "index": 40,
+    "manual_number": 41,
+    "name": "MES_CH1",
+    "type": "Clean",
+    "description": "Based on Mesa Boogie Lonestar. Classic American clean tone, transparent and wide, excellent dynamics, suitable for country/blues."
+  },
+  {
+    "index": 41,
+    "manual_number": 42,
+    "name": "M-VAVE_DS3",
+    "type": "Distortion",
+    "description": "Based on M-VAVE DS. High-gain version distortion, higher gain and longer sustain than the basic version, suitable for melodic metal."
+  },
+  {
+    "index": 42,
+    "manual_number": 43,
+    "name": "M-VAVE_DS4",
+    "type": "Distortion",
+    "description": "Based on M-VAVE DS. Compact high-gain distortion, solid low frequency, narrowed midrange, suitable for rhythm metal."
+  },
+  {
+    "index": 43,
+    "manual_number": 44,
+    "name": "M-VAVE LEAD",
+    "type": "Distortion",
+    "description": "Based on M-VAVE DS.Lead-style distortion, smooth high frequency, long sustain, moderate grit, suitable for guitar solos."
+  },
+  {
+    "index": 44,
+    "manual_number": 45,
+    "name": "LANY_CH1",
+    "type": "Clean",
+    "description": "Based on Laney Ironheart IRT60H. Modern British clean tone, solid timbre, stable low frequency, sensitive dynamics."
+  },
+  {
+    "index": 45,
+    "manual_number": 46,
+    "name": "LANY_CH1_BR",
+    "type": "Clean",
+    "description": "Based on Laney Ironheart IRT60H. Bright clean tone, boosted high frequency, transparent timbre, suitable for melodic playing."
+  },
+  {
+    "index": 46,
+    "manual_number": 47,
+    "name": "LANY_CH2_OD",
+    "type": "Overdrive",
+    "description": "Based on Laney Ironheart IRT60H. Modern British overdrive, tough timbre, moderate gain, suitable for hard rock."
+  },
+  {
+    "index": 47,
+    "manual_number": 48,
+    "name": "LANY_CH3_DS",
+    "type": "Distortion",
+    "description": "Based on Laney Ironheart IRT60H. High-gain British distortion, tight timbre, strong impact, suitable for heavy metal."
+  },
+  {
+    "index": 48,
+    "manual_number": 49,
+    "name": "ROLANS_CL",
+    "type": "Clean",
+    "description": "Based on BOSS Katana. Modern digital clean tone, crisp timbre, high adaptability, compatible with various effect pedals."
+  },
+  {
+    "index": 49,
+    "manual_number": 50,
+    "name": "ROLANS_DS",
+    "type": "Overdrive",
+    "description": "Based on BOSS Katana. Digital classic overdrive, warm timbre, adjustable gain, suitable for both practice and gigs."
+  },
+  {
+    "index": 50,
+    "manual_number": 51,
+    "name": "ROLANS_TDS",
+    "type": "Distortion",
+    "description": "Based on BOSS Katana. Digital classic distortion, tight timbre, strong grit, versatile for various styles."
+  },
+  {
+    "index": 51,
+    "manual_number": 52,
+    "name": "BOOSS_METEL",
+    "type": "Distortion",
+    "description": "Based on BOSS Metal Zone. Classic Japanese heavy metal distortion, high gain, prominent high and low frequencies, suitable for thrash metal/death metal."
+  },
+  {
+    "index": 52,
+    "manual_number": 53,
+    "name": "J900_CH1",
+    "type": "Clean",
+    "description": "Based on Marshall JCM 900. Channel 1 standard clean tone, classic British style, solid timbre, full midrange."
+  },
+  {
+    "index": 53,
+    "manual_number": 54,
+    "name": "J900_CH2",
+    "type": "Clean",
+    "description": "Based on Marshall JCM 900. Channel 2 bright clean tone, boosted high frequency, wider soundstage, suitable for melodic playing."
+  },
+  {
+    "index": 54,
+    "manual_number": 55,
+    "name": "JVM_OD_FG",
+    "type": "Overdrive",
+    "description": "Based on Marshall JVM205H+1960A 412. Cabinet-matched overdrive, full timbre, wide soundstage, rich rock flavor."
+  },
+  {
+    "index": 55,
+    "manual_number": 56,
+    "name": "JVM_DS_FG",
+    "type": "Distortion",
+    "description": "Based on Marshall JVM205H+1960A 412. Cabinet-matched distortion, strong impact, clear grit, suitable for classic rock."
+  },
+  {
+    "index": 56,
+    "manual_number": 57,
+    "name": "RADAL_CL_FG",
+    "type": "Clean",
+    "description": "Based on Randall RG80+Mesa Boogie 412. Hybrid cabinet clean tone, wide timbre, excellent dynamics, balanced high and low frequencies."
+  },
+  {
+    "index": 57,
+    "manual_number": 58,
+    "name": "RADAL_DS",
+    "type": "Distortion",
+    "description": "Based on Randall RG80. Classic American distortion, rough timbre, moderate gain, suitable for hard rock/southern rock."
+  },
+  {
+    "index": 58,
+    "manual_number": 59,
+    "name": "RADAL_TDS",
+    "type": "Distortion",
+    "description": "Based on Randall RG80. High-gain American distortion, thicker and with longer sustain than the basic version, suitable for metal styles."
+  },
+  {
+    "index": 59,
+    "manual_number": 60,
+    "name": "RADAL_HDS",
+    "type": "Distortion",
+    "description": "Based on Randall RG80. Ultra-high-gain distortion, tight timbre, extremely strong impact, suitable for extreme metal."
+  },
+  {
+    "index": 60,
+    "manual_number": 61,
+    "name": "DUMBLE_FG",
+    "type": "Clean",
+    "description": "Based on Dumble Overdrive Special+1960A 412. Classic handwired amp clean tone, transparent and silky, ultimate dynamics."
+  },
+  {
+    "index": 61,
+    "manual_number": 62,
+    "name": "JAZZ_OD",
+    "type": "Overdrive",
+    "description": "Based on Dumble Borderline Special. Jazz-style overdrive, warm timbre, sensitive dynamics, suitable for jazz/fusion. Effect Name Type Effect Description"
+  },
+  {
+    "index": 62,
+    "manual_number": 63,
+    "name": "M-VAVE_TS1",
+    "type": "Overdrive",
+    "description": "Based on M-VAVE TS. Basic TS-style overdrive, boosted midrange, full timbre, classic booster tone, compatible with various amp heads."
+  },
+  {
+    "index": 63,
+    "manual_number": 64,
+    "name": "M-VAVE_TS2",
+    "type": "Overdrive",
+    "description": "Based on M-VAVE TS. High-transparency TS-style overdrive, brighter and with smoother high frequency than the basic version, excellent for boosting lead tones."
+  },
+  {
+    "index": 64,
+    "manual_number": 65,
+    "name": "EHV5150_CH1",
+    "type": "Clean",
+    "description": "Based on EVH 5150. Classic American clean tone, bright timbre, sensitive dynamics, suitable for hard rock/metal intros."
+  },
+  {
+    "index": 65,
+    "manual_number": 66,
+    "name": "EHV5150_CH2",
+    "type": "Overdrive",
+    "description": "Based on EVH 5150. Classic American overdrive, tough timbre, strong grit, the foundation of Van Halen's iconic tone."
+  },
+  {
+    "index": 66,
+    "manual_number": 67,
+    "name": "EHV5150_DS",
+    "type": "Distortion",
+    "description": "Based on EVH 5150. Classic American high-gain distortion, smooth timbre, long sustain, suitable for classic hard rock solos."
+  },
+  {
+    "index": 67,
+    "manual_number": 68,
+    "name": "EHV5150_MT",
+    "type": "Distortion",
+    "description": "Based on EVH 5150. Metal-style distortion, higher gain, solid low frequency, suitable for modern hard rock/metal."
+  },
+  {
+    "index": 68,
+    "manual_number": 69,
+    "name": "XC_CL",
+    "type": "Clean",
+    "description": "Based on Bogner XTC Ecstasy. Handwired amp clean tone, transparent and wide, ultimate dynamics, silky and warm timbre."
+  },
+  {
+    "index": 69,
+    "manual_number": 70,
+    "name": "XC_OD",
+    "type": "Overdrive",
+    "description": "Based on Bogner XTC Ecstasy. Handwired amp overdrive, mellow timbre, sensitive dynamics, suitable for jazz/rock."
+  },
+  {
+    "index": 70,
+    "manual_number": 71,
+    "name": "XC_DS",
+    "type": "Distortion",
+    "description": "Based on Bogner XTC Ecstasy. Classic handwired distortion, moderate gain, rich tonal layers, versatile for various styles."
+  },
+  {
+    "index": 71,
+    "manual_number": 72,
+    "name": "XC_HV",
+    "type": "Distortion",
+    "description": "Based on Bogner XTC Ecstasy. High-gain handwired distortion, long sustain, smooth high frequency, suitable for professional solo playing."
+  },
+  {
+    "index": 72,
+    "manual_number": 73,
+    "name": "J2000_CL_FG",
+    "type": "Clean",
+    "description": "Based on Marshall JCM2000+1960A 412. Cabinet-matched clean tone, modern British style, solid timbre, suitable for various styles."
+  },
+  {
+    "index": 73,
+    "manual_number": 74,
+    "name": "J2000_CR_FG",
+    "type": "Overdrive",
+    "description": "Based on Marshall JCM2000+1960A 412. Cabinet-matched crunch, rough timbre, clear grit."
+  },
+  {
+    "index": 74,
+    "manual_number": 75,
+    "name": "J2000_TR_FG",
+    "type": "Distortion",
+    "description": "Based on Marshall JCM2000+1960A 412. Cabinet-matched distortion, moderate gain, wide soundstage, rich rock flavor."
+  },
+  {
+    "index": 75,
+    "manual_number": 76,
+    "name": "J2000_DS_FG",
+    "type": "Distortion",
+    "description": "Based on Marshall JCM2000+1960A 412. Cabinet-matched high-gain distortion, thick low frequency, strong impact."
+  },
+  {
+    "index": 76,
+    "manual_number": 77,
+    "name": "J900_CL_57",
+    "type": "Clean",
+    "description": "Based on Marshall JCM 900. 57 pickup-matched clean tone, warm timbre, strong woody texture, suitable for single-coil guitars."
+  },
+  {
+    "index": 77,
+    "manual_number": 78,
+    "name": "J900_DS_57",
+    "type": "Distortion",
+    "description": "Based on Marshall JCM 900. 57 pickup-matched distortion, soft grit, warm timbre, suitable for melodic rock."
+  },
+  {
+    "index": 78,
+    "manual_number": 79,
+    "name": "MAR_METEL",
+    "type": "Distortion",
+    "description": "Based on Marshall 2555 Silver Jubilee. Silver Jubilee series distortion, classic British metal, tight timbre, excellent sustain."
+  },
+  {
+    "index": 79,
+    "manual_number": 80,
+    "name": "MAR_HV",
+    "type": "Distortion",
+    "description": "Based on Marshall 2555 Silver Jubilee. Silver Jubilee high-gain distortion, strong impact, suitable for classic heavy metal."
+  },
+  {
+    "index": 80,
+    "manual_number": 81,
+    "name": "WS_JZCL_57",
+    "type": "Clean",
+    "description": "Based on Wangs VT-20. 57 pickup-matched jazz clean tone, warm timbre, wide soundstage, suitable for jazz guitar playing."
+  },
+  {
+    "index": 81,
+    "manual_number": 82,
+    "name": "OR_CL_ECM",
+    "type": "Clean",
+    "description": "Based on Orange Micro Terror. Portable British clean tone, sweet timbre, prominent midrange, suitable for practice/small-scale gigs."
+  },
+  {
+    "index": 82,
+    "manual_number": 83,
+    "name": "OR_CRUNCH",
+    "type": "Overdrive",
+    "description": "Based on Orange Micro Terror. Portable British crunch, rough timbre, strong grit, rich rock flavor."
+  },
+  {
+    "index": 83,
+    "manual_number": 84,
+    "name": "OR_SWEET",
+    "type": "Distortion",
+    "description": "Based on Orange Micro Terror. Portable sweet distortion, soft timbre, full midrange, suitable for melodic playing."
+  },
+  {
+    "index": 84,
+    "manual_number": 85,
+    "name": "BOG_LEAD",
+    "type": "Distortion",
+    "description": "Based on Bogner Shiva. Classic lead distortion, smooth high gain, bright high frequency, long sustain, suitable for solos."
+  },
+  {
+    "index": 85,
+    "manual_number": 86,
+    "name": "BOG_LEAD2",
+    "type": "Distortion",
+    "description": "Based on Bogner Shiva. High-gain lead distortion, fuller and with solid low frequency than the basic version, suitable for high-dynamic solos."
+  },
+  {
+    "index": 86,
+    "manual_number": 87,
+    "name": "BOG_LEAD3",
+    "type": "Distortion",
+    "description": "Based on Bogner Shiva. Ultimate lead distortion, ultra-smooth high frequency, extra-long sustain, suitable for professional guitar solos."
+  },
+  {
+    "index": 87,
+    "manual_number": 88,
+    "name": "BOG_SOLO",
+    "type": "Distortion",
+    "description": "Based on Bogner Shiva. Solo-specific distortion, rich tonal layers, sensitive dynamics, suitable for solo playing of various styles."
+  },
+  {
+    "index": 88,
+    "manual_number": 89,
+    "name": "MATTER_DS",
+    "type": "Distortion",
+    "description": "Based on TC Electronic Dark Matter Distortion. Pure dark-toned distortion, stable low frequency, suitable for heavy metal rhythm."
+  },
+  {
+    "index": 89,
+    "manual_number": 90,
+    "name": "UK_DS",
+    "type": "Distortion",
+    "description": "Based on Marshall DSL Overdrive. Modern British distortion, adjustable gain, versatile timbre, suitable for rock/metal."
+  },
+  {
+    "index": 90,
+    "manual_number": 91,
+    "name": "JHS_DS",
+    "type": "Distortion",
+    "description": "Based on JHS 3 Series Distortion. Minimalist classic distortion, crisp timbre, strong grit, suitable for both practice and gigs."
+  },
+  {
+    "index": 91,
+    "manual_number": 92,
+    "name": "JHS_TDS",
+    "type": "Distortion",
+    "description": "Based on JHS 3 Series Distortion. High-gain version distortion, thicker and with longer sustain than the basic version."
+  },
+  {
+    "index": 92,
+    "manual_number": 93,
+    "name": "M-VAVE_HOT",
+    "type": "Overdrive",
+    "description": "Based on M-VAVE OD. Hot overdrive version, rich timbre, distinct edge of break-up, sensitive dynamics, suitable for rock rhythm."
+  },
+  {
+    "index": 93,
+    "manual_number": 94,
+    "name": "M-VAVE_RED",
+    "type": "Overdrive",
+    "description": "Based on M-VAVE OD. Red-toned overdrive version, thick midrange, warm timbre, suitable for blues/rock."
+  },
+  {
+    "index": 94,
+    "manual_number": 95,
+    "name": "M-VAVE_MT",
+    "type": "Overdrive",
+    "description": "Based on M-VAVE OD. Metal-oriented overdrive, solid low frequency, slightly higher gain, capable of boosting metal distortion amp heads. Effect Name Type Effect Description"
+  },
+  {
+    "index": 95,
+    "manual_number": 96,
+    "name": "M-VAVE_BST",
+    "type": "Overdrive",
+    "description": "Based on M-VAVE TS. Boosted TS-style overdrive, significantly enhanced midrange, full timbre, ultimate effect for boosting high-gain amp heads."
+  },
+  {
+    "index": 96,
+    "manual_number": 97,
+    "name": "MES_CH2_57",
+    "type": "Distortion",
+    "description": "Based on Mesa Boogie Triple Rectifier. 57 pickup-matched distortion, warm timbre, soft grit.。"
+  },
+  {
+    "index": 97,
+    "manual_number": 98,
+    "name": "MES_CH2_AMP",
+    "type": "Distortion",
+    "description": "Based on Mesa Boogie Triple Rectifier. Amp head direct-output distortion, pure timbre, restoring the classic rectifier texture."
+  },
+  {
+    "index": 98,
+    "manual_number": 99,
+    "name": "MES_CH3_57",
+    "type": "Distortion",
+    "description": "Based on Mesa Boogie Triple Rectifier. 57 pickup-matched high-gain distortion, long sustain, suitable for melodic solos."
+  },
+  {
+    "index": 99,
+    "manual_number": 100,
+    "name": "MES_CH3_AMP",
+    "type": "Distortion",
+    "description": "Based on Mesa Boogie Triple Rectifier. Amp head direct-output high-gain distortion, strong impact, suitable for extreme metal."
+  },
+  {
+    "index": 100,
+    "manual_number": 101,
+    "name": "AgDb750_BS",
+    "type": "Bass",
+    "description": "Based on Aguilar DB750. Classic professional bass head, solid low frequency with deep extension, clear midrange, excellent dynamic performance."
+  },
+  {
+    "index": 101,
+    "manual_number": 102,
+    "name": "ApSVT_BS",
+    "type": "Bass",
+    "description": "Based on AMPEG SVT400T. Legendary bass head, full and thick low frequency, wide soundstage, the iconic tone for rock bass."
+  },
+  {
+    "index": 102,
+    "manual_number": 103,
+    "name": "DgM900_BS",
+    "type": "Bass",
+    "description": "Based on Darkglass Microtubes 900. Modern high-gain bass head, tight low frequency with slight overdrive, suitable for metal bass."
+  },
+  {
+    "index": 103,
+    "manual_number": 104,
+    "name": "FenRum_BS",
+    "type": "Bass",
+    "description": "Based on Fender Rumble100. Portable bass head, crisp timbre, moderate low frequency, suitable for practice/small-scale gigs."
+  },
+  {
+    "index": 104,
+    "manual_number": 105,
+    "name": "GkF550_BS",
+    "type": "Bass",
+    "description": "Based on Gallien-Krueger Fusion 550. Fusion-style bass head, transparent timbre, balanced high and low frequencies, suitable for fusion/funk."
+  },
+  {
+    "index": 105,
+    "manual_number": 106,
+    "name": "HkeHd50_BS",
+    "type": "Bass",
+    "description": "Based on Hartke HD50. Portable bass head, solid low frequency, natural timbre, suitable for beginners/practice."
+  },
+  {
+    "index": 106,
+    "manual_number": 107,
+    "name": "MarkLm_BS",
+    "type": "Bass",
+    "description": "Based on Markbass Little Mark 250. Lightweight professional bass head, clear timbre, balancing portability and sound quality.。"
+  },
+  {
+    "index": 107,
+    "manual_number": 108,
+    "name": "OrgAd_BS",
+    "type": "Bass",
+    "description": "Based on Orange AD200B. British bass head, sweet and full low frequency, prominent midrange, suitable for British rock bass."
+  },
+  {
+    "index": 108,
+    "manual_number": 109,
+    "name": "PjBuddy_BS",
+    "type": "Bass",
+    "description": "Based on Phil Jones Bass Buddy. Mini bass head, crisp timbre, suitable for portable practice/acous- tic guitar matching."
+  },
+  {
+    "index": 109,
+    "manual_number": 110,
+    "name": "RolDb_BS",
+    "type": "Bass",
+    "description": "Based on Roland D-Bass210. Digital bass head, versatile timbre with subtle effects, suitable for various playing styles."
+  },
+  {
+    "index": 110,
+    "manual_number": 111,
+    "name": "Mb400C1_BS",
+    "type": "Bass",
+    "description": "Based on Mesa Boogie Bass 400+Ch1. Channel 1 standard bass tone, solid low frequency, clear midrange."
+  },
+  {
+    "index": 111,
+    "manual_number": 112,
+    "name": "Mb400C2_BS",
+    "type": "Bass",
+    "description": "Based on Mesa Boogie Bass 400+Ch2. Channel 2 bright bass tone, boosted high frequency, more transparent timbre."
+  },
+  {
+    "index": 112,
+    "manual_number": 113,
+    "name": "DgXu_BS",
+    "type": "Bass",
+    "description": "Based on Darkglass X Ultra. Modern pedal-style bass tone, high-gain overdrive, tight low frequency, suitable for extreme metal bass."
+  },
+  {
+    "index": 113,
+    "manual_number": 114,
+    "name": "ApSp_BS",
+    "type": "Bass",
+    "description": "Based on Ampeg SVT-CL. Classic reissue bass head, thick low frequency, wide soundstage, restoring vintage rock bass texture."
+  },
+  {
+    "index": 114,
+    "manual_number": 115,
+    "name": "Mar50_BS",
+    "type": "Bass",
+    "description": "Based on Marshall Super Bass. British rock bass head, solid low frequency, prominent midrange, rich rock flavor."
+  },
+  {
+    "index": 115,
+    "manual_number": 116,
+    "name": "Mark500_BS",
+    "type": "Bass",
+    "description": "Based on Markbass TTE500. Professional stage bass head, rich tonal layers, ultimate dynamics, suitable for large-scale gigs."
+  },
+  {
+    "index": 116,
+    "manual_number": 117,
+    "name": "PjbCub_BS",
+    "type": "Bass",
+    "description": "Based on Phil Jones Bass Cub 100. Portable professional bass head, clear timbre, moderate low frequency, suitable for small-scale gigs/acoustic sets."
+  },
+  {
+    "index": 117,
+    "manual_number": 118,
+    "name": "Tc21Vt_BS",
+    "type": "Bass",
+    "description": "Based on Tech21 VT Bass 500. Tube-amp-simulated bass tone, warm and mellow, sensitive dynamics, suitable for various styles."
+  },
+  {
+    "index": 118,
+    "manual_number": 119,
+    "name": "WatMod_BS",
+    "type": "Bass",
+    "description": "Based on Hiwatt DR103Mod. Modified British bass head, stable low frequency, solid timbre, suitable for classic rock bass."
+  },
+  {
+    "index": 119,
+    "manual_number": 120,
+    "name": "GKL800_BS",
+    "type": "Bass",
+    "description": "Based on Gallien Krueger 800RB. Classic stage bass head, transparent timbre, excellent dynamics, versatile, a staple for professional bassists."
+  }
+]

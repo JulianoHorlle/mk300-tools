@@ -1,0 +1,57 @@
+{
+  "name": "AI High Gain",
+  "bpm": 120,
+  "preset_vol": 65,
+  "amp": {
+    "model": "J900_HV",
+    "gain": 75,
+    "level": 60,
+    "bass": 55,
+    "middle": 45,
+    "treble": 60,
+    "reso": 20,
+    "presence": 60,
+    "bright": 100
+  },
+  "cab": {
+    "enabled": true,
+    "model": "MAR1960_412",
+    "level": 80,
+    "low_cut": 20,
+    "high_cut_hz": 8000
+  },
+  "ds": {
+    "enabled": true,
+    "model": "TS8",
+    "gain": 55,
+    "level": 50,
+    "bass": 50,
+    "middle": 55,
+    "treble": 50,
+    "reso": 0,
+    "presence": 50,
+    "bright": 50
+  },
+  "gate": {
+    "enabled": true,
+    "model_index": 0,
+    "gate": 60,
+    "bias": 50
+  },
+  "dly": {
+    "enabled": true,
+    "model_index": 0,
+    "time_ms": 350,
+    "feedback": 20,
+    "mix": 15
+  },
+  "rev": {
+    "enabled": true,
+    "model_index": 2,
+    "decay": 25,
+    "mix": 20,
+    "high_pass": 80,
+    "low_pass": 80,
+    "mod_depth": 0
+  }
+}

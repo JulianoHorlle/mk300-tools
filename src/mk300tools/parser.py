@@ -19,6 +19,10 @@ NAME_LENGTH = 20
 PRESET_VOL_OFFSET = 24
 BPM_OFFSET = 26
 
+BLOCK_NAMES = ("WAH", "FX", "GATE", "DS", "AMP", "CAB", "EQ", "MOD", "DLY", "REV", "VOL")
+BLOCK_ORDER_OFFSET = 32
+BLOCK_ENABLED_OFFSET = 43
+
 WAH_MODEL_OFFSET = 54
 FX_MODEL_OFFSET = 55
 GATE_MODEL_OFFSET = 56
@@ -333,3 +337,23 @@ def save(path: str | Path, preset: Preset) -> None:
     struct.pack_into(REV_PARAMS_STRUCT, data, REV_OFFSET, *rev_values)
 
     Path(path).write_bytes(bytes(data))
+
+
+def block_order(data: bytes) -> list[str]:
+    """Chain order, one block name per position (offset 32-42)."""
+    return [BLOCK_NAMES[b] for b in data[BLOCK_ORDER_OFFSET:BLOCK_ORDER_OFFSET + 11]]
+
+
+def block_enabled_map(data: bytes) -> dict[str, bool]:
+    """Which blocks are enabled, keyed by block name (positional array at
+    offset 43-53, read alongside the order array)."""
+    order = block_order(data)
+    flags = data[BLOCK_ENABLED_OFFSET:BLOCK_ENABLED_OFFSET + 11]
+    return {name: bool(flag) for name, flag in zip(order, flags)}
+
+
+def set_block_enabled(data: bytearray, block_name: str, enabled: bool) -> None:
+    """Mutates `data` in place, toggling one block's enabled flag."""
+    order = block_order(bytes(data))
+    pos = order.index(block_name)
+    data[BLOCK_ENABLED_OFFSET + pos] = 1 if enabled else 0

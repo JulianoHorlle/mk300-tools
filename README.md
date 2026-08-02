@@ -28,26 +28,39 @@ parâmetros de preset).
       M-EFCS; CAB/REV/WAH/GATE/EQ foram confirmados (e no caso do CAB/REV,
       corrigidos) com testes isolados um-byte-por-vez — ver
       [`docs/offsets.md`](docs/offsets.md).
+- [x] **Fase 5 (início): gerador de presets a partir de descrição de
+      timbre** (`tools/generate_preset.py`) — recebe um JSON com a
+      descrição de um timbre (o tipo de resposta que uma IA daria ao
+      analisar uma música) e produz um `.dzh` pronto pra importar,
+      resolvendo nomes de AMP/CAB/DS pelo catálogo oficial. Ver
+      [`docs/tone_spec_schema.md`](docs/tone_spec_schema.md).
 - [ ] Confirmar offset 20–23 (candidato a ID/checksum).
 - [ ] Bandas de frequência do modelo "Bass EQ" (só "Guitar EQ" confirmado).
+- [ ] Catálogo de nomes pros blocos sem lista oficial (GATE/WAH/FX/MOD/DLY/REV
+      — só temos 1–3 exemplos de índice→nome pra cada um).
 - [ ] Editor gráfico.
 
 ## Estrutura do repositório
 
 ```
-docs/       documentação técnica (documento mestre, mapa de offsets)
+docs/       documentação técnica (documento mestre, mapa de offsets, schema do gerador)
 samples/
   dzh/          presets .dzh de exemplo/teste
   screenshots/  capturas de tela do app oficial usadas como referência
+  tone_specs/   exemplos de JSON de entrada pro gerador
 src/
   mk300tools/   parser/writer Python do formato .dzh
-tools/          scripts utilitários (hexdiff, dump de offsets, inspeção)
-tests/          testes automatizados do parser
+    catalogs/   catálogos oficiais de AMP/CAB/DS extraídos do manual (JSON)
+tools/          scripts utilitários (hexdiff, dump de offsets, inspeção, gerador)
+tests/          testes automatizados do parser e do gerador
 ```
 
 ## Requisitos
 
-- Python 3.12+ (sem dependências externas até o momento)
+- Python 3.12+ (sem dependências externas pro parser/gerador)
+- `pdfplumber` só é necessário pra rodar `tools/extract_catalogs.py`
+  (regerar os catálogos a partir do PDF) — não é preciso pro uso normal,
+  já que os JSONs ficam versionados em `src/mk300tools/catalogs/`.
 
 ## Uso
 
@@ -83,6 +96,14 @@ localmente) pra descobrir novos offsets por correlação estatística — veja
 
 ```bash
 python tools/analyze_efcs_bank.py "C:/M-EFCS/data/flutter_assets/lib/resources/bin/mk300/mk300_am3_preset.bin"
+```
+
+Gerar um preset a partir de uma descrição de timbre em JSON (o schema
+completo e um prompt pronto pra IA estão em
+[`docs/tone_spec_schema.md`](docs/tone_spec_schema.md)):
+
+```bash
+python tools/generate_preset.py "samples/tone_specs/example_high_gain.json" saida.dzh
 ```
 
 Usar o parser em código:

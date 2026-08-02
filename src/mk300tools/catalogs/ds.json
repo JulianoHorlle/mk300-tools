@@ -1,0 +1,282 @@
+[
+  {
+    "index": 0,
+    "manual_number": 1,
+    "name": "BLUES_OD",
+    "type": "Overdrive",
+    "description": "Based on the Ibanez BD-2 Blues Driver. A classic blues-style overdrive with a warm, smooth tone. Excellent dynamic response at low gain, natural breakup, ideal for rhythm and lead playing in blues and classic rock."
+  },
+  {
+    "index": 1,
+    "manual_number": 2,
+    "name": "TS8",
+    "type": "Overdrive",
+    "description": "Based on the Ibanez TS808 Tube Screamer. A faithful recreation of the classic TS808 tube-style overdrive, featuring prominent, sweet, and transparent mids. Moderate gain, suitable for lead overdrive or as a boost to enhance the amp’s distortion character."
+  },
+  {
+    "index": 2,
+    "manual_number": 3,
+    "name": "DS1",
+    "type": "Distortion",
+    "description": "Based on the BOSS DS-1 Distortion. A classic Japanese high-gain distortion with a tight, aggressive tone. Bright and sharp in the upper mids and highs, with direct dynamic response, perfect for punk, classic rock, and hard rock rhythm guitar."
+  },
+  {
+    "index": 3,
+    "manual_number": 4,
+    "name": "DS2",
+    "type": "Distortion",
+    "description": "Based on the BOSS DS-2 Turbo Distortion, an upgraded version of the BOSS DS-1. Features dual modes: Normal Distortion and Turbo Distortion. Turbo mode delivers higher gain, longer sustain, and brighter highs, ideal for high-gain rhythms and light metal."
+  },
+  {
+    "index": 4,
+    "manual_number": 5,
+    "name": "M-VAVE_OD",
+    "type": "Overdrive",
+    "description": "Based on the M-VAVE Custom OD. M-VAVE’s original classic overdrive, balanced and smooth with no exaggerated frequency emphasis. Wide gain range, great value, versatile for pop, rock, and easy to pair with other pedals."
+  },
+  {
+    "index": 5,
+    "manual_number": 6,
+    "name": "M-VAVE_DS",
+    "type": "Distortion",
+    "description": "Based on the M-VAVE Custom DS. M-VAVE’s original medium-gain distortion, tight and solid with moderate dynamics. Natural transition between lows and highs without harshness, suitable for pop-rock and light metal rhythm and simple leads."
+  },
+  {
+    "index": 6,
+    "manual_number": 7,
+    "name": "M-VAVE_TS1",
+    "type": "Overdrive",
+    "description": "Based on the M-VAVE TS808 Clone 1st Gen. A recreation of the original TS808, capturing its classic tube-style core. Lower gain for a smoother response, warm mids, great as an amp boost or light-overdrive lead."
+  },
+  {
+    "index": 7,
+    "manual_number": 8,
+    "name": "M-VAVE_TS2",
+    "type": "Overdrive",
+    "description": "Based on the M-VAVE TS9 Clone 2nd Gen. An upgraded TS9 recreation with higher gain, pronounced mids for better cut, and enhanced high-end detail. Perfect for rock lead solos and boosting, also works as a high-gain overdrive on its own. Effect Name Type Effect Description"
+  },
+  {
+    "index": 8,
+    "manual_number": 9,
+    "name": "SUPA_1",
+    "type": "Boost",
+    "description": "Based on the Xotic EP Booster Original. A classic clean boost that enhances only volume and dynamics without coloration, preserving your core tone. Ideal for pushing amp breakup and balancing section volumes."
+  },
+  {
+    "index": 9,
+    "manual_number": 10,
+    "name": "SUPA_2",
+    "type": "Boost",
+    "description": "Based on the Xotic EP Booster Upgrade, SUPA_1 Advanced Edition. Adds subtle warm coloring, boosts volume while thickening the mids, retaining clear highs. Works as both a clean boost and gentle tone shaper for lead solos."
+  },
+  {
+    "index": 10,
+    "manual_number": 11,
+    "name": "RAT",
+    "type": "Distortion",
+    "description": "Based on the Pro Co RAT 2. A classic “Rat” distortion clone, blending fuzz and distortion for a raw character. Strong mid-high grit, sensitive dynamics, and variable breakup via guitar volume. Suits alternative, garage, and hard rock."
+  },
+  {
+    "index": 11,
+    "manual_number": 12,
+    "name": "RAT_BT",
+    "type": "Distortion",
+    "description": "Based on the Pro Co RAT 2 + Boost Mod. A modified RAT 2 with a built-in clean boost. One-touch enhancement of cut and volume for lead tones onstage."
+  },
+  {
+    "index": 12,
+    "manual_number": 13,
+    "name": "JHS_1",
+    "type": "Overdrive",
+    "description": "Based on the JHS Morning Glory V1. JHS’s iconic low-gain overdrive, warm and transparent, preserving guitar dynamics and detail with gentle breakup. Great for fingerstyle, arpeggios, and light rock rhythm."
+  },
+  {
+    "index": 13,
+    "manual_number": 14,
+    "name": "JHS_2",
+    "type": "Distortion",
+    "description": "Based on the JHS Angry Charlie V3. JHS’s medium-to-high-gain distortion, smooth and full with long, smooth sustain and balanced lows and highs. Perfect for rock and melodic metal leads, as well as high-gain rhythms."
+  },
+  {
+    "index": 14,
+    "manual_number": 15,
+    "name": "MT_1",
+    "type": "Distortion",
+    "description": "Based on the BOSS MT-2 Metal Zone Simplified Edition. A streamlined version of the legendary MT-2 metal distortion. High-gain and tight, solid lows, slightly emphasized mids, simple controls. Suits heavy metal and thrash rhythm guitar."
+  },
+  {
+    "index": 15,
+    "manual_number": 16,
+    "name": "MT_2",
+    "type": "Distortion",
+    "description": "Based on the BOSS MT-2 Metal Zone. A faithful recreation of the Japanese metal distortion benchmark. Ultra-high gain with wide frequency response, independent low and high controls, aggressive and sharp. For all styles of heavy metal, metalcore, and thrash."
+  },
+  {
+    "index": 16,
+    "manual_number": 17,
+    "name": "TDS",
+    "type": "Distortion",
+    "description": "Based on the TC Electronic Darkglass Ultra Distortion (Guitar Version). Modern high-gain distortion, tight and sharp, with bright, detailed highs and moderate sustain. Ideal for fast rhythms and tapping in nu-metal and progressive metal."
+  },
+  {
+    "index": 17,
+    "manual_number": 18,
+    "name": "XC_DS",
+    "type": "Distortion",
+    "description": "Based on the Extreme Caliber DS (Heavy Custom). Extreme high-gain distortion for heavy styles. Ultra-high output, deep, thick lows, extremely long sustain, compressed mids. For death metal, hardcore, djent, and extreme genres."
+  },
+  {
+    "index": 18,
+    "manual_number": 19,
+    "name": "QC_DS",
+    "type": "Distortion",
+    "description": "Based on the Boss QC-10 + DS-1 Mod. High-gain distortion with noise-reduction optimization, modified from the DS-1. Built-in light noise circuit for quiet, clean distortion, balancing tone and stage practicality for live performance."
+  },
+  {
+    "index": 19,
+    "manual_number": 20,
+    "name": "HIGAIN",
+    "type": "Distortion",
+    "description": "Based on the Friedman BE-OD Clone. All-around high-gain distortion with an extremely wide gain range, covering hard rock to heavy metal. Balanced, versatile, and responsive. Suits many rock and metal styles."
+  },
+  {
+    "index": 20,
+    "manual_number": 21,
+    "name": "M-BOOSTER",
+    "type": "Boost",
+    "description": "Based on the Marshall BB-2 Booster. Genuine Marshall-style boost with subtle British distortion coloring. Adds volume and thickness, perfect for British rock and hard rock, especially for pushing amplifiers."
+  },
+  {
+    "index": 21,
+    "manual_number": 22,
+    "name": "TS-9",
+    "type": "Overdrive",
+    "description": "Based on the Ibanez TS9 Tube Screamer. A classic TS9 tube-style overdrive. Brighter highs and slightly tighter mids than the TS808, more open tone, wide gain range. Dual-use as boost or lead, versatile for rock."
+  },
+  {
+    "index": 22,
+    "manual_number": 23,
+    "name": "BIG-DR",
+    "type": "Distortion",
+    "description": "Based on the Big Muff Pi Distortion Edition. A distortion-focused version of the Electro-Harmonix Big Muff Pi, with reduced fuzz and enhanced distortion character. Full, expansive tone with long sustain, ideal for classic rock and psychedelic rock leads."
+  },
+  {
+    "index": 23,
+    "manual_number": 24,
+    "name": "CL_BOOST",
+    "type": "Boost",
+    "description": "Based on the Cleanslate Booster. The benchmark pure clean boost, zero coloration, ultra-high-fidelity signal enhancement. Accurately preserves your guitar’s natural tone, only increasing volume and dynamics. A universal boost for all genres."
+  },
+  {
+    "index": 24,
+    "manual_number": 25,
+    "name": "BD",
+    "type": "Overdrive",
+    "description": "Based on the Ibanez BD-2 Blues Driver Lite Edition. A streamlined recreation of the BD-2 blues overdrive, retaining its core warm, smooth character with simpler controls. Great for beginners and daily playing in blues and classic rock."
+  },
+  {
+    "index": 25,
+    "manual_number": 26,
+    "name": "M90S",
+    "type": "Distortion",
+    "description": "Based on the Marshall JCM900 Amp Sim DS. Marshall JCM900 amp head distortion emulation. British high-gain distortion, thick and aggressive, prominent mids, natural amp-like compression. Suits British rock and hard rock."
+  },
+  {
+    "index": 26,
+    "manual_number": 27,
+    "name": "M2000",
+    "type": "Distortion",
+    "description": "Based on the Marshall JCM2000 Amp Sim DS. Marshall JCM2000 amp head distortion emulation. Higher gain, tighter lows, and brighter highs than the JCM900. For British metal and high-gain hard rock."
+  },
+  {
+    "index": 27,
+    "manual_number": 28,
+    "name": "DS800",
+    "type": "Distortion",
+    "description": "Based on the BOSS DS-800 Distortion. BOSS’s premium high-gain distortion with multi-mode selection. Tight, precise tone, independent low and high controls, long sustain and great dynamics. For modern rock and metal rhythm and lead."
+  },
+  {
+    "index": 28,
+    "manual_number": 29,
+    "name": "DS900",
+    "type": "Distortion",
+    "description": "Based on the BOSS DS-900 Distortion Pro. Professional upgraded version of the DS-800, adding noise reduction and advanced tone shaping. Refined distortion character for professional stage high-gain use. Effect Name Type Effect Description"
+  },
+  {
+    "index": 29,
+    "manual_number": 30,
+    "name": "MAR-DS",
+    "type": "Distortion",
+    "description": "Based on the Marshall Vintage Modern Amp Sim DS. Emulates Marshall’s Vintage Modern amp head, blending classic British distortion with modern high-gain. Warm yet cutting, covering classic rock to modern hard rock."
+  },
+  {
+    "index": 30,
+    "manual_number": 31,
+    "name": "BOG_DS",
+    "type": "Distortion",
+    "description": "Based on the Bogner Uberschall Amp Sim DS. Emulates the Bogner Uberschall amp head. Ultra-high gain, aggressive yet refined, bright highs and solid lows. Suits thrash, melodic metal, and modern metal."
+  },
+  {
+    "index": 31,
+    "manual_number": 32,
+    "name": "SONDO",
+    "type": "Distortion",
+    "description": "Based on the Sunn O Custom DS (Heavy Collaboration). High-gain distortion designed for heavy styles. Extremely thick lows, scooped mids, long sustain, subtle reverb-like character. For drone metal, hardcore, and extreme heavy music."
+  },
+  {
+    "index": 32,
+    "manual_number": 33,
+    "name": "MID-BOST",
+    "type": "Boost",
+    "description": "Based on the BBE Midboost Pro. Dedicated midrange boost, able to independently enhance mid frequencies for improved cut and definition. Perfect for emphasizing mids in lead solos or compensat- ing for thin mids in guitars/amps."
+  },
+  {
+    "index": 33,
+    "manual_number": 34,
+    "name": "RED_DS",
+    "type": "Distortion",
+    "description": "Based on the Red Witch Fuzz/DS Combo. Red Witch’s fuzz-distortion hybrid with warm red-style coloring. Subtle fuzz texture blended into distortion, smooth and characterful. Suits psychedelic rock and classic rock."
+  },
+  {
+    "index": 34,
+    "manual_number": 35,
+    "name": "MODEN_DS",
+    "type": "Distortion",
+    "description": "Based on the Modern Metal DS Custom. Modern high-gain distortion with sculpted highs, sharp and tight. Designed for djent, progressive metal, and nu-metal."
+  },
+  {
+    "index": 35,
+    "manual_number": 36,
+    "name": "SuperOD",
+    "type": "Overdrive",
+    "description": "Based on the Maxon Super OD-9. Classic Maxon overdrive, with tighter lows and softer highs than TS-style pedals. Balanced tone, dual-use as boost or lead. Versatile for rock, blues, and more."
+  },
+  {
+    "index": 36,
+    "manual_number": 37,
+    "name": "BLUES_DR",
+    "type": "Overdrive",
+    "description": "Based on the Fender Blues Deluxe Amp Sim OD. Emulates the Fender Blues Deluxe tube amp overdrive. Natural, warm tube-like feel, loose, organic breakup. Ideal for pure blues and country rock."
+  },
+  {
+    "index": 37,
+    "manual_number": 38,
+    "name": "Black-BOX",
+    "type": "Overdrive",
+    "description": "Based on the Blackstar HT-Drive Clone. Recreation of Blackstar’s tube-driven overdrive. British tube character, thick and full, prominent mids, natural amp compression. Suits British rock and hard rock."
+  },
+  {
+    "index": 38,
+    "manual_number": 39,
+    "name": "BIG-MUFF",
+    "type": "Boost",
+    "description": "Based on the Electro-Harmonix Big Muff Pi Boost. Boost-optimized version of the classic Big Muff fuzz. Moderate gain, expansive and dynamic tone. Perfect for shaping and boosting rock leads."
+  },
+  {
+    "index": 39,
+    "manual_number": 40,
+    "name": "PLX",
+    "type": "Distortion",
+    "description": "Based on the Lexicon PLX Distortion Mod. Modified Lexicon distortion, modern digital-style, clean and precise with detailed highs. Pairs well with effects, suitable for modern rock and fusion."
+  }
+]
