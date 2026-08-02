@@ -7,12 +7,23 @@ compartilhamento de presets.
 Documento mestre original: [`docs/Projeto_MK300_Tools_v0.1.pdf`](docs/Projeto_MK300_Tools_v0.1.pdf).
 Mapa de offsets confirmados/hipóteses: [`docs/offsets.md`](docs/offsets.md).
 
+Também usamos dois documentos oficiais da M-VAVE como referência (baixados de
+[m-vave.com/download](https://www.m-vave.com/download)):
+[`docs/MK300_Preset_EN.pdf`](docs/MK300_Preset_EN.pdf) — catálogo completo de
+modelos AMP/CAB/DS e a lista de presets de fábrica — e
+[`docs/MK300_MIDI_Control_Mapping_Table.docx`](docs/MK300_MIDI_Control_Mapping_Table.docx)
+— mapeamento de CCs MIDI (looper, drum machine, footswitches; não cobre os
+parâmetros de preset).
+
 ## Status
 
-- [x] Fase 1 (parcial): estrutura do bloco AMP mapeada e validada por hexdiff.
-- [ ] Mapear CAB, Gate, Reverb e demais efeitos.
-- [ ] Confirmar offsets 20–27 (candidatos a ID/checksum).
-- [ ] Parser/writer cobrindo o preset inteiro.
+- [x] Fase 1 (parcial): blocos AMP, CAB, MOD, DLY e REV mapeados e validados
+      por hexdiff + comparação com o app oficial.
+- [ ] Mapear GATE, WAH, FX, DS (localização aproximada já conhecida — falta
+      isolar os offsets exatos, ver [`docs/offsets.md`](docs/offsets.md)).
+- [ ] Confirmar offsets 20–23 e 59 (candidatos a ID/checksum).
+- [ ] Descobrir onde ficam os *modelos* selecionados de CAB/MOD/DLY/REV
+      (hoje só temos os parâmetros de cada um, não o tipo escolhido).
 - [ ] Editor gráfico.
 
 ## Estrutura do repositório
@@ -58,7 +69,7 @@ Usar o parser em código:
 from mk300tools import load, save
 
 preset = load("samples/dzh/MK300_Teste Gain51.dzh")
-print(preset.name, preset.amp)
+print(preset.name, preset.amp, preset.cab, preset.mod, preset.dly, preset.rev)
 
 preset.amp.gain = 80
 save("saida.dzh", preset)

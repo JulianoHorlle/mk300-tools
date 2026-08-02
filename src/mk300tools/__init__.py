@@ -1,3 +1,12 @@
-from .parser import AmpBlock, Preset, load, save
+from .parser import AmpBlock, CabBlock, DlyBlock, ModBlock, Preset, RevBlock, load, save
 
-__all__ = ["AmpBlock", "Preset", "load", "save"]
+__all__ = [
+    "AmpBlock",
+    "CabBlock",
+    "ModBlock",
+    "DlyBlock",
+    "RevBlock",
+    "Preset",
+    "load",
+    "save",
+]

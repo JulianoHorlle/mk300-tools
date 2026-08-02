@@ -28,6 +28,41 @@ class TestParser(unittest.TestCase):
         preset = load(SAMPLES / "MK300_Teste middle51.dzh")
         self.assertEqual(preset.amp.middle, 51)
 
+    def test_preset_vol_and_bpm(self):
+        preset = load(SAMPLES / "MK300_Teste ChatGPT.dzh")
+        self.assertEqual(preset.preset_vol, 60)
+        self.assertEqual(preset.bpm, 80)
+
+    def test_cab_block_matches_app_screenshot(self):
+        # samples/screenshots/Screenshot_20260802_112634.jpg shows this exact
+        # preset's CAB panel: Level=50, Low Cut=20, High Cut=16.6K
+        preset = load(SAMPLES / "MK300_Teste ChatGPT.dzh")
+        self.assertEqual(preset.cab.level, 50)
+        self.assertEqual(preset.cab.low_cut, 20)
+        self.assertEqual(preset.cab.high_cut_hz, 16600)
+
+    def test_cab_mod_dly_rev_match_app_screenshot_wtwta(self):
+        # samples/screenshots/Screenshot_20260802_115{154,200,229,235}.jpg
+        # show this exact preset's CAB/REV/DLY/MOD panels.
+        preset = load(SAMPLES / "MK300_WTWTA INTRO BASE.dzh")
+        self.assertEqual(preset.cab.level, 80)
+        self.assertEqual(preset.cab.low_cut, 20)
+        self.assertEqual(preset.cab.high_cut_hz, 18000)
+
+        self.assertEqual(preset.mod.speed_hz, 1.0)
+        self.assertEqual(preset.mod.depth, 50)
+        self.assertEqual(preset.mod.mix, 50)
+
+        self.assertEqual(preset.dly.time_ms, 500)
+        self.assertEqual(preset.dly.feedback, 30)
+        self.assertEqual(preset.dly.mix, 50)
+
+        self.assertEqual(preset.rev.decay, 20)
+        self.assertEqual(preset.rev.mix, 30)
+        self.assertEqual(preset.rev.high_pass, 80)
+        self.assertEqual(preset.rev.low_pass, 80)
+        self.assertEqual(preset.rev.mod_depth, 40)
+
     def test_rejects_wrong_size(self):
         with self.assertRaises(ValueError):
             load(__file__)  # this .py file is not 448 bytes

@@ -21,9 +21,18 @@ def main() -> None:
         preset = load(arg)
         print(f"== {arg} ==")
         print(f"  nome: {preset.name!r}")
+        print(f"  preset vol: {preset.preset_vol}")
+        print(f"  bpm: {preset.bpm}")
         print(f"  amp model: {preset.amp.model}")
         for field in ("gain", "level", "bass", "middle", "treble", "reso", "presence", "bright"):
-            print(f"  {field:9s}: {getattr(preset.amp, field)}")
+            print(f"    {field:9s}: {getattr(preset.amp, field)}")
+        print(f"  cab: level={preset.cab.level} low_cut={preset.cab.low_cut} "
+              f"high_cut={preset.cab.high_cut_hz}Hz")
+        print(f"  mod: speed={preset.mod.speed_hz}Hz depth={preset.mod.depth} mix={preset.mod.mix}")
+        print(f"  dly: time={preset.dly.time_ms}ms feedback={preset.dly.feedback} mix={preset.dly.mix}")
+        print(f"  rev: decay={preset.rev.decay} mix={preset.rev.mix} "
+              f"high_pass={preset.rev.high_pass} low_pass={preset.rev.low_pass} "
+              f"mod_depth={preset.rev.mod_depth}")
         print()
 
 

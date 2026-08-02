@@ -1,7 +1,9 @@
 """Parser/writer for the M-VAVE MK300 .dzh preset format.
 
-Offsets confirmed by hexdiff against the samples in samples/dzh/ —
-see docs/offsets.md for the full map and confidence levels.
+Offsets confirmed by hexdiff against the samples in samples/dzh/, and by
+cross-referencing values shown in the official app (samples/screenshots/)
+against the corresponding preset bytes — see docs/offsets.md for the full
+map and confidence levels.
 """
 from __future__ import annotations
 
@@ -14,11 +16,30 @@ FILE_SIZE = 448
 NAME_OFFSET = 0
 NAME_LENGTH = 20
 
+PRESET_VOL_OFFSET = 24
+BPM_OFFSET = 26
+
 AMP_MODEL_OFFSET = 58
 
 AMP_PARAMS_OFFSET = 162
 AMP_PARAM_FIELDS = ("gain", "level", "bass", "middle", "treble", "reso", "presence", "bright")
 AMP_PARAMS_STRUCT = f"<{len(AMP_PARAM_FIELDS)}H"  # 8x uint16 little-endian
+
+CAB_OFFSET = 186
+CAB_PARAM_FIELDS = ("level", "low_cut", "high_cut_raw")
+CAB_PARAMS_STRUCT = f"<{len(CAB_PARAM_FIELDS)}H"
+
+MOD_OFFSET = 234
+MOD_PARAM_FIELDS = ("speed_raw", "depth", "mix")
+MOD_PARAMS_STRUCT = f"<{len(MOD_PARAM_FIELDS)}H"
+
+DLY_OFFSET = 258
+DLY_PARAM_FIELDS = ("time_ms", "feedback", "mix")
+DLY_PARAMS_STRUCT = f"<{len(DLY_PARAM_FIELDS)}H"
+
+REV_OFFSET = 282
+REV_PARAM_FIELDS = ("decay", "mix", "high_pass", "low_pass", "mod_depth")
+REV_PARAMS_STRUCT = f"<{len(REV_PARAM_FIELDS)}H"
 
 
 @dataclass
@@ -35,9 +56,53 @@ class AmpBlock:
 
 
 @dataclass
+class CabBlock:
+    level: int
+    low_cut: int
+    high_cut_raw: int  # raw value; actual cutoff in Hz = high_cut_raw * 100
+
+    @property
+    def high_cut_hz(self) -> int:
+        return self.high_cut_raw * 100
+
+
+@dataclass
+class ModBlock:
+    speed_raw: int  # raw value; actual speed in Hz = speed_raw / 10
+    depth: int
+    mix: int
+
+    @property
+    def speed_hz(self) -> float:
+        return self.speed_raw / 10
+
+
+@dataclass
+class DlyBlock:
+    time_ms: int
+    feedback: int
+    mix: int
+
+
+@dataclass
+class RevBlock:
+    decay: int
+    mix: int
+    high_pass: int
+    low_pass: int
+    mod_depth: int
+
+
+@dataclass
 class Preset:
     name: str
+    preset_vol: int
+    bpm: int
     amp: AmpBlock
+    cab: CabBlock
+    mod: ModBlock
+    dly: DlyBlock
+    rev: RevBlock
     raw: bytes  # full 448-byte original file, for round-tripping unmapped regions
 
 
@@ -49,18 +114,36 @@ def load(path: str | Path) -> Preset:
     name_field = data[NAME_OFFSET:NAME_OFFSET + NAME_LENGTH]
     name = name_field.split(b"\x00", 1)[0].decode("ascii", errors="replace")
 
-    model = data[AMP_MODEL_OFFSET]
-    values = struct.unpack_from(AMP_PARAMS_STRUCT, data, AMP_PARAMS_OFFSET)
-    amp = AmpBlock(model, *values)
+    preset_vol = struct.unpack_from("<H", data, PRESET_VOL_OFFSET)[0]
+    bpm = struct.unpack_from("<H", data, BPM_OFFSET)[0]
 
-    return Preset(name=name, amp=amp, raw=data)
+    amp_model = data[AMP_MODEL_OFFSET]
+    amp_values = struct.unpack_from(AMP_PARAMS_STRUCT, data, AMP_PARAMS_OFFSET)
+    amp = AmpBlock(amp_model, *amp_values)
+
+    cab = CabBlock(*struct.unpack_from(CAB_PARAMS_STRUCT, data, CAB_OFFSET))
+    mod = ModBlock(*struct.unpack_from(MOD_PARAMS_STRUCT, data, MOD_OFFSET))
+    dly = DlyBlock(*struct.unpack_from(DLY_PARAMS_STRUCT, data, DLY_OFFSET))
+    rev = RevBlock(*struct.unpack_from(REV_PARAMS_STRUCT, data, REV_OFFSET))
+
+    return Preset(
+        name=name,
+        preset_vol=preset_vol,
+        bpm=bpm,
+        amp=amp,
+        cab=cab,
+        mod=mod,
+        dly=dly,
+        rev=rev,
+        raw=data,
+    )
 
 
 def save(path: str | Path, preset: Preset) -> None:
-    """Writes preset back to disk, patching only the mapped fields
-    (name, amp model, amp params) into a copy of the original raw bytes.
-    Everything else in the 448-byte file is preserved untouched, since
-    large parts of the format are still unmapped (see docs/offsets.md)."""
+    """Writes preset back to disk, patching only the mapped fields into a
+    copy of the original raw bytes. Everything else in the 448-byte file is
+    preserved untouched, since large parts of the format are still unmapped
+    (see docs/offsets.md)."""
     if len(preset.raw) != FILE_SIZE:
         raise ValueError(f"preset.raw precisa ter {FILE_SIZE} bytes")
 
@@ -69,8 +152,23 @@ def save(path: str | Path, preset: Preset) -> None:
     name_bytes = preset.name.encode("ascii")[:NAME_LENGTH - 1]
     data[NAME_OFFSET:NAME_OFFSET + NAME_LENGTH] = name_bytes.ljust(NAME_LENGTH, b"\x00")
 
+    struct.pack_into("<H", data, PRESET_VOL_OFFSET, preset.preset_vol)
+    struct.pack_into("<H", data, BPM_OFFSET, preset.bpm)
+
     data[AMP_MODEL_OFFSET] = preset.amp.model
-    values = tuple(getattr(preset.amp, field) for field in AMP_PARAM_FIELDS)
-    struct.pack_into(AMP_PARAMS_STRUCT, data, AMP_PARAMS_OFFSET, *values)
+    amp_values = tuple(getattr(preset.amp, field) for field in AMP_PARAM_FIELDS)
+    struct.pack_into(AMP_PARAMS_STRUCT, data, AMP_PARAMS_OFFSET, *amp_values)
+
+    cab_values = tuple(getattr(preset.cab, field) for field in CAB_PARAM_FIELDS)
+    struct.pack_into(CAB_PARAMS_STRUCT, data, CAB_OFFSET, *cab_values)
+
+    mod_values = tuple(getattr(preset.mod, field) for field in MOD_PARAM_FIELDS)
+    struct.pack_into(MOD_PARAMS_STRUCT, data, MOD_OFFSET, *mod_values)
+
+    dly_values = tuple(getattr(preset.dly, field) for field in DLY_PARAM_FIELDS)
+    struct.pack_into(DLY_PARAMS_STRUCT, data, DLY_OFFSET, *dly_values)
+
+    rev_values = tuple(getattr(preset.rev, field) for field in REV_PARAM_FIELDS)
+    struct.pack_into(REV_PARAMS_STRUCT, data, REV_OFFSET, *rev_values)
 
     Path(path).write_bytes(bytes(data))
