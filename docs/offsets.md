@@ -95,6 +95,15 @@ um campo compartilhado entre blocos (ex. divisão de sync padrão) ou coincidên
 
 Tipo do REV (Room/Plate/etc.) ainda não localizado.
 
+## Bloco GATE (offset 114–117)
+
+Tela do app (tipo "AI Gate"): parâmetros **Gate, Bias**.
+
+| Offset (dec) | Campo | Confiança | Notas |
+|-------------:|-------|:---------:|-------|
+| 114–115 | Gate | ✅ | uint16 LE. Teste isolado: partindo do `WTWTA INTRO BASE` (Gate=50 default), só o Gate foi mudado pra 77 e salvo como `samples/dzh/MK300_WTWTA gate77.dzh` (`samples/screenshots/Screenshot_20260802_135230.jpg`). Único byte de parâmetro que mudou (fora do array de ordem/liga-desliga e do FX Width já conhecido) foi o offset 114: 50→77. |
+| 116–117 | Bias (provável) | ⚠️ | uint16 LE. Não mudou nesse teste (ficou 50, igual ao default) — forte candidato pela simetria com os outros blocos (todos têm os parâmetros em uint16 LE consecutivos), mas ainda não confirmado por um teste isolado do próprio Bias. |
+
 ## Bloco FX (offset 96, parcial)
 
 Tela do app (`samples/screenshots/Screenshot_20260802_134031.jpg`, tipo
@@ -119,9 +128,7 @@ DS diferente de 50 (ex. Gain=77) pra isolar.
 
 ## Ainda não mapeado
 
-- Bloco GATE (Gate, Bias — confirmado que existe no app, mas os valores
-  default (50/50) coincidem com vários outros bytes na faixa 62–161, então
-  não dá pra isolar o offset exato sem uma amostra onde Gate/Bias ≠ 50).
+- Bloco GATE: só falta confirmar o Bias com um teste isolado (ver Bloco GATE acima).
 - Bloco WAH: parâmetros já vistos no app (`samples/screenshots/Screenshot_20260802_133653.jpg`,
   tipo "X-Wah") são **Value, Gain, Level** — mas nas amostras vistas até agora
   esses três sempre estavam em 50/50/50 (default), então ainda não dá pra

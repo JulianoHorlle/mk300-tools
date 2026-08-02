@@ -21,6 +21,10 @@ BPM_OFFSET = 26
 
 AMP_MODEL_OFFSET = 58
 
+GATE_OFFSET = 114
+GATE_PARAM_FIELDS = ("gate", "bias")
+GATE_PARAMS_STRUCT = f"<{len(GATE_PARAM_FIELDS)}H"
+
 AMP_PARAMS_OFFSET = 162
 AMP_PARAM_FIELDS = ("gain", "level", "bass", "middle", "treble", "reso", "presence", "bright")
 AMP_PARAMS_STRUCT = f"<{len(AMP_PARAM_FIELDS)}H"  # 8x uint16 little-endian
@@ -40,6 +44,12 @@ DLY_PARAMS_STRUCT = f"<{len(DLY_PARAM_FIELDS)}H"
 REV_OFFSET = 282
 REV_PARAM_FIELDS = ("decay", "mix", "high_pass", "low_pass", "mod_depth")
 REV_PARAMS_STRUCT = f"<{len(REV_PARAM_FIELDS)}H"
+
+
+@dataclass
+class GateBlock:
+    gate: int
+    bias: int  # offset candidate, not yet confirmed by an isolated test — see docs/offsets.md
 
 
 @dataclass
@@ -98,6 +108,7 @@ class Preset:
     name: str
     preset_vol: int
     bpm: int
+    gate: GateBlock
     amp: AmpBlock
     cab: CabBlock
     mod: ModBlock
@@ -117,6 +128,8 @@ def load(path: str | Path) -> Preset:
     preset_vol = struct.unpack_from("<H", data, PRESET_VOL_OFFSET)[0]
     bpm = struct.unpack_from("<H", data, BPM_OFFSET)[0]
 
+    gate = GateBlock(*struct.unpack_from(GATE_PARAMS_STRUCT, data, GATE_OFFSET))
+
     amp_model = data[AMP_MODEL_OFFSET]
     amp_values = struct.unpack_from(AMP_PARAMS_STRUCT, data, AMP_PARAMS_OFFSET)
     amp = AmpBlock(amp_model, *amp_values)
@@ -130,6 +143,7 @@ def load(path: str | Path) -> Preset:
         name=name,
         preset_vol=preset_vol,
         bpm=bpm,
+        gate=gate,
         amp=amp,
         cab=cab,
         mod=mod,
@@ -154,6 +168,9 @@ def save(path: str | Path, preset: Preset) -> None:
 
     struct.pack_into("<H", data, PRESET_VOL_OFFSET, preset.preset_vol)
     struct.pack_into("<H", data, BPM_OFFSET, preset.bpm)
+
+    gate_values = tuple(getattr(preset.gate, field) for field in GATE_PARAM_FIELDS)
+    struct.pack_into(GATE_PARAMS_STRUCT, data, GATE_OFFSET, *gate_values)
 
     data[AMP_MODEL_OFFSET] = preset.amp.model
     amp_values = tuple(getattr(preset.amp, field) for field in AMP_PARAM_FIELDS)

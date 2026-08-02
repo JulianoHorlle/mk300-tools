@@ -33,6 +33,14 @@ class TestParser(unittest.TestCase):
         self.assertEqual(preset.preset_vol, 60)
         self.assertEqual(preset.bpm, 80)
 
+    def test_gate_block_isolated(self):
+        # samples/screenshots/Screenshot_20260802_135230.jpg shows this exact
+        # preset's GATE panel: Gate=77, Bias=50 (isolated single-param test
+        # from the WTWTA INTRO BASE preset, where Gate/Bias default to 50/50)
+        preset = load(SAMPLES / "MK300_WTWTA gate77.dzh")
+        self.assertEqual(preset.gate.gate, 77)
+        self.assertEqual(preset.gate.bias, 50)
+
     def test_cab_block_matches_app_screenshot(self):
         # samples/screenshots/Screenshot_20260802_112634.jpg shows this exact
         # preset's CAB panel: Level=50, Low Cut=20, High Cut=16.6K
