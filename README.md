@@ -28,12 +28,14 @@ parâmetros de preset).
       M-EFCS; CAB/REV/WAH/GATE/EQ foram confirmados (e no caso do CAB/REV,
       corrigidos) com testes isolados um-byte-por-vez — ver
       [`docs/offsets.md`](docs/offsets.md).
-- [x] **Fase 5 (início): gerador de presets a partir de descrição de
-      timbre** (`tools/generate_preset.py`) — recebe um JSON com a
-      descrição de um timbre (o tipo de resposta que uma IA daria ao
-      analisar uma música) e produz um `.dzh` pronto pra importar,
-      resolvendo nomes de AMP/CAB/DS pelo catálogo oficial. Ver
+- [x] **Fase 5: gerador de presets a partir de descrição de timbre**
+      (`tools/generate_preset.py`) — recebe um JSON com a descrição de um
+      timbre e produz um `.dzh` pronto pra importar, resolvendo nomes de
+      AMP/CAB/DS pelo catálogo oficial. Ver
       [`docs/tone_spec_schema.md`](docs/tone_spec_schema.md).
+- [x] **Interface web local** (`webapp/`) — descreve o timbre em texto
+      livre, a própria Claude API monta o JSON e devolve o `.dzh` já
+      baixado. Testado de ponta a ponta.
 - [ ] Confirmar offset 20–23 (candidato a ID/checksum).
 - [ ] Bandas de frequência do modelo "Bass EQ" (só "Guitar EQ" confirmado).
 - [ ] Catálogo de nomes pros blocos sem lista oficial (GATE/WAH/FX/MOD/DLY/REV
@@ -52,6 +54,7 @@ src/
   mk300tools/   parser/writer Python do formato .dzh
     catalogs/   catálogos oficiais de AMP/CAB/DS extraídos do manual (JSON)
 tools/          scripts utilitários (hexdiff, dump de offsets, inspeção, gerador)
+webapp/         interface web local (Flask + Claude API)
 tests/          testes automatizados do parser e do gerador
 ```
 
@@ -105,6 +108,18 @@ completo e um prompt pronto pra IA estão em
 ```bash
 python tools/generate_preset.py "samples/tone_specs/example_high_gain.json" saida.dzh
 ```
+
+Rodar a interface web local (descreve o timbre, baixa o `.dzh` direto):
+
+```bash
+pip install -r webapp/requirements.txt
+setx ANTHROPIC_API_KEY "sua-chave-aqui"   # uma vez só, em um terminal seu
+python webapp/app.py                       # depois abra http://127.0.0.1:5000
+```
+
+Requer uma chave de API da Anthropic ([console.anthropic.com](https://console.anthropic.com)).
+Configure `ANTHROPIC_API_KEY` você mesmo — nunca cole a chave em uma
+conversa com uma IA.
 
 Usar o parser em código:
 

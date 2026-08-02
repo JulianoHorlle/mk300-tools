@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>MK300 Tone Generator</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #14141a;
+    --panel: #1e1e26;
+    --border: #33333e;
+    --accent: #f2a33c;
+    --text: #e8e8ec;
+    --muted: #9a9aa5;
+    --error: #ff6b6b;
+    --ok: #6bd67a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+    margin: 0;
+    padding: 2rem 1rem;
+    display: flex;
+    justify-content: center;
+  }
+  main {
+    width: 100%;
+    max-width: 640px;
+  }
+  h1 {
+    font-size: 1.4rem;
+    margin-bottom: 0.25rem;
+  }
+  p.sub {
+    color: var(--muted);
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+  }
+  textarea {
+    width: 100%;
+    min-height: 7rem;
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.75rem;
+    font-size: 0.95rem;
+    font-family: inherit;
+    resize: vertical;
+  }
+  textarea:focus { outline: 2px solid var(--accent); }
+  button {
+    margin-top: 0.75rem;
+    background: var(--accent);
+    color: #1a1205;
+    border: none;
+    border-radius: 8px;
+    padding: 0.65rem 1.4rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button:disabled { opacity: 0.5; cursor: default; }
+  button:hover:not(:disabled) { filter: brightness(1.08); }
+  #status {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    min-height: 1.2rem;
+  }
+  #status.error { color: var(--error); }
+  #status.ok { color: var(--ok); }
+  details {
+    margin-top: 1rem;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.6rem 0.9rem;
+  }
+  summary { cursor: pointer; color: var(--muted); font-size: 0.85rem; }
+  pre {
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 0.6rem;
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>MK300 Tone Generator</h1>
+  <p class="sub">Descreva o timbre de uma música (ou peça um estilo direto) — a IA monta a configuração e o preset é gerado pra importar na pedaleira.</p>
+
+  <textarea id="description" placeholder='Ex.: "Sad But True" do Metallica — riff pesado, grave grosso, palm mute apertado'></textarea>
+  <br>
+  <button id="generate-btn">Gerar Preset</button>
+
+  <div id="status"></div>
+
+  <details id="spec-details" hidden>
+    <summary>Ver JSON gerado pela IA</summary>
+    <pre id="spec-json"></pre>
+  </details>
+</main>
+
+<script>
+const btn = document.getElementById('generate-btn');
+const status = document.getElementById('status');
+const specDetails = document.getElementById('spec-details');
+const specJson = document.getElementById('spec-json');
+
+btn.addEventListener('click', async () => {
+  const description = document.getElementById('description').value.trim();
+  if (!description) {
+    status.textContent = 'Descreva o timbre primeiro.';
+    status.className = 'error';
+    return;
+  }
+
+  btn.disabled = true;
+  status.textContent = 'Gerando... (chamando a IA)';
+  status.className = '';
+  specDetails.hidden = true;
+
+  try {
+    const res = await fetch('/api/generate', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({description}),
+    });
+
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({error: 'Erro desconhecido.'}));
+      status.textContent = err.error || `Erro ${res.status}`;
+      status.className = 'error';
+      if (err.spec) {
+        specJson.textContent = JSON.stringify(err.spec, null, 2);
+        specDetails.hidden = false;
+      }
+      return;
+    }
+
+    const specHeader = res.headers.get('X-Tone-Spec');
+    const disposition = res.headers.get('Content-Disposition') || '';
+    const match = disposition.match(/filename="?([^"]+)"?/);
+    const filename = match ? match[1] : 'preset.dzh';
+
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+
+    status.textContent = `Baixado: ${filename}`;
+    status.className = 'ok';
+
+    if (specHeader) {
+      try {
+        specJson.textContent = JSON.stringify(JSON.parse(specHeader), null, 2);
+        specDetails.hidden = false;
+      } catch (e) { /* ignore malformed header */ }
+    }
+  } catch (e) {
+    status.textContent = 'Falha de conexão com o servidor local.';
+    status.className = 'error';
+  } finally {
+    btn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
