@@ -29,6 +29,9 @@ def main() -> None:
         for field in ("gain", "level", "bass", "middle", "treble", "reso", "presence", "bright"):
             print(f"    ds.{field:9s}: {getattr(preset.ds, field)}")
         print(f"  amp model: {preset.amp.model}")
+        eq = preset.eq
+        print(f"  eq: 100Hz={eq.hz100_db}dB 200Hz={eq.hz200_db}dB 400Hz={eq.hz400_db}dB "
+              f"800Hz={eq.hz800_db}dB 1600Hz={eq.hz1600_db}dB 3200Hz={eq.hz3200_db}dB")
         for field in ("gain", "level", "bass", "middle", "treble", "reso", "presence", "bright"):
             print(f"    {field:9s}: {getattr(preset.amp, field)}")
         print(f"  cab: level={preset.cab.level} low_cut={preset.cab.low_cut} "

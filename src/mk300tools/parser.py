@@ -37,6 +37,10 @@ DS_OFFSET = 138
 DS_PARAM_FIELDS = ("gain", "level", "bass", "middle", "treble", "reso", "presence", "bright")
 DS_PARAMS_STRUCT = f"<{len(DS_PARAM_FIELDS)}H"
 
+EQ_OFFSET = 210
+EQ_PARAM_FIELDS = ("hz100_raw", "hz200_raw", "hz400_raw", "hz800_raw", "hz1600_raw", "hz3200_raw")
+EQ_PARAMS_STRUCT = f"<{len(EQ_PARAM_FIELDS)}H"
+
 AMP_PARAMS_OFFSET = 162
 AMP_PARAM_FIELDS = ("gain", "level", "bass", "middle", "treble", "reso", "presence", "bright")
 AMP_PARAMS_STRUCT = f"<{len(AMP_PARAM_FIELDS)}H"  # 8x uint16 little-endian
@@ -94,6 +98,42 @@ class DsBlock:
     reso: int
     presence: int
     bright: int
+
+
+@dataclass
+class EqBlock:
+    """6-band graphic EQ. Each raw value is dB gain * 2 (half-dB steps);
+    0 means the band hasn't been touched (0 dB / flat)."""
+    hz100_raw: int
+    hz200_raw: int
+    hz400_raw: int
+    hz800_raw: int
+    hz1600_raw: int
+    hz3200_raw: int
+
+    @property
+    def hz100_db(self) -> float:
+        return self.hz100_raw / 2
+
+    @property
+    def hz200_db(self) -> float:
+        return self.hz200_raw / 2
+
+    @property
+    def hz400_db(self) -> float:
+        return self.hz400_raw / 2
+
+    @property
+    def hz800_db(self) -> float:
+        return self.hz800_raw / 2
+
+    @property
+    def hz1600_db(self) -> float:
+        return self.hz1600_raw / 2
+
+    @property
+    def hz3200_db(self) -> float:
+        return self.hz3200_raw / 2
 
 
 @dataclass
@@ -157,6 +197,7 @@ class Preset:
     gate: GateBlock
     ds: DsBlock
     amp: AmpBlock
+    eq: EqBlock
     cab: CabBlock
     mod: ModBlock
     dly: DlyBlock
@@ -184,6 +225,8 @@ def load(path: str | Path) -> Preset:
     amp_values = struct.unpack_from(AMP_PARAMS_STRUCT, data, AMP_PARAMS_OFFSET)
     amp = AmpBlock(amp_model, *amp_values)
 
+    eq = EqBlock(*struct.unpack_from(EQ_PARAMS_STRUCT, data, EQ_OFFSET))
+
     cab = CabBlock(*struct.unpack_from(CAB_PARAMS_STRUCT, data, CAB_OFFSET))
     mod = ModBlock(*struct.unpack_from(MOD_PARAMS_STRUCT, data, MOD_OFFSET))
     dly = DlyBlock(*struct.unpack_from(DLY_PARAMS_STRUCT, data, DLY_OFFSET))
@@ -198,6 +241,7 @@ def load(path: str | Path) -> Preset:
         gate=gate,
         ds=ds,
         amp=amp,
+        eq=eq,
         cab=cab,
         mod=mod,
         dly=dly,
@@ -237,6 +281,9 @@ def save(path: str | Path, preset: Preset) -> None:
     data[AMP_MODEL_OFFSET] = preset.amp.model
     amp_values = tuple(getattr(preset.amp, field) for field in AMP_PARAM_FIELDS)
     struct.pack_into(AMP_PARAMS_STRUCT, data, AMP_PARAMS_OFFSET, *amp_values)
+
+    eq_values = tuple(getattr(preset.eq, field) for field in EQ_PARAM_FIELDS)
+    struct.pack_into(EQ_PARAMS_STRUCT, data, EQ_OFFSET, *eq_values)
 
     cab_values = tuple(getattr(preset.cab, field) for field in CAB_PARAM_FIELDS)
     struct.pack_into(CAB_PARAMS_STRUCT, data, CAB_OFFSET, *cab_values)

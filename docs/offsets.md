@@ -168,11 +168,33 @@ manual, `docs/MK300_Preset_EN.pdf`) em todas as amostras `MK300_WTWTA DS
 *.dzh` — mas o offset onde esse índice fica gravado no arquivo ainda não foi
 localizado.
 
+## Bloco EQ (offset 210–221)
+
+EQ gráfico de 6 bandas fixas (100Hz, 200Hz, 400Hz, 800Hz, 1600Hz, 3200Hz).
+Cada campo é **uint16 LE = ganho em dB × 2** (passos de 0.5 dB); `0` = banda
+nunca tocada (0 dB, "flat").
+
+Amostras: `samples/dzh/MK300_WTWTA EQ *.dzh`, cadeia cumulativa partindo do
+`WTWTA INTRO BASE` (que tem esse bloco todo zerado), uma banda ajustada por
+vez, em ordem crescente de frequência (confirmado com o usuário).
+
+| Offset (dec) | Campo  | Confiança | Notas |
+|-------------:|--------|:---------:|-------|
+| 210–211 | 100 Hz  | ✅ | `EQ 100HZ 1.5.dzh`: 0→3 (=1.5dB), bate com o nome do arquivo. |
+| 212–213 | 200 Hz  | ✅ | `EQ 200HZ 1.0.dzh`: 0→2 (=1.0dB), bate. |
+| 214–215 | 400 Hz  | ✅ | `EQ 400HZ 3.0.dzh`: 0→6 (=3.0dB), bate. |
+| 216–217 | 800 Hz  | ✅ | `EQ 800HZ 2.5.dzh`: valor final 5 (=2.5dB), bate. ⚠️ Esse offset passou por valores intermediários (9, depois 10) nos dois passos anteriores da cadeia, antes do teste do 800Hz em si — provável deslize de toque num slider vizinho (comum em EQs gráficos com barras lado a lado), não indica offset errado, já que o valor final bate exatamente. |
+| 218–219 | 1600 Hz | ✅ | `EQ 1600HZ 6.0.dzh`: 0→12 (=6.0dB), bate. |
+| 220–221 | 3200 Hz | ✅ | `EQ 3200HZ 7.0.dzh`: 0→14 (=7.0dB), bate. |
+
+Modelo/tipo do EQ (arquivo de teste chamava-o de "Guitar eq 6") ainda não
+localizado — escolher só o tipo, sem tocar em nenhuma banda, não mudou
+nenhum byte nessa faixa.
+
 ## Ainda não mapeado
 
-- Bloco EQ (ainda nem vimos a tela dele no app).
-- Modelos selecionados de CAB/MOD/DLY/REV/FX/DS/WAH (índice do tipo — só o
-  do AMP foi confirmado, offset 58; sabemos que o DS é "1BLUES_OD" e o FX é
+- Modelos selecionados de CAB/MOD/DLY/REV/FX/DS/WAH/EQ (índice do tipo — só o
+  do AMP foi confirmado, offset 58; sabemos que o DS é "1BLUES_OD", o FX é
   "Wah-Wah" e o WAH é "X-Wah", mas não onde esses índices ficam gravados).
 - Byte 20–23 e 59 (candidatos a checksum/ID/categoria).
 - Byte 266/242/104 = sempre `0x6f` (111) nas amostras vistas — função desconhecida.

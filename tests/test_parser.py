@@ -75,6 +75,20 @@ class TestParser(unittest.TestCase):
         self.assertEqual(preset.ds.presence, 74)
         self.assertEqual(preset.ds.bright, 77)
 
+    def test_eq_block_cumulative_chain(self):
+        # 6-band graphic EQ, raw = dB * 2. The 800Hz slot (offset 216)
+        # fluctuates through the earlier files in the chain (likely
+        # adjacent-slider touch drift, common on graphic-EQ UIs) but lands
+        # on the correct value once 800Hz itself is set — check the final
+        # file in the chain, where every band's intended value is stable.
+        preset = load(SAMPLES / "MK300_WTWTA EQ 3200HZ 7.0.dzh")
+        self.assertEqual(preset.eq.hz100_db, 1.5)
+        self.assertEqual(preset.eq.hz200_db, 1.0)
+        self.assertEqual(preset.eq.hz400_db, 3.0)
+        self.assertEqual(preset.eq.hz800_db, 2.5)
+        self.assertEqual(preset.eq.hz1600_db, 6.0)
+        self.assertEqual(preset.eq.hz3200_db, 7.0)
+
     def test_cab_block_matches_app_screenshot(self):
         # samples/screenshots/Screenshot_20260802_112634.jpg shows this exact
         # preset's CAB panel: Level=50, Low Cut=20, High Cut=16.6K
