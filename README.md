@@ -20,13 +20,15 @@ parâmetros de preset).
 - [x] Fase 1: **todos os 10 blocos de parâmetros mapeados** (AMP, CAB, MOD,
       DLY, REV, GATE, WAH, FX, DS, EQ) e validados por hexdiff + comparação
       com o app oficial (ver [`docs/offsets.md`](docs/offsets.md)).
-- [x] Modelos de AMP, CAB, FX, DS, MOD e DLY mapeados (offsets 58, 63, 55,
-      57, 61, 62) — os 4 últimos descobertos estatisticamente a partir do
-      banco de 160 presets de fábrica embutido no software oficial M-EFCS
-      (ver "Metodologia: banco de presets do M-EFCS" em
+- [x] Modelos de AMP (58), CAB (59), FX (55), DS (57), MOD (61), DLY (62) e
+      REV (63) mapeados — a maioria descoberta estatisticamente a partir do
+      banco de 160 presets de fábrica embutido no software oficial M-EFCS,
+      CAB e REV confirmados depois com testes isolados um-byte-por-vez (a
+      correlação estatística tinha confundido os dois — ver
       [`docs/offsets.md`](docs/offsets.md)).
-- [ ] Modelo de GATE, REV, EQ e WAH ainda não localizado.
-- [ ] Confirmar offsets 20–23 e 59 (candidatos a ID/checksum).
+- [ ] Modelo de GATE, WAH e EQ ainda não localizado (EQ pode nem ter um
+      modelo selecionável de verdade).
+- [ ] Confirmar offset 20–23 (candidato a ID/checksum).
 - [ ] Editor gráfico.
 
 ## Estrutura do repositório

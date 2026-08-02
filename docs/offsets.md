@@ -33,16 +33,17 @@ o que serve como validação cruzada independente.
 | 56            | 1 byte   | Desconhecido | ⚠️ | Quase sempre `0`; sem correlação clara com nenhum bloco testado. |
 | 57            | 1 byte   | **Modelo do DS**  | ✅ | Confirmado estatisticamente (mesmo banco): byte=0 em 97% dos presets com DS desligado e ≠0 em 75% dos presets com DS ligado. |
 | 58            | 1 byte   | **Modelo do AMP** | ✅ | Índice **zero-based** na lista oficial de AMPs do manual (`docs/MK300_Preset_EN.pdf`). Confirmado: `MK300_Amp15RAT_DS.dzh` tem valor `14` → item #15 da lista é "RAT_DS". Presets "Teste *" têm valor `15` → item #16 é "MES_RED", batendo com o AMP mostrado no app pro preset "Teste ChatGPT". `WTWTA INTRO BASE` tem valor `0` → item #1 "J120_CL", também confirmado no app. |
-| 59            | 1 byte   | Desconhecido   | ❓ | Varia muito (visto de 0 a 61+ no banco do M-EFCS) sem correlação clara com nenhum bloco específico — não parece ser um índice de modelo de efeito. Pode ser algo ligado ao AMP (sempre ativo) ou um campo não relacionado a blocos. |
+| 59            | 1 byte   | **Modelo do CAB** | ✅ | Índice **zero-based** na lista oficial de CABs do manual (`docs/MK300_Preset_EN.pdf`). **Correção**: uma versão anterior deste documento apontava o offset 63 como modelo do CAB — isso estava errado, era coincidência (os dois bytes mudavam juntos nos dois únicos exemplos comparados na época). Isolado de forma limpa via M-EFCS: `samples/dzh/MK300_JM-OD.dzh` (CAB índice 2) vs `MK300_JM-OD 4DELUXE REV.dzh` (só o CAB trocado pra "4DELUXE REV", item #4 → índice 3) difere em exatamente esse byte, 2→3. Também bate com `WTWTA INTRO BASE` (CAB "1AC-SeVin", item #1) → 0, e `Teste ChatGPT` (CAB "3JVM_G12_ECM", item #3) → 2. |
 | 60            | 1 byte   | Desconhecido (candidatos: GATE ou EQ) | ⚠️ | Correlação parcial com GATE e EQ ligados (~40% de acerto) no banco do M-EFCS — mais provável que 0 seja um índice de modelo legítimo e comum pra esses blocos (não só "desligado"), o que atrapalha a correlação simples. |
 | 61            | 1 byte   | **Modelo do MOD** | ✅ | Confirmado estatisticamente: byte=0 em 95% dos presets com MOD desligado e ≠0 em 77% dos presets com MOD ligado. |
 | 62            | 1 byte   | **Modelo do DLY** | ✅ | Confirmado estatisticamente: byte=0 em 88% dos presets com DLY ligado tendo valor coerente (ver metodologia abaixo). |
-| 63            | 1 byte   | **Modelo do CAB** | ✅ | Índice **zero-based** na lista oficial de CABs do manual (`docs/MK300_Preset_EN.pdf`), mesmo padrão do AMP. Confirmado: `MK300_WTWTA INTRO BASE.dzh` usa CAB "1AC-SeVin" (item #1) → offset63=0; `MK300_Teste ChatGPT.dzh` usa CAB "3JVM_G12_ECM" (item #3) → offset63=2. |
+| 63            | 1 byte   | **Modelo do REV** | ✅ | Índice de modelo (catálogo de tipos de REV não documentado no manual — não sabemos os nomes oficiais de cada índice, só que o byte corresponde ao tipo escolhido). Isolado de forma limpa via M-EFCS: `samples/dzh/MK300_JM-OD.dzh` (REV índice 10) vs `MK300_JM-OD_REV-CLOUD.dzh` (só o REV trocado pra "Cloud") difere nesse byte, 10→6, e os 5 parâmetros do REV (282–291) mudam junto pros valores padrão do tipo "Cloud" — efeito colateral esperado de trocar de algoritmo, não erro de teste. Também bate com `WTWTA INTRO BASE` (REV "Room") → 0 e `Teste ChatGPT` (REV "Plate") → 2. |
 | 64–65         | 2 bytes  | Desconhecido | ❓ | Sempre `0` em todas as amostras vistas, inclusive no banco de 160 presets do M-EFCS — provavelmente não são índices de modelo (ou nenhum dos 160 presets usa um valor ≠0 aqui). |
 
-**Modelo do REV, GATE, EQ e WAH ainda não localizados.** GATE e EQ podem não
-ter um "modelo" de verdade selecionável (nas telas vistas do app sempre
-aparecem como "AI Gate" e "Guitar eq" sem alternativa visível).
+**Modelo do GATE, EQ e WAH ainda não localizados.** EQ pode não ter um
+"modelo" de verdade selecionável (nunca vimos um dropdown de tipo pra ela no
+app, só sliders de banda — "Guitar eq" veio de um nome de arquivo, não de
+uma tela confirmada).
 
 ### Metodologia: banco de presets do M-EFCS
 
@@ -61,8 +62,16 @@ de liga/desliga (offset 43–53, lido junto com a ordem em 32–42):
 `P(byte == 0 | bloco desligado)` e `P(byte != 0 | bloco ligado)`. Offsets
 com as duas taxas altas (>0.7–0.9) foram considerados o modelo daquele
 bloco. Essa técnica **não teve dados suficientes pra WAH** (só 2 dos 160
-presets usam WAH) e não funcionou de forma limpa pra GATE/REV/EQ (índice 0
+presets usam WAH) e não funcionou de forma limpa pra GATE/EQ (índice 0
 parece ser uma escolha comum e válida pra esses blocos, não só "desligado").
+
+CAB e REV pareciam se encaixar nessa mesma técnica no início, mas os
+resultados batiam por coincidência (nos únicos dois presets comparados na
+época, CAB e REV mudavam juntos). Só foram confirmados de verdade depois,
+com testes isolados trocando exportações do M-EFCS um byte por vez — ver as
+notas dos offsets 59 e 63 acima. Isso é um lembrete de que correlação em
+poucas amostras pode enganar; sempre que possível, isolar com um teste onde
+**só uma coisa muda**.
 
 Não copiamos o arquivo `.bin` do M-EFCS pro repositório (é um asset do
 instalador oficial, não nosso pra redistribuir) — só o script de análise,
@@ -231,32 +240,32 @@ nenhum byte nessa faixa.
 
 ## Ainda não mapeado
 
-- Modelos selecionados de CAB/MOD/DLY/REV/FX/DS/WAH/EQ (índice do tipo — só o
-  do AMP foi confirmado, offset 58; sabemos que o DS é "1BLUES_OD", o FX é
-  "Wah-Wah" e o WAH é "X-Wah", mas não onde esses índices ficam gravados).
-- Byte 20–23 e 59 (candidatos a checksum/ID/categoria).
+- Modelo do GATE, WAH e EQ (índice do tipo — AMP, CAB, FX, DS, MOD, DLY e
+  REV já confirmados; EQ pode nem ter um modelo de verdade, ver acima).
+- Byte 20–23 (candidato a checksum/ID).
 - Byte 266/242/104 = sempre `0x6f` (111) nas amostras vistas — função desconhecida.
 - Restante do arquivo fora das faixas já mapeadas.
 
-## Como confirmar o que ainda falta (FX Level, DS Bass, modelos)
+## Como confirmar o que ainda falta (modelo do GATE, WAH e EQ)
 
-A técnica de "mudar um parâmetro por vez, a partir do mesmo preset base"
-funciona bem mesmo com edições cumulativas — não precisa resetar pro
-`WTWTA INTRO BASE` a cada teste:
+O jeito mais confiável, confirmado pela descoberta do CAB (59) e REV (63):
+exportar um preset **duas vezes**, mudando **só uma coisa** entre as duas
+exportações, e comparar com `tools/hexdiff.py`. Correlação estatística
+sozinha (`tools/analyze_efcs_bank.py`) enganou nesses dois casos — só serviu
+pra levantar candidatos, não pra confirmar.
 
-1. Carregue o último preset salvo no app, mude **um único** parâmetro novo
-   pra um valor bem diferente de 50, salve com um nome descritivo incluindo
-   o valor (ex. `WTWTA FX level 30`).
-2. Rode `python tools/find_new_offsets.py "samples/dzh/MK300_WTWTA INTRO BASE.dzh" "samples/dzh/MK300_WTWTA FX level 30.dzh"`
-   — o script já filtra as faixas conhecidas (`KNOWN_RANGES` em
-   `tools/find_new_offsets.py`), então só sobra o offset novo.
-3. Se o valor gravado não bater com o nome do arquivo (como aconteceu com o
-   DS Bass), repita o teste usando um valor bem no meio de um clique/degrau
-   do slider, ou confirme visualmente antes de salvar.
-4. Pra achar os modelos selecionados (CAB/MOD/DLY/REV/FX/DS/WAH), troque só
-   o modelo (mantendo os parâmetros) e compare — provavelmente um único byte
-   perto do offset 58 (por analogia com o modelo do AMP) ou logo antes de
-   cada bloco de parâmetros.
+1. No app (celular) ou no M-EFCS, exporte um preset **sem mudar nada** —
+   essa é a referência limpa.
+2. Troque **só o modelo** do bloco que falta (GATE, WAH ou EQ, se ela tiver
+   um seletor de tipo de verdade), sem tocar em mais nada, e exporte de
+   novo com um nome descritivo (ex. `EFCS GATE noise.dzh`).
+3. Rode `python tools/hexdiff.py <base>.dzh <modelo-novo>.dzh`.
+4. O offset que mudar é o modelo do bloco — mas cuidado: trocar de tipo pode
+   mudar os *parâmetros* daquele bloco também (o REV fez isso, cada tipo tem
+   seus próprios valores padrão) — isso é esperado, não é erro de teste.
+5. Se dois offsets mudarem juntos em apenas um par de amostras, desconfie
+   (foi exatamente o que causou a confusão CAB/REV) — confirme com um
+   segundo par de amostras independente antes de dar como certo.
 
 ## Como validar/expandir este mapa
 

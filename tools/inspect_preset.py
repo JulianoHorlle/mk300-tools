@@ -42,7 +42,7 @@ def main() -> None:
         print(f"  dly model: {preset.dly.model}")
         print(f"  mod: speed={preset.mod.speed_hz}Hz depth={preset.mod.depth} mix={preset.mod.mix}")
         print(f"  dly: time={preset.dly.time_ms}ms feedback={preset.dly.feedback} mix={preset.dly.mix}")
-        print(f"  rev: decay={preset.rev.decay} mix={preset.rev.mix} "
+        print(f"  rev: model={preset.rev.model} decay={preset.rev.decay} mix={preset.rev.mix} "
               f"high_pass={preset.rev.high_pass} low_pass={preset.rev.low_pass} "
               f"mod_depth={preset.rev.mod_depth}")
         print()

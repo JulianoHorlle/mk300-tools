@@ -22,9 +22,10 @@ BPM_OFFSET = 26
 AMP_MODEL_OFFSET = 58
 FX_MODEL_OFFSET = 55
 DS_MODEL_OFFSET = 57
-CAB_MODEL_OFFSET = 63
+CAB_MODEL_OFFSET = 59
 MOD_MODEL_OFFSET = 61
 DLY_MODEL_OFFSET = 62
+REV_MODEL_OFFSET = 63
 
 WAH_OFFSET = 66
 WAH_PARAM_FIELDS = ("value", "gain", "level")
@@ -190,6 +191,7 @@ class DlyBlock:
 
 @dataclass
 class RevBlock:
+    model: int
     decay: int
     mix: int
     high_pass: int
@@ -242,7 +244,7 @@ def load(path: str | Path) -> Preset:
     cab = CabBlock(cab_model, *cab_values)
     mod = ModBlock(data[MOD_MODEL_OFFSET], *struct.unpack_from(MOD_PARAMS_STRUCT, data, MOD_OFFSET))
     dly = DlyBlock(data[DLY_MODEL_OFFSET], *struct.unpack_from(DLY_PARAMS_STRUCT, data, DLY_OFFSET))
-    rev = RevBlock(*struct.unpack_from(REV_PARAMS_STRUCT, data, REV_OFFSET))
+    rev = RevBlock(data[REV_MODEL_OFFSET], *struct.unpack_from(REV_PARAMS_STRUCT, data, REV_OFFSET))
 
     return Preset(
         name=name,
@@ -311,6 +313,7 @@ def save(path: str | Path, preset: Preset) -> None:
     dly_values = tuple(getattr(preset.dly, field) for field in DLY_PARAM_FIELDS)
     struct.pack_into(DLY_PARAMS_STRUCT, data, DLY_OFFSET, *dly_values)
 
+    data[REV_MODEL_OFFSET] = preset.rev.model
     rev_values = tuple(getattr(preset.rev, field) for field in REV_PARAM_FIELDS)
     struct.pack_into(REV_PARAMS_STRUCT, data, REV_OFFSET, *rev_values)
 

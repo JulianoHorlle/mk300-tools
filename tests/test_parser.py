@@ -89,14 +89,36 @@ class TestParser(unittest.TestCase):
         self.assertEqual(preset.eq.hz1600_db, 6.0)
         self.assertEqual(preset.eq.hz3200_db, 7.0)
 
+    def test_cab_model_isolated_via_efcs(self):
+        # samples/dzh/MK300_JM-OD*.dzh: exported from M-EFCS, one pair
+        # differing by exactly one byte (offset 59) after switching only
+        # the CAB model to "4DELUXE REV" (manual list item #4, zero-based 3)
+        base = load(SAMPLES / "MK300_JM-OD.dzh")
+        changed = load(SAMPLES / "MK300_JM-OD 4DELUXE REV.dzh")
+        self.assertEqual(base.cab.model, 2)
+        self.assertEqual(changed.cab.model, 3)
+        self.assertEqual(base.rev.model, changed.rev.model)  # untouched
+
+    def test_rev_model_isolated_via_efcs(self):
+        # samples/dzh/MK300_JM-OD_REV-CLOUD.dzh: same base preset, only
+        # the REV model changed (offset 63, all 5 REV params also shift to
+        # match Cloud's own defaults — a real side effect of switching type)
+        base = load(SAMPLES / "MK300_JM-OD.dzh")
+        changed = load(SAMPLES / "MK300_JM-OD_REV-CLOUD.dzh")
+        self.assertEqual(base.rev.model, 10)
+        self.assertEqual(changed.rev.model, 6)
+        self.assertEqual(base.cab.model, changed.cab.model)  # untouched
+
     def test_cab_block_matches_app_screenshot(self):
         # samples/screenshots/Screenshot_20260802_112634.jpg shows this exact
-        # preset's CAB panel: Level=50, Low Cut=20, High Cut=16.6K
+        # preset's CAB panel: Level=50, Low Cut=20, High Cut=16.6K.
+        # Screenshot_20260802_112530.jpg shows its REV panel: type "Plate".
         preset = load(SAMPLES / "MK300_Teste ChatGPT.dzh")
         self.assertEqual(preset.cab.model, 2)  # zero-based: item #3 "3JVM_G12_ECM"
         self.assertEqual(preset.cab.level, 50)
         self.assertEqual(preset.cab.low_cut, 20)
         self.assertEqual(preset.cab.high_cut_hz, 16600)
+        self.assertEqual(preset.rev.model, 2)  # "Plate", distinct from WTWTA's "Room" (0)
 
     def test_cab_mod_dly_rev_match_app_screenshot_wtwta(self):
         # samples/screenshots/Screenshot_20260802_115{154,200,229,235}.jpg
@@ -115,6 +137,7 @@ class TestParser(unittest.TestCase):
         self.assertEqual(preset.dly.feedback, 30)
         self.assertEqual(preset.dly.mix, 50)
 
+        self.assertEqual(preset.rev.model, 0)  # "Room"
         self.assertEqual(preset.rev.decay, 20)
         self.assertEqual(preset.rev.mix, 30)
         self.assertEqual(preset.rev.high_pass, 80)
