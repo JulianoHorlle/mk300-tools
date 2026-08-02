@@ -26,8 +26,8 @@ o que serve como validação cruzada independente.
 | 20–23         | 4 bytes  | Desconhecido   | ❓ | Visto `FF 90 1E 00` nas amostras — pode ser ID interno/checksum. Não variou entre os testes analisados. |
 | 24–25         | uint16 LE | **Preset Vol** | ✅ | Confirmado contra o app: `WTWTA INTRO BASE`=60, `Teste ChatGPT`=60. Campo "Preset Vol" mostrado no topo da tela Effect. |
 | 26–27         | uint16 LE | **BPM**        | ✅ | Confirmado contra o app: ambos os presets testados = 80. |
-| 32–42         | 11 bytes | **Ordem da cadeia de blocos** | ✅ | Um byte por posição da cadeia (WAH,FX,GATE,DS,AMP,CAB,EQ,MOD,DLY,REV,VOL = 11 blocos). Nas amostras vistas o valor é sequencial `00 01 02 03 04 05 06 07 08 09 0a` (ordem padrão). Precisa de um preset com a cadeia reordenada pra confirmar que os valores mudam de fato. |
-| 43–53         | 11 bytes | **Liga/desliga por bloco** | ✅ | Um byte (0/1) por posição da cadeia acima. Confirmado contra o app no preset `WTWTA INTRO BASE`: GATE=on, AMP=on, CAB=on, MOD=on, DLY=on, REV=on, VOL=on; WAH=off, FX=off, DS=off — bate exatamente com os ícones acesos/apagados na tela. |
+| 32–42         | 11 bytes | **Ordem da cadeia de blocos** | ✅ | Um byte por posição da cadeia, valor = ID do tipo de bloco. IDs confirmados: `0=WAH 1=FX 2=GATE 3=DS 4=AMP 5=CAB 6=EQ 7=MOD 8=DLY 9=REV 10=VOL`. No preset base o valor é sequencial `00 01 02 03 04 05 06 07 08 09 0a`. Confirmado que muda de verdade: em `samples/dzh/MK300_WTWTA DS.dzh` o DS (id 3) foi movido pro final da cadeia e o array virou `00 01 02 04 05 06 07 08 09 0a 03` — bate com o app mostrando o bloco DS sozinho, numa linha separada após o VOL (`samples/screenshots/Screenshot_20260802_134058.jpg`). |
+| 43–53         | 11 bytes | **Liga/desliga por bloco** | ✅ | Um byte (0/1) por **posição na cadeia** (não por ID fixo de bloco — tem que ler junto com o array de ordem acima, offset 43+N = liga/desliga de quem estiver na posição N do offset 32+N). Confirmado contra o app no preset `WTWTA INTRO BASE`: GATE=on, AMP=on, CAB=on, MOD=on, DLY=on, REV=on, VOL=on; WAH=off, FX=off, DS=off. Confirmado de novo por hexdiff em `samples/dzh/MK300_WTWTA wah.dzh` (WAH ligado, ver `samples/screenshots/Screenshot_20260802_133653.jpg`) e em `MK300_WTWTA FX.dzh`/`MK300_WTWTA DS.dzh` (WAH+FX ligados, ver `samples/screenshots/Screenshot_20260802_134031.jpg` e `_134058.jpg`) — em todos os casos os bits ligados batem exatamente com os ícones coloridos na tela. |
 | 58            | 1 byte   | **Modelo do AMP** | ✅ | Índice **zero-based** na lista oficial de AMPs do manual (`docs/MK300_Preset_EN.pdf`). Confirmado: `MK300_Amp15RAT_DS.dzh` tem valor `14` → item #15 da lista é "RAT_DS". Presets "Teste *" têm valor `15` → item #16 é "MES_RED", batendo com o AMP mostrado no app pro preset "Teste ChatGPT". `WTWTA INTRO BASE` tem valor `0` → item #1 "J120_CL", também confirmado no app. |
 | 59            | 1 byte   | Desconhecido   | ⚠️ | Sempre `2` quando offset 58 ≠ 0, sempre `0` quando offset 58 = 0. Amostra pequena demais pra confirmar correlação. |
 
@@ -95,29 +95,61 @@ um campo compartilhado entre blocos (ex. divisão de sync padrão) ou coincidên
 
 Tipo do REV (Room/Plate/etc.) ainda não localizado.
 
+## Bloco FX (offset 96, parcial)
+
+Tela do app (`samples/screenshots/Screenshot_20260802_134031.jpg`, tipo
+"Wah-Wah"): parâmetros **Speed, Q, Mix, Width, Level** (+ botão Sync).
+
+| Offset (dec) | Campo | Confiança | Notas |
+|-------------:|-------|:---------:|-------|
+| 96–97 | Width (provável) | ⚠️ | uint16 LE. Único byte que mudou (25→42) entre `samples/dzh/MK300_WTWTA FX.dzh`/`MK300_WTWTA DS.dzh` e o preset base, e 42 é exatamente o valor de Width na tela. Não é um teste 100% isolado (o preset foi construído incrementalmente, então não dá pra descartar coincidência) — tratar como forte candidato, não confirmado. |
+
+Speed=2.5, Q=50, Mix=80 e Level=50 não mudaram em relação ao preset base, ou
+seja, provavelmente já eram os valores padrão nessa amostra — os offsets
+deles continuam desconhecidos.
+
+## Bloco DS (offset desconhecido)
+
+Tela do app (`samples/screenshots/Screenshot_20260802_134058.jpg`, tipo
+"1BLUES_OD"): usa os **mesmos 8 parâmetros do AMP** (Gain, Level, Bass,
+Middle, Treble, Reso, Pres, Bright), todos em `50/50/50/50/50/0/50/100`
+(idênticos ao default do AMP). Como nenhum valor fugiu do padrão, o hexdiff
+não revelou os offsets — precisa de um teste com pelo menos um parâmetro do
+DS diferente de 50 (ex. Gain=77) pra isolar.
+
 ## Ainda não mapeado
 
 - Bloco GATE (Gate, Bias — confirmado que existe no app, mas os valores
   default (50/50) coincidem com vários outros bytes na faixa 62–161, então
   não dá pra isolar o offset exato sem uma amostra onde Gate/Bias ≠ 50).
-- Bloco WAH, FX, DS (nomes dos parâmetros ainda nem foram vistos no app).
-- Modelos de CAB/MOD/DLY/REV (qual efeito está selecionado em cada bloco —
-  só temos os *parâmetros*, não o índice do tipo, exceto AMP).
+- Bloco WAH: parâmetros já vistos no app (`samples/screenshots/Screenshot_20260802_133653.jpg`,
+  tipo "X-Wah") são **Value, Gain, Level** — mas nas amostras vistas até agora
+  esses três sempre estavam em 50/50/50 (default), então ainda não dá pra
+  isolar os offsets deles. Falta uma amostra com Value/Gain/Level ≠ 50.
+- Bloco FX: Speed, Q, Mix, Level (só Width tem candidato, ver acima).
+- Bloco DS: todos os 8 parâmetros (ver acima).
+- Modelos selecionados de CAB/MOD/DLY/REV/FX/DS/WAH (índice do tipo, ex.
+  "1BLUES_OD" ou "X-Wah" — só o do AMP foi confirmado, offset 58).
 - Byte 20–23 e 59 (candidatos a checksum/ID/categoria).
 - Byte 266/242/104 = sempre `0x6f` (111) nas amostras vistas — função desconhecida.
 - Restante do arquivo fora das faixas já mapeadas.
 
-## Como confirmar o bloco GATE (e WAH/FX/DS)
+## Como confirmar os blocos que faltam (GATE, WAH, FX, DS)
 
-A mesma técnica de "mudar um parâmetro por vez" usada pro AMP funciona aqui:
+A mesma técnica de "mudar um parâmetro por vez, a partir do mesmo preset
+base" usada pro AMP funciona aqui — o importante é sempre comparar contra o
+`WTWTA INTRO BASE.dzh` original (não contra a última amostra salva), senão
+mudanças anteriores acumuladas poluem o diff:
 
-1. No app, ligue o bloco GATE, mude **Gate** para um valor bem diferente de
-   50 (ex. 77) mantendo Bias=50, salve como preset novo.
-2. Rode `python tools/hexdiff.py <preset_base>.dzh <preset_gate77>.dzh`.
-3. O único offset que mudar (na faixa 62–161) é o campo **Gate**. Repita
-   trocando só o Bias pra achar o outro offset.
-4. O mesmo vale pra WAH/FX/DS — mas primeiro precisamos ver a tela desses
-   blocos no app pra saber os nomes dos parâmetros.
+1. Carregue `WTWTA INTRO BASE` no app, ligue **só** o bloco desejado (GATE,
+   WAH, FX ou DS), mude **um único** parâmetro pra um valor bem diferente de
+   50 (ex. 77), salve como preset novo com um nome descritivo (ex.
+   `WTWTA gate77`).
+2. Rode `python tools/hexdiff.py "samples/dzh/MK300_WTWTA INTRO BASE.dzh" "samples/dzh/MK300_WTWTA gate77.dzh"`.
+3. Ignorando os offsets já conhecidos do array de ordem/liga-desliga
+   (32–53), o offset que sobrar na faixa 62–161 é o parâmetro testado.
+4. Repita pra cada parâmetro que falta: GATE (Gate, Bias), WAH (Value, Gain,
+   Level), FX (Speed, Q, Mix, Level), DS (os 8 parâmetros tipo-AMP).
 
 ## Como validar/expandir este mapa
 
