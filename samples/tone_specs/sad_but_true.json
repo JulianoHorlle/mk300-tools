@@ -1,0 +1,56 @@
+{
+  "name": "Sad But True",
+  "bpm": 89,
+  "preset_vol": 65,
+  "amp": {
+    "model": "MES_RED",
+    "gain": 78,
+    "level": 60,
+    "bass": 65,
+    "middle": 55,
+    "treble": 45,
+    "reso": 30,
+    "presence": 50,
+    "bright": 40
+  },
+  "cab": {
+    "enabled": true,
+    "model": "MESA_412_ECM",
+    "level": 80,
+    "low_cut": 20,
+    "high_cut_hz": 6500
+  },
+  "ds": {
+    "enabled": true,
+    "model": "TS8",
+    "gain": 40,
+    "level": 55,
+    "bass": 50,
+    "middle": 50,
+    "treble": 50,
+    "reso": 0,
+    "presence": 50,
+    "bright": 50
+  },
+  "gate": {
+    "enabled": true,
+    "model_index": 0,
+    "gate": 65,
+    "bias": 50
+  },
+  "mod": {
+    "enabled": false
+  },
+  "dly": {
+    "enabled": false
+  },
+  "rev": {
+    "enabled": true,
+    "model_index": 0,
+    "decay": 15,
+    "mix": 12,
+    "high_pass": 80,
+    "low_pass": 80,
+    "mod_depth": 0
+  }
+}

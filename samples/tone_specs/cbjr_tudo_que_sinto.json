@@ -1,0 +1,55 @@
+{
+  "name": "CBJr Intro Clean",
+  "amp": {
+    "model": "FD1_BR",
+    "gain": 22,
+    "level": 58,
+    "bass": 40,
+    "middle": 54,
+    "treble": 61,
+    "reso": 0,
+    "presence": 52,
+    "bright": 55
+  },
+  "cab": {
+    "enabled": false
+  },
+  "ds": {
+    "enabled": true,
+    "model": "BLUES_OD",
+    "gain": 8,
+    "level": 54,
+    "bass": 43,
+    "middle": 53,
+    "treble": 57,
+    "reso": 0,
+    "presence": 50,
+    "bright": 50
+  },
+  "gate": {
+    "enabled": true,
+    "model_index": 0,
+    "gate": 40,
+    "bias": 50
+  },
+  "mod": {
+    "enabled": false
+  },
+  "dly": {
+    "enabled": false
+  },
+  "rev": {
+    "enabled": true,
+    "model_index": 0,
+    "decay": 20,
+    "mix": 11,
+    "high_pass": 50,
+    "low_pass": 50,
+    "mod_depth": 0
+  },
+  "eq": {
+    "enabled": true,
+    "model_index": 0,
+    "bands_db": [-3, -2, 0, 2, 2, 1]
+  }
+}

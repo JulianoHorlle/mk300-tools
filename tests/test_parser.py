@@ -89,6 +89,20 @@ class TestParser(unittest.TestCase):
         self.assertEqual(preset.eq.hz1600_db, 6.0)
         self.assertEqual(preset.eq.hz3200_db, 7.0)
 
+    def test_eq_negative_cut_round_trips(self):
+        # EQ cuts (negative dB) were never exercised on a real device — this
+        # only checks that our signed-storage assumption round-trips
+        # correctly in the parser, not that it matches real hardware.
+        preset = load(SAMPLES / "MK300_WTWTA EQ 3200HZ 7.0.dzh")
+        preset.eq.hz100_raw = -6  # -3.0 dB
+        out_path = Path(ROOT / "tests" / "_tmp_eq_negative.dzh")
+        try:
+            save(out_path, preset)
+            reloaded = load(out_path)
+            self.assertEqual(reloaded.eq.hz100_db, -3.0)
+        finally:
+            out_path.unlink(missing_ok=True)
+
     def test_wah_model_isolated_via_efcs(self):
         # samples/dzh/MK300_M-VAVE-CL WAH_X-Wah.dzh vs
         # ..._Wah_Cry-Wah.dzh: differ by exactly one byte (offset 54)

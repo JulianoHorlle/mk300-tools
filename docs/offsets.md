@@ -228,8 +228,16 @@ identificação" acima.
 ## Bloco EQ (offset 210–221)
 
 EQ gráfico de 6 bandas fixas (100Hz, 200Hz, 400Hz, 800Hz, 1600Hz, 3200Hz).
-Cada campo é **uint16 LE = ganho em dB × 2** (passos de 0.5 dB); `0` = banda
+Cada campo é **int16 LE = ganho em dB × 2** (passos de 0.5 dB); `0` = banda
 nunca tocada (0 dB, "flat").
+
+⚠️ Só testamos **ganhos positivos** num dispositivo real (as amostras
+`EQ *.dzh` abaixo). Cortes negativos (dB < 0) nunca foram confirmados —
+assumimos representação com sinal (complemento de dois), por analogia com o
+campo Gate do "Hard Gate" (offset 114), que usa esse mesmo padrão. O parser
+usa essa suposição (`tools/generate_preset.py` já gera cortes negativos),
+mas fica marcado aqui até validar com um teste real (banda em -3dB, por
+exemplo, exportada do app e comparada byte a byte).
 
 Amostras: `samples/dzh/MK300_WTWTA EQ *.dzh`, cadeia cumulativa partindo do
 `WTWTA INTRO BASE` (que tem esse bloco todo zerado), uma banda ajustada por

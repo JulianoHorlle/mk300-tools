@@ -52,7 +52,10 @@ DS_PARAMS_STRUCT = f"<{len(DS_PARAM_FIELDS)}H"
 
 EQ_OFFSET = 210
 EQ_PARAM_FIELDS = ("hz100_raw", "hz200_raw", "hz400_raw", "hz800_raw", "hz1600_raw", "hz3200_raw")
-EQ_PARAMS_STRUCT = f"<{len(EQ_PARAM_FIELDS)}H"
+# Signed: cuts (negative dB) are unconfirmed on real hardware, but GATE's
+# threshold field showed the same two's-complement pattern for negative
+# values (see docs/offsets.md) — used here by inference, not yet verified.
+EQ_PARAMS_STRUCT = f"<{len(EQ_PARAM_FIELDS)}h"
 
 AMP_PARAMS_OFFSET = 162
 AMP_PARAM_FIELDS = ("gain", "level", "bass", "middle", "treble", "reso", "presence", "bright")
