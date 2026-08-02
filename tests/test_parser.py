@@ -89,6 +89,29 @@ class TestParser(unittest.TestCase):
         self.assertEqual(preset.eq.hz1600_db, 6.0)
         self.assertEqual(preset.eq.hz3200_db, 7.0)
 
+    def test_wah_model_isolated_via_efcs(self):
+        # samples/dzh/MK300_M-VAVE-CL WAH_X-Wah.dzh vs
+        # ..._Wah_Cry-Wah.dzh: differ by exactly one byte (offset 54)
+        x_wah = load(SAMPLES / "MK300_M-VAVE-CL WAH_X-Wah.dzh")
+        cry_wah = load(SAMPLES / "MK300_M-VAVE-CL Wah_Cry-Wah.dzh")
+        self.assertEqual(x_wah.wah.model, 0)
+        self.assertEqual(cry_wah.wah.model, 3)
+
+    def test_gate_model_isolated_via_efcs(self):
+        # samples/dzh/MK300_M-VAVE-CL GATE-AIGATE.dzh vs ...-HARD GATE.dzh
+        ai_gate = load(SAMPLES / "MK300_M-VAVE-CL GATE-AIGATE.dzh")
+        hard_gate = load(SAMPLES / "MK300_M-VAVE-CL GATE-HARD GATE.dzh")
+        self.assertEqual(ai_gate.gate.model, 0)
+        self.assertEqual(hard_gate.gate.model, 2)
+
+    def test_eq_model_isolated_via_efcs(self):
+        # samples/dzh/MK300_M-VAVE-CL EQ_Guitar EQ 6.dzh vs
+        # ..._EQ Bass EQ 7.dzh: differ by exactly one byte (offset 60)
+        guitar_eq = load(SAMPLES / "MK300_M-VAVE-CL EQ_Guitar EQ 6.dzh")
+        bass_eq = load(SAMPLES / "MK300_M-VAVE-CL_EQ Bass EQ 7.dzh")
+        self.assertEqual(guitar_eq.eq.model, 0)
+        self.assertEqual(bass_eq.eq.model, 1)
+
     def test_cab_model_isolated_via_efcs(self):
         # samples/dzh/MK300_JM-OD*.dzh: exported from M-EFCS, one pair
         # differing by exactly one byte (offset 59) after switching only

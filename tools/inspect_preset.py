@@ -23,16 +23,17 @@ def main() -> None:
         print(f"  nome: {preset.name!r}")
         print(f"  preset vol: {preset.preset_vol}")
         print(f"  bpm: {preset.bpm}")
-        print(f"  wah: value={preset.wah.value} gain={preset.wah.gain} level={preset.wah.level}")
+        print(f"  wah: model={preset.wah.model} value={preset.wah.value} gain={preset.wah.gain} "
+              f"level={preset.wah.level}")
         print(f"  fx: model={preset.fx.model} speed={preset.fx.speed_hz}Hz q={preset.fx.q} "
               f"mix={preset.fx.mix} width={preset.fx.width}")
-        print(f"  gate: gate={preset.gate.gate} bias={preset.gate.bias}")
+        print(f"  gate: model={preset.gate.model} gate={preset.gate.gate} bias={preset.gate.bias}")
         print(f"  ds model: {preset.ds.model}")
         for field in ("gain", "level", "bass", "middle", "treble", "reso", "presence", "bright"):
             print(f"    ds.{field:9s}: {getattr(preset.ds, field)}")
         print(f"  amp model: {preset.amp.model}")
         eq = preset.eq
-        print(f"  eq: 100Hz={eq.hz100_db}dB 200Hz={eq.hz200_db}dB 400Hz={eq.hz400_db}dB "
+        print(f"  eq: model={eq.model} 100Hz={eq.hz100_db}dB 200Hz={eq.hz200_db}dB 400Hz={eq.hz400_db}dB "
               f"800Hz={eq.hz800_db}dB 1600Hz={eq.hz1600_db}dB 3200Hz={eq.hz3200_db}dB")
         for field in ("gain", "level", "bass", "middle", "treble", "reso", "presence", "bright"):
             print(f"    {field:9s}: {getattr(preset.amp, field)}")

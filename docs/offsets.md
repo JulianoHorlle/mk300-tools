@@ -28,22 +28,27 @@ o que serve como validação cruzada independente.
 | 26–27         | uint16 LE | **BPM**        | ✅ | Confirmado contra o app: ambos os presets testados = 80. |
 | 32–42         | 11 bytes | **Ordem da cadeia de blocos** | ✅ | Um byte por posição da cadeia, valor = ID do tipo de bloco. IDs confirmados: `0=WAH 1=FX 2=GATE 3=DS 4=AMP 5=CAB 6=EQ 7=MOD 8=DLY 9=REV 10=VOL`. No preset base o valor é sequencial `00 01 02 03 04 05 06 07 08 09 0a`. Confirmado que muda de verdade: em `samples/dzh/MK300_WTWTA DS.dzh` o DS (id 3) foi movido pro final da cadeia e o array virou `00 01 02 04 05 06 07 08 09 0a 03` — bate com o app mostrando o bloco DS sozinho, numa linha separada após o VOL (`samples/screenshots/Screenshot_20260802_134058.jpg`). |
 | 43–53         | 11 bytes | **Liga/desliga por bloco** | ✅ | Um byte (0/1) por **posição na cadeia** (não por ID fixo de bloco — tem que ler junto com o array de ordem acima, offset 43+N = liga/desliga de quem estiver na posição N do offset 32+N). Confirmado contra o app no preset `WTWTA INTRO BASE`: GATE=on, AMP=on, CAB=on, MOD=on, DLY=on, REV=on, VOL=on; WAH=off, FX=off, DS=off. Confirmado de novo por hexdiff em `samples/dzh/MK300_WTWTA wah.dzh` (WAH ligado, ver `samples/screenshots/Screenshot_20260802_133653.jpg`) e em `MK300_WTWTA FX.dzh`/`MK300_WTWTA DS.dzh` (WAH+FX ligados, ver `samples/screenshots/Screenshot_20260802_134031.jpg` e `_134058.jpg`) — em todos os casos os bits ligados batem exatamente com os ícones coloridos na tela. |
-| 54            | 1 byte   | Desconhecido (candidato: modelo do WAH) | ⚠️ | Quase sempre `0`; não correlacionou de forma limpa com nenhum bloco no banco de presets do M-EFCS (WAH raramente é usado nos 160 presets analisados — poucos dados pra confirmar). |
+| 54            | 1 byte   | **Modelo do WAH**  | ✅ | Isolado de forma limpa via M-EFCS: `samples/dzh/MK300_M-VAVE-CL WAH_X-Wah.dzh` (índice 0) vs `..._Wah_Cry-Wah.dzh` (só o WAH trocado pra "Cry-Wah") difere em exatamente esse byte, 0→3. |
 | 55            | 1 byte   | **Modelo do FX**  | ✅ | Confirmado estatisticamente: no banco de 160 presets de fábrica do M-EFCS (`mk300_am3_preset.bin`), byte=0 em 97% dos presets com FX desligado e ≠0 em 93% dos presets com FX ligado. Ver metodologia abaixo. |
-| 56            | 1 byte   | Desconhecido | ⚠️ | Quase sempre `0`; sem correlação clara com nenhum bloco testado. |
+| 56            | 1 byte   | **Modelo do GATE** | ✅ | Isolado de forma limpa via M-EFCS: `samples/dzh/MK300_M-VAVE-CL GATE-AIGATE.dzh` (índice 0, "AI Gate") vs `..._GATE-HARD GATE.dzh` (só o GATE trocado pra "Hard Gate") difere nesse byte, 0→2. Trocar de tipo também muda a *escala* do parâmetro Gate (offset 114) — ver bloco GATE abaixo. |
 | 57            | 1 byte   | **Modelo do DS**  | ✅ | Confirmado estatisticamente (mesmo banco): byte=0 em 97% dos presets com DS desligado e ≠0 em 75% dos presets com DS ligado. |
 | 58            | 1 byte   | **Modelo do AMP** | ✅ | Índice **zero-based** na lista oficial de AMPs do manual (`docs/MK300_Preset_EN.pdf`). Confirmado: `MK300_Amp15RAT_DS.dzh` tem valor `14` → item #15 da lista é "RAT_DS". Presets "Teste *" têm valor `15` → item #16 é "MES_RED", batendo com o AMP mostrado no app pro preset "Teste ChatGPT". `WTWTA INTRO BASE` tem valor `0` → item #1 "J120_CL", também confirmado no app. |
 | 59            | 1 byte   | **Modelo do CAB** | ✅ | Índice **zero-based** na lista oficial de CABs do manual (`docs/MK300_Preset_EN.pdf`). **Correção**: uma versão anterior deste documento apontava o offset 63 como modelo do CAB — isso estava errado, era coincidência (os dois bytes mudavam juntos nos dois únicos exemplos comparados na época). Isolado de forma limpa via M-EFCS: `samples/dzh/MK300_JM-OD.dzh` (CAB índice 2) vs `MK300_JM-OD 4DELUXE REV.dzh` (só o CAB trocado pra "4DELUXE REV", item #4 → índice 3) difere em exatamente esse byte, 2→3. Também bate com `WTWTA INTRO BASE` (CAB "1AC-SeVin", item #1) → 0, e `Teste ChatGPT` (CAB "3JVM_G12_ECM", item #3) → 2. |
-| 60            | 1 byte   | Desconhecido (candidatos: GATE ou EQ) | ⚠️ | Correlação parcial com GATE e EQ ligados (~40% de acerto) no banco do M-EFCS — mais provável que 0 seja um índice de modelo legítimo e comum pra esses blocos (não só "desligado"), o que atrapalha a correlação simples. |
+| 60            | 1 byte   | **Modelo do EQ**  | ✅ | Isolado de forma limpa via M-EFCS: `samples/dzh/MK300_M-VAVE-CL EQ_Guitar EQ 6.dzh` (índice 0, "Guitar EQ", bandas 100/200/400/800/1600/3200Hz) vs `..._EQ Bass EQ 7.dzh` (só o EQ trocado pra "Bass EQ") difere nesse byte, 0→1. As frequências reais das bandas do "Bass EQ" ainda não foram confirmadas (podem não ser as mesmas 6 do "Guitar EQ" mapeadas em offset 210–221). |
 | 61            | 1 byte   | **Modelo do MOD** | ✅ | Confirmado estatisticamente: byte=0 em 95% dos presets com MOD desligado e ≠0 em 77% dos presets com MOD ligado. |
 | 62            | 1 byte   | **Modelo do DLY** | ✅ | Confirmado estatisticamente: byte=0 em 88% dos presets com DLY ligado tendo valor coerente (ver metodologia abaixo). |
 | 63            | 1 byte   | **Modelo do REV** | ✅ | Índice de modelo (catálogo de tipos de REV não documentado no manual — não sabemos os nomes oficiais de cada índice, só que o byte corresponde ao tipo escolhido). Isolado de forma limpa via M-EFCS: `samples/dzh/MK300_JM-OD.dzh` (REV índice 10) vs `MK300_JM-OD_REV-CLOUD.dzh` (só o REV trocado pra "Cloud") difere nesse byte, 10→6, e os 5 parâmetros do REV (282–291) mudam junto pros valores padrão do tipo "Cloud" — efeito colateral esperado de trocar de algoritmo, não erro de teste. Também bate com `WTWTA INTRO BASE` (REV "Room") → 0 e `Teste ChatGPT` (REV "Plate") → 2. |
 | 64–65         | 2 bytes  | Desconhecido | ❓ | Sempre `0` em todas as amostras vistas, inclusive no banco de 160 presets do M-EFCS — provavelmente não são índices de modelo (ou nenhum dos 160 presets usa um valor ≠0 aqui). |
 
-**Modelo do GATE, EQ e WAH ainda não localizados.** EQ pode não ter um
-"modelo" de verdade selecionável (nunca vimos um dropdown de tipo pra ela no
-app, só sliders de banda — "Guitar eq" veio de um nome de arquivo, não de
-uma tela confirmada).
+**Todos os 9 blocos com modelo selecionável (WAH, FX, GATE, DS, AMP, CAB,
+EQ, MOD, DLY, REV) estão mapeados**, ocupando exatamente os 10 bytes
+contíguos 54–63 — um "cabeçalho de modelos" na ordem: WAH(54), FX(55),
+GATE(56), DS(57), AMP(58), CAB(59), EQ(60), MOD(61), DLY(62), REV(63).
+Repare que essa é a mesma ordem do array de tipos de bloco (offset 32–42:
+`0=WAH 1=FX 2=GATE 3=DS 4=AMP 5=CAB 6=EQ 7=MOD 8=DLY 9=REV 10=VOL`) —
+faltando só o VOL, que não tem modelo. A hipótese inicial deste documento
+(CAB=63) estava errada por coincidência entre duas amostras; a versão atual
+já reflete a correção.
 
 ### Metodologia: banco de presets do M-EFCS
 
@@ -106,7 +111,7 @@ offsets para todas as amostras em `samples/dzh/`.
 | 188–189      | Low Cut  | ✅ | uint16 LE, em Hz. Ambas amostras = 20. |
 | 190–191      | High Cut | ✅ | uint16 LE, valor bruto × 100 = Hz. `WTWTA`=180→18000Hz(18.0K), `Teste ChatGPT`=166→16600Hz(16.6K) — ambos batem com o app. |
 
-Modelo do CAB (ex.: "1AC-SeVin", "3JVM_G12_ECM") ainda não localizado — candidato a estar perto do offset 58/59 (modelo do AMP) ou logo antes do offset 186.
+Modelo do CAB: ver offset 59 na seção "Cabeçalho / identificação" acima.
 
 ## Bloco MOD (offset 234–239)
 
@@ -116,7 +121,8 @@ Modelo do CAB (ex.: "1AC-SeVin", "3JVM_G12_ECM") ainda não localizado — candi
 | 236–237 | Depth | ✅ | uint16 LE. `WTWTA`=50, bate com o app. |
 | 238–239 | Mix   | ✅ | uint16 LE. `WTWTA`=50, bate com o app. |
 
-Tipo do MOD (Chorus/Flanger/etc.) e o botão "Sync" ainda não localizados.
+Modelo do MOD: ver offset 61 acima (catálogo de tipos não documentado no
+manual). O botão "Sync" ainda não localizado.
 
 ## Bloco DLY (offset 258–263)
 
@@ -126,7 +132,8 @@ Tipo do MOD (Chorus/Flanger/etc.) e o botão "Sync" ainda não localizados.
 | 260–261 | Feedback | ✅ | uint16 LE. `WTWTA`=30, bate com o app. |
 | 262–263 | Mix      | ✅ | uint16 LE. `WTWTA`=50, bate com o app. |
 
-Tipo do DLY, "Sync" e o valor misterioso `0x6f` (111) no offset 266 ainda não
+Modelo do DLY: ver offset 62 acima (catálogo de tipos não documentado no
+manual). "Sync" e o valor misterioso `0x6f` (111) no offset 266 ainda não
 explicados — o mesmo valor 111 aparece também nos offsets 104 e 242, pode ser
 um campo compartilhado entre blocos (ex. divisão de sync padrão) ou coincidência.
 
@@ -140,7 +147,7 @@ um campo compartilhado entre blocos (ex. divisão de sync padrão) ou coincidên
 | 288–289 | Low Pass   | ✅ | uint16 LE. `WTWTA`=80, bate com o app. |
 | 290–291 | Mod Depth  | ✅ | uint16 LE. `WTWTA`=40, bate com o app. |
 
-Tipo do REV (Room/Plate/etc.) ainda não localizado.
+Modelo do REV: ver offset 63 na seção "Cabeçalho / identificação" acima.
 
 ## Metodologia usada para WAH/FX/GATE/DS (cadeia cumulativa)
 
@@ -166,7 +173,8 @@ Tela do app (`samples/screenshots/Screenshot_20260802_133653.jpg`, tipo
 | 68–69 | Gain  | ✅ | uint16 LE. `samples/dzh/MK300_WTWTA wah gain 58.dzh`: único byte novo, 50→58. |
 | 70–71 | Level | ✅ | uint16 LE. `samples/dzh/MK300_WTWTA wah level 70.dzh`: único byte novo, 50→70. |
 
-Modelo do WAH (ex. "X-Wah") ainda não localizado.
+Modelo do WAH: ver offset 54 na seção "Cabeçalho / identificação" acima
+(confirmado: "X-Wah"=0, "Cry-Wah"=3).
 
 ## Bloco FX (offset 90–99)
 
@@ -181,15 +189,17 @@ Tela do app (`samples/screenshots/Screenshot_20260802_134031.jpg`, tipo
 | 96–97 | Width | ✅ | uint16 LE. Já era candidato (25→42 num teste antigo não isolado); agora confirmado por teste limpo: `samples/dzh/MK300_WTWTA FX width 60.dzh` difere de `MK300_WTWTA FX Mix 100.dzh` por exatamente esse byte, 42→60. |
 | 98–99 | Level | ✅ | uint16 LE. `samples/dzh/MK300_WTWTA FX level 63.dzh`: único byte novo em relação à cadeia anterior, 50→63. |
 
-Modelo selecionado (ex. "Wah-Wah") ainda não localizado.
+Modelo do FX: ver offset 55 na seção "Cabeçalho / identificação" acima.
 
 ## Bloco GATE (offset 114–117)
 
-Tela do app (tipo "AI Gate"): parâmetros **Gate, Bias**.
+Tela do app (tipo "AI Gate"): parâmetros **Gate, Bias**. Modelo do GATE: ver
+offset 56 na seção "Cabeçalho / identificação" acima (confirmado: "AI
+Gate"=0, "Hard Gate"=2).
 
 | Offset (dec) | Campo | Confiança | Notas |
 |-------------:|-------|:---------:|-------|
-| 114–115 | Gate | ✅ | uint16 LE. Teste isolado: partindo do `WTWTA INTRO BASE` (Gate=50 default), só o Gate foi mudado pra 77 e salvo como `samples/dzh/MK300_WTWTA gate77.dzh` (`samples/screenshots/Screenshot_20260802_135230.jpg`). Único byte de parâmetro que mudou (fora do array de ordem/liga-desliga e do FX Width já conhecido) foi o offset 114: 50→77. |
+| 114–115 | Gate | ✅ | uint16 LE. Teste isolado: partindo do `WTWTA INTRO BASE` (Gate=50 default), só o Gate foi mudado pra 77 e salvo como `samples/dzh/MK300_WTWTA gate77.dzh` (`samples/screenshots/Screenshot_20260802_135230.jpg`). Único byte de parâmetro que mudou (fora do array de ordem/liga-desliga e do FX Width já conhecido) foi o offset 114: 50→77. **Cuidado**: o significado desse campo muda com o modelo (offset 56) — pra "AI Gate" é uma sensibilidade 0–100, pra "Hard Gate" vira um threshold com sinal (ex. valor bruto `65476` = `-60` como int16, provavelmente dB). O parser guarda o valor bruto sem interpretar. |
 | 116–117 | Bias | ✅ | uint16 LE. Teste isolado: `samples/dzh/MK300_WTWTA gate bias63.dzh` (Bias=63, Gate continua 77) difere de `MK300_WTWTA gate77.dzh` em **um único byte**: offset 116, 50→63. |
 
 ## Bloco DS (offset 138–153)
@@ -212,8 +222,8 @@ e ordem do bloco AMP**, só que 24 bytes antes (`162 - 24 = 138`).
 
 Modelo selecionado confirmado como **"1BLUES_OD"** (item #1 da lista DS do
 manual, `docs/MK300_Preset_EN.pdf`) em todas as amostras `MK300_WTWTA DS
-*.dzh` — mas o offset onde esse índice fica gravado no arquivo ainda não foi
-localizado.
+*.dzh`, e o offset (57) foi confirmado depois — ver seção "Cabeçalho /
+identificação" acima.
 
 ## Bloco EQ (offset 210–221)
 
@@ -234,19 +244,24 @@ vez, em ordem crescente de frequência (confirmado com o usuário).
 | 218–219 | 1600 Hz | ✅ | `EQ 1600HZ 6.0.dzh`: 0→12 (=6.0dB), bate. |
 | 220–221 | 3200 Hz | ✅ | `EQ 3200HZ 7.0.dzh`: 0→14 (=7.0dB), bate. |
 
-Modelo/tipo do EQ (arquivo de teste chamava-o de "Guitar eq 6") ainda não
-localizado — escolher só o tipo, sem tocar em nenhuma banda, não mudou
-nenhum byte nessa faixa.
+Modelo do EQ: ver offset 60 na seção "Cabeçalho / identificação" acima
+(confirmado: "Guitar EQ"=0, "Bass EQ"=1 — ela tem um modelo de verdade
+depois de tudo, diferente do que a gente supunha antes). As bandas de
+frequência de "Bass EQ" ainda não foram confirmadas — podem não ser as
+mesmas 6 mapeadas em 210–221 (que foram confirmadas só pro "Guitar EQ").
 
 ## Ainda não mapeado
 
-- Modelo do GATE, WAH e EQ (índice do tipo — AMP, CAB, FX, DS, MOD, DLY e
-  REV já confirmados; EQ pode nem ter um modelo de verdade, ver acima).
+- Bandas de frequência do "Bass EQ" (modelo 1) — só as do "Guitar EQ"
+  (modelo 0, offsets 210–221) foram confirmadas.
 - Byte 20–23 (candidato a checksum/ID).
+- Byte 64–65 (sempre `0`; sobrariam do "cabeçalho de modelos" 54–63, sem
+  função conhecida — talvez reservados, ou o VOL/EQ usam menos bytes do
+  que o esperado).
 - Byte 266/242/104 = sempre `0x6f` (111) nas amostras vistas — função desconhecida.
 - Restante do arquivo fora das faixas já mapeadas.
 
-## Como confirmar o que ainda falta (modelo do GATE, WAH e EQ)
+## Como se descobriram os modelos de GATE, WAH e EQ (histórico)
 
 O jeito mais confiável, confirmado pela descoberta do CAB (59) e REV (63):
 exportar um preset **duas vezes**, mudando **só uma coisa** entre as duas

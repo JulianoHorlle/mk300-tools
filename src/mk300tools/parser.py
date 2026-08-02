@@ -19,10 +19,13 @@ NAME_LENGTH = 20
 PRESET_VOL_OFFSET = 24
 BPM_OFFSET = 26
 
-AMP_MODEL_OFFSET = 58
+WAH_MODEL_OFFSET = 54
 FX_MODEL_OFFSET = 55
+GATE_MODEL_OFFSET = 56
 DS_MODEL_OFFSET = 57
+AMP_MODEL_OFFSET = 58
 CAB_MODEL_OFFSET = 59
+EQ_MODEL_OFFSET = 60
 MOD_MODEL_OFFSET = 61
 DLY_MODEL_OFFSET = 62
 REV_MODEL_OFFSET = 63
@@ -70,6 +73,7 @@ REV_PARAMS_STRUCT = f"<{len(REV_PARAM_FIELDS)}H"
 
 @dataclass
 class WahBlock:
+    model: int
     value: int
     gain: int
     level: int
@@ -91,6 +95,11 @@ class FxBlock:
 
 @dataclass
 class GateBlock:
+    # "gate"'s raw meaning depends on model: 0-100 sensitivity for "AI Gate"
+    # (model 0), but a signed dB-ish threshold for "Hard Gate" (model 2) —
+    # seen as a large uint16 like 65412, which is -60 as a signed int16.
+    # Stored here as the raw unsigned value; interpret per model as needed.
+    model: int
     gate: int
     bias: int
 
@@ -111,7 +120,10 @@ class DsBlock:
 @dataclass
 class EqBlock:
     """6-band graphic EQ. Each raw value is dB gain * 2 (half-dB steps);
-    0 means the band hasn't been touched (0 dB / flat)."""
+    0 means the band hasn't been touched (0 dB / flat). `model` selects the
+    band-frequency set, e.g. 0="Guitar EQ" (100/200/400/800/1600/3200 Hz),
+    1="Bass EQ" (likely different frequencies — not yet confirmed)."""
+    model: int
     hz100_raw: int
     hz200_raw: int
     hz400_raw: int
@@ -228,16 +240,16 @@ def load(path: str | Path) -> Preset:
     preset_vol = struct.unpack_from("<H", data, PRESET_VOL_OFFSET)[0]
     bpm = struct.unpack_from("<H", data, BPM_OFFSET)[0]
 
-    wah = WahBlock(*struct.unpack_from(WAH_PARAMS_STRUCT, data, WAH_OFFSET))
+    wah = WahBlock(data[WAH_MODEL_OFFSET], *struct.unpack_from(WAH_PARAMS_STRUCT, data, WAH_OFFSET))
     fx = FxBlock(data[FX_MODEL_OFFSET], *struct.unpack_from(FX_PARAMS_STRUCT, data, FX_OFFSET))
-    gate = GateBlock(*struct.unpack_from(GATE_PARAMS_STRUCT, data, GATE_OFFSET))
+    gate = GateBlock(data[GATE_MODEL_OFFSET], *struct.unpack_from(GATE_PARAMS_STRUCT, data, GATE_OFFSET))
     ds = DsBlock(data[DS_MODEL_OFFSET], *struct.unpack_from(DS_PARAMS_STRUCT, data, DS_OFFSET))
 
     amp_model = data[AMP_MODEL_OFFSET]
     amp_values = struct.unpack_from(AMP_PARAMS_STRUCT, data, AMP_PARAMS_OFFSET)
     amp = AmpBlock(amp_model, *amp_values)
 
-    eq = EqBlock(*struct.unpack_from(EQ_PARAMS_STRUCT, data, EQ_OFFSET))
+    eq = EqBlock(data[EQ_MODEL_OFFSET], *struct.unpack_from(EQ_PARAMS_STRUCT, data, EQ_OFFSET))
 
     cab_model = data[CAB_MODEL_OFFSET]
     cab_values = struct.unpack_from(CAB_PARAMS_STRUCT, data, CAB_OFFSET)
@@ -280,6 +292,7 @@ def save(path: str | Path, preset: Preset) -> None:
     struct.pack_into("<H", data, PRESET_VOL_OFFSET, preset.preset_vol)
     struct.pack_into("<H", data, BPM_OFFSET, preset.bpm)
 
+    data[WAH_MODEL_OFFSET] = preset.wah.model
     wah_values = tuple(getattr(preset.wah, field) for field in WAH_PARAM_FIELDS)
     struct.pack_into(WAH_PARAMS_STRUCT, data, WAH_OFFSET, *wah_values)
 
@@ -287,6 +300,7 @@ def save(path: str | Path, preset: Preset) -> None:
     fx_values = tuple(getattr(preset.fx, field) for field in FX_PARAM_FIELDS)
     struct.pack_into(FX_PARAMS_STRUCT, data, FX_OFFSET, *fx_values)
 
+    data[GATE_MODEL_OFFSET] = preset.gate.model
     gate_values = tuple(getattr(preset.gate, field) for field in GATE_PARAM_FIELDS)
     struct.pack_into(GATE_PARAMS_STRUCT, data, GATE_OFFSET, *gate_values)
 
@@ -298,6 +312,7 @@ def save(path: str | Path, preset: Preset) -> None:
     amp_values = tuple(getattr(preset.amp, field) for field in AMP_PARAM_FIELDS)
     struct.pack_into(AMP_PARAMS_STRUCT, data, AMP_PARAMS_OFFSET, *amp_values)
 
+    data[EQ_MODEL_OFFSET] = preset.eq.model
     eq_values = tuple(getattr(preset.eq, field) for field in EQ_PARAM_FIELDS)
     struct.pack_into(EQ_PARAMS_STRUCT, data, EQ_OFFSET, *eq_values)
 

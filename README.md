@@ -20,15 +20,16 @@ parâmetros de preset).
 - [x] Fase 1: **todos os 10 blocos de parâmetros mapeados** (AMP, CAB, MOD,
       DLY, REV, GATE, WAH, FX, DS, EQ) e validados por hexdiff + comparação
       com o app oficial (ver [`docs/offsets.md`](docs/offsets.md)).
-- [x] Modelos de AMP (58), CAB (59), FX (55), DS (57), MOD (61), DLY (62) e
-      REV (63) mapeados — a maioria descoberta estatisticamente a partir do
-      banco de 160 presets de fábrica embutido no software oficial M-EFCS,
-      CAB e REV confirmados depois com testes isolados um-byte-por-vez (a
-      correlação estatística tinha confundido os dois — ver
-      [`docs/offsets.md`](docs/offsets.md)).
-- [ ] Modelo de GATE, WAH e EQ ainda não localizado (EQ pode nem ter um
-      modelo selecionável de verdade).
+- [x] **Modelo de todos os 9 blocos com tipo selecionável mapeado**: WAH
+      (54), FX (55), GATE (56), DS (57), AMP (58), CAB (59), EQ (60), MOD
+      (61), DLY (62), REV (63) — um "cabeçalho de modelos" contíguo de 10
+      bytes, na mesma ordem do array de tipos de bloco (offset 32–42). A
+      maioria veio de correlação estatística no banco de 160 presets do
+      M-EFCS; CAB/REV/WAH/GATE/EQ foram confirmados (e no caso do CAB/REV,
+      corrigidos) com testes isolados um-byte-por-vez — ver
+      [`docs/offsets.md`](docs/offsets.md).
 - [ ] Confirmar offset 20–23 (candidato a ID/checksum).
+- [ ] Bandas de frequência do modelo "Bass EQ" (só "Guitar EQ" confirmado).
 - [ ] Editor gráfico.
 
 ## Estrutura do repositório
