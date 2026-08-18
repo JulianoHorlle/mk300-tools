@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: mk300-tone-generator
+    env: python
+    plan: free
+    buildCommand: pip install -r webapp/requirements.txt
+    startCommand: gunicorn --chdir webapp -w 2 -b 0.0.0.0:$PORT app:app
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: ACCESS_PASSWORD
+        sync: false
+      - key: GENERATE_RATE_LIMIT
+        value: "20 per hour"

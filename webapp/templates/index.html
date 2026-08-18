@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MK300 Tone Generator</title>
 <style>
   :root {
@@ -39,9 +40,8 @@
     margin-bottom: 1.5rem;
     font-size: 0.9rem;
   }
-  textarea {
+  textarea, input[type="password"] {
     width: 100%;
-    min-height: 7rem;
     background: var(--panel);
     color: var(--text);
     border: 1px solid var(--border);
@@ -49,9 +49,10 @@
     padding: 0.75rem;
     font-size: 0.95rem;
     font-family: inherit;
-    resize: vertical;
   }
-  textarea:focus { outline: 2px solid var(--accent); }
+  textarea { min-height: 7rem; resize: vertical; }
+  input[type="password"] { margin-bottom: 0.75rem; }
+  textarea:focus, input[type="password"]:focus { outline: 2px solid var(--accent); }
   button {
     margin-top: 0.75rem;
     background: var(--accent);
@@ -94,6 +95,9 @@
   <h1>MK300 Tone Generator</h1>
   <p class="sub">Descreva o timbre de uma música (ou peça um estilo direto) — a IA monta a configuração e o preset é gerado pra importar na pedaleira.</p>
 
+  {% if password_required %}
+  <input type="password" id="password" placeholder="Senha de acesso" autocomplete="current-password">
+  {% endif %}
   <textarea id="description" placeholder='Ex.: "Sad But True" do Metallica — riff pesado, grave grosso, palm mute apertado'></textarea>
   <br>
   <button id="generate-btn">Gerar Preset</button>
@@ -111,6 +115,13 @@ const btn = document.getElementById('generate-btn');
 const status = document.getElementById('status');
 const specDetails = document.getElementById('spec-details');
 const specJson = document.getElementById('spec-json');
+const passwordInput = document.getElementById('password');
+
+// Remember the password for this browser tab only (not persisted across
+// restarts) so the user isn't retyping it on every generation.
+if (passwordInput) {
+  passwordInput.value = sessionStorage.getItem('mk300_password') || '';
+}
 
 btn.addEventListener('click', async () => {
   const description = document.getElementById('description').value.trim();
@@ -119,6 +130,8 @@ btn.addEventListener('click', async () => {
     status.className = 'error';
     return;
   }
+
+  const password = passwordInput ? passwordInput.value : '';
 
   btn.disabled = true;
   status.textContent = 'Gerando... (chamando a IA)';
@@ -129,8 +142,15 @@ btn.addEventListener('click', async () => {
     const res = await fetch('/api/generate', {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({description}),
+      body: JSON.stringify({description, password}),
     });
+
+    if (res.status === 401) {
+      status.textContent = 'Senha incorreta.';
+      status.className = 'error';
+      return;
+    }
+    if (passwordInput) sessionStorage.setItem('mk300_password', password);
 
     if (!res.ok) {
       const err = await res.json().catch(() => ({error: 'Erro desconhecido.'}));

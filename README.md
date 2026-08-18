@@ -33,9 +33,10 @@ parâmetros de preset).
       timbre e produz um `.dzh` pronto pra importar, resolvendo nomes de
       AMP/CAB/DS pelo catálogo oficial. Ver
       [`docs/tone_spec_schema.md`](docs/tone_spec_schema.md).
-- [x] **Interface web local** (`webapp/`) — descreve o timbre em texto
-      livre, a própria Claude API monta o JSON e devolve o `.dzh` já
-      baixado. Testado de ponta a ponta.
+- [x] **Interface web** (`webapp/`) — descreve o timbre em texto livre, a
+      própria Claude API monta o JSON e devolve o `.dzh` já baixado.
+      Testado de ponta a ponta. Pronta pra publicar de graça no Render
+      (`render.yaml`), com senha de acesso e limite de requisições.
 - [ ] Confirmar offset 20–23 (candidato a ID/checksum).
 - [ ] Bandas de frequência do modelo "Bass EQ" (só "Guitar EQ" confirmado).
 - [ ] Catálogo de nomes pros blocos sem lista oficial (GATE/WAH/FX/MOD/DLY/REV
@@ -54,8 +55,9 @@ src/
   mk300tools/   parser/writer Python do formato .dzh
     catalogs/   catálogos oficiais de AMP/CAB/DS extraídos do manual (JSON)
 tools/          scripts utilitários (hexdiff, dump de offsets, inspeção, gerador)
-webapp/         interface web local (Flask + Claude API)
+webapp/         interface web (Flask + Claude API)
 tests/          testes automatizados do parser e do gerador
+render.yaml     configuração de deploy no Render (gratuito)
 ```
 
 ## Requisitos
@@ -120,6 +122,28 @@ python webapp/app.py                       # depois abra http://127.0.0.1:5000
 Requer uma chave de API da Anthropic ([console.anthropic.com](https://console.anthropic.com)).
 Configure `ANTHROPIC_API_KEY` você mesmo — nunca cole a chave em uma
 conversa com uma IA.
+
+### Publicar na internet (Render, de graça)
+
+O repositório já tem [`render.yaml`](render.yaml) pronto:
+
+1. Suba este repositório pro GitHub (se ainda não estiver lá).
+2. Em [render.com](https://render.com), "New" → "Blueprint" → aponte pro repositório.
+   Ele lê o `render.yaml` sozinho e configura o serviço.
+3. No painel do serviço, em "Environment", defina:
+   - `ANTHROPIC_API_KEY` — sua chave da Anthropic.
+   - `ACCESS_PASSWORD` — uma senha à sua escolha. **Sem isso o site fica
+     aberto pra qualquer pessoa com o link gerar presets usando sua chave.**
+4. Deploy. A instância free do Render dorme depois de inatividade — a
+   primeira requisição depois de um tempo demora alguns segundos a mais.
+
+Proteções já incluídas no `webapp/app.py`:
+- Senha de acesso (`ACCESS_PASSWORD`) obrigatória em produção.
+- Limite de requisições por IP na geração (`GENERATE_RATE_LIMIT`, padrão 20/hora)
+  — funciona mesmo que a senha vaze, como segunda camada.
+- Descrição limitada a 1000 caracteres, pra não inflar o custo por chamada.
+- `debug=False` implícito em produção (o Render roda via `gunicorn`, que
+  nunca ativa o modo debug do Flask).
 
 Usar o parser em código:
 
